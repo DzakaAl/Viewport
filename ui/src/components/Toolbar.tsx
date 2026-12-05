@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, GitCompare, Link2, PanelRight, Plus, RotateCw, Square, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, GitCompare, Link2, PanelRight, Plus, RotateCw, Settings, Square, X } from 'lucide-react'
+import { SettingsDialog } from './SettingsDialog'
 import { useEffect, useRef, useState } from 'react'
 import { history, openAll, reloadAll } from '../lib/actions'
 import { set, useStore } from '../lib/store'
@@ -22,6 +23,7 @@ export function Toolbar() {
   const loading = useStore((s) => s.viewports.some((v) => v.loading))
   const inspectorOpen = useStore((s) => s.inspectorOpen)
   const [draft, setDraft] = useState(url)
+  const [settings, setSettings] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   useEffect(() => setDraft(url), [url])
 
@@ -67,9 +69,11 @@ export function Toolbar() {
       <Button variant="ghost" onClick={() => set({ compareOpen: true, libraryOpen: false })}><GitCompare size={14} />Compare</Button>
       <Button variant="outline" onClick={() => set({ libraryOpen: true, compareOpen: false, libraryCategory: 'all' })}><Plus size={14} />Add device</Button>
       <McpStatus />
+      <IconButton label="Workspace settings" onClick={() => setSettings(true)}><Settings size={15} /></IconButton>
       <IconButton label={inspectorOpen ? 'Hide inspector' : 'Show inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
         <PanelRight size={15} />
       </IconButton>
+      {settings && <SettingsDialog onClose={() => setSettings(false)} />}
     </header>
   )
 }

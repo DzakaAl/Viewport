@@ -1,9 +1,9 @@
 import { useShallow } from 'zustand/react/shallow'
-import { Columns3, Minus, Plus, ScanLine } from 'lucide-react'
+import { Camera, Columns3, Minus, Plus, ScanLine } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { fitScale, flow, PAD } from '../lib/layout'
-import { send } from '../lib/rpc'
-import { orderedViewports, set, useStore } from '../lib/store'
+import { call, send } from '../lib/rpc'
+import { orderedViewports, set, toast, useStore } from '../lib/store'
 import { Button, IconButton } from './ui'
 import { ViewportFrame } from './ViewportFrame'
 
@@ -100,6 +100,8 @@ export function Workspace() {
         <Resources />
         {maximizedId != null && <Button className="ml-2 h-6" variant="outline" onClick={() => set({ maximizedId: null })}>Back to grid</Button>}
         <span className="flex-1" />
+        <Button className="h-6" disabled={!viewports.length} onClick={() => saveAll(viewports.map((v) => v.id))} title="Save a PNG of every viewport"><Camera size={13} />Save all</Button>
+        <div className="mx-2 h-4 w-px bg-line" />
         <Columns3 size={13} className="text-faint" />
         <select value={columns} onChange={(e) => set({ columns: Number(e.target.value) })} aria-label="Columns"
           className="h-6 rounded bg-transparent px-1 text-[12px] outline-none hover:bg-raised">
@@ -139,4 +141,14 @@ function Resources() {
       {gb(r.rssMB)} RAM · {r.cpuPercent}% CPU{low && ' · system memory low'}
     </span>
   )
+}
+
+async function saveAll(ids: number[]) {
+  try {
+    for (const id of ids) await call('save_screenshot', { id })
+    toast(`Saved ${ids.length} screenshot${ids.length === 1 ? '' : 's'}`)
+    call('open_folder', { which: 'screenshots' }).catch(() => {})
+  } catch (e) {
+    toast((e as Error).message, 'error')
+  }
 }

@@ -45,8 +45,6 @@ fn ok() -> Value {
     json!({ "ok": true })
 }
 
-const MAX_VIEWPORTS: usize = 16;
-
 pub async fn dispatch(method: &str, p: Value, source: &str) -> ApiResult<Value> {
     let viewport = p.get("id").and_then(Value::as_u64).map(|v| v as u32);
     let tracked = source != "ui" && !matches!(method, "get_viewports" | "list_devices" | "ping");
@@ -82,8 +80,9 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
                 Some(u) => engine::normalize_url(u),
                 None => crate::library::workspace_url(),
             };
-            if on_ui(engine::count).await? >= MAX_VIEWPORTS {
-                return Err(ApiError::new("LIMIT_REACHED", format!("At most {MAX_VIEWPORTS} viewports can be open")));
+            let max = crate::library::max_viewports();
+            if on_ui(engine::count).await? >= max {
+                return Err(ApiError::new("LIMIT_REACHED", format!("The workspace limit is {max} viewports. Remove one, or raise the limit in Workspace settings.")));
             }
             crate::library::touch_recent(&device.id);
             let id = on_ui(move || engine::create(device, orientation, url)).await?.map_err(|e| ApiError::new("CREATE_FAILED", e))?;
@@ -212,6 +211,9 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
 
         // --- devices / library -----------------------------------------------------
         "list_devices" => Ok(crate::library::search(&p)),
+        "get_settings" => Ok(crate::library::settings()),
+        "set_settings" => crate::library::set_settings(&p),
+        "open_folder" if source == "ui" => crate::library::open_folder(p.get("which").and_then(Value::as_str).unwrap_or("")),
         m if m.starts_with("library_") => crate::library::handle(m, &p),
 
         // --- everything that talks CDP --------------------------------------------

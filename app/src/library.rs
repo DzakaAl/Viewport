@@ -14,6 +14,7 @@ struct LibraryState {
     favorites: Vec<String>,
     recent: Vec<String>,
     workspace_url: Option<String>,
+    max_viewports: Option<usize>,
 }
 
 const FILE: &str = "library.json";
@@ -46,6 +47,59 @@ pub fn workspace_url() -> String {
 
 pub fn set_workspace_url(url: &str) {
     update(|s| s.workspace_url = Some(url.to_string()));
+}
+
+pub const DEFAULT_MAX_VIEWPORTS: usize = 8;
+pub const HARD_MAX_VIEWPORTS: usize = 24;
+
+pub fn max_viewports() -> usize {
+    state().lock().ok().and_then(|s| s.max_viewports).unwrap_or(DEFAULT_MAX_VIEWPORTS)
+}
+
+fn chromium_version() -> String {
+    let raw = cef::sys::CEF_VERSION;
+    let s = String::from_utf8_lossy(&raw[..raw.len().saturating_sub(1)]).to_string();
+    s.split("chromium-").nth(1).unwrap_or(&s).to_string()
+}
+
+/// App settings plus paths the UI needs to show (MCP command, screenshot folder).
+pub fn settings() -> Value {
+    let exe = std::env::current_exe().map(|p| p.to_string_lossy().into_owned()).unwrap_or_else(|_| "viewport".into());
+    json!({
+        "maxViewports": max_viewports(), "hardMaxViewports": HARD_MAX_VIEWPORTS,
+        "version": crate::VERSION, "chromium": chromium_version(), "exe": exe,
+        "mcpCommand": format!("claude mcp add viewport -- {} mcp", if exe.contains(' ') { format!("\"{exe}\"") } else { exe.clone() }),
+        "dataDir": config::data_dir(), "screenshotsDir": config::data_dir().join("screenshots"), "configDir": config::config_dir(),
+    })
+}
+
+pub fn set_settings(p: &Value) -> Result<Value, ApiError> {
+    if let Some(n) = p.get("maxViewports").and_then(Value::as_u64) {
+        if !(1..=HARD_MAX_VIEWPORTS as u64).contains(&n) {
+            return Err(ApiError::bad_request(format!("maxViewports must be between 1 and {HARD_MAX_VIEWPORTS}")));
+        }
+        update(|s| s.max_viewports = Some(n as usize));
+    }
+    Ok(settings())
+}
+
+/// Opens one of Viewport's own folders in the system file manager (never arbitrary paths).
+pub fn open_folder(which: &str) -> Result<Value, ApiError> {
+    let dir = match which {
+        "screenshots" => config::data_dir().join("screenshots"),
+        "baselines" => config::data_dir().join("baselines"),
+        "data" => config::data_dir(),
+        _ => return Err(ApiError::bad_request("`which` must be screenshots, baselines or data")),
+    };
+    std::fs::create_dir_all(&dir).map_err(|e| ApiError::new("IO_ERROR", e.to_string()))?;
+    #[cfg(target_os = "linux")]
+    let cmd = "xdg-open";
+    #[cfg(target_os = "macos")]
+    let cmd = "open";
+    #[cfg(target_os = "windows")]
+    let cmd = "explorer";
+    std::process::Command::new(cmd).arg(&dir).spawn().map_err(|e| ApiError::new("IO_ERROR", e.to_string()))?;
+    Ok(json!({ "opened": dir }))
 }
 
 pub fn touch_recent(id: &str) {
