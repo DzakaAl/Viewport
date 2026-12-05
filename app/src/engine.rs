@@ -9,7 +9,29 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::cell::RefCell;
 use std::collections::VecDeque;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+
+/// When on, scrolling one viewport scrolls the others to the same relative position.
+pub static SYNC_SCROLL: AtomicBool = AtomicBool::new(false);
+
+/// Installed in every page: reports scroll as a 0..1 ratio, applies remote scroll without echoing.
+const SCROLL_SYNC_JS: &str = r#"(() => {
+  if (window.__vpScrollHooked) return; window.__vpScrollHooked = true;
+  let pending = false, applying = 0;
+  window.__vpApplyScroll = (rx, ry) => {
+    const mx = document.documentElement.scrollWidth - innerWidth, my = document.documentElement.scrollHeight - innerHeight;
+    applying = Date.now(); scrollTo({ left: Math.max(0, mx) * rx, top: Math.max(0, my) * ry, behavior: 'instant' });
+  };
+  addEventListener('scroll', () => {
+    if (pending || Date.now() - applying < 120 || typeof __vpScroll !== 'function') return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const mx = document.documentElement.scrollWidth - innerWidth, my = document.documentElement.scrollHeight - innerHeight;
+      __vpScroll(JSON.stringify({ x: mx > 0 ? scrollX / mx : 0, y: my > 0 ? scrollY / my : 0 }));
+    });
+  }, { passive: true });
+})()"#;
 
 const LOG_LIMIT: usize = 500;
 const NET_LIMIT: usize = 500;
@@ -407,6 +429,18 @@ fn push_limited(buf: &mut VecDeque<Value>, v: Value, limit: usize) {
 }
 
 pub fn on_cdp_event(id: u32, method: &str, p: Value) {
+    if method == "Runtime.bindingCalled" && p["name"] == "__vpScroll" {
+        if SYNC_SCROLL.load(Ordering::Relaxed)
+            && let Ok(pos) = serde_json::from_str::<Value>(p["payload"].as_str().unwrap_or("{}"))
+        {
+            let others: Vec<BrowserHost> = with(|e| e.viewports.iter().filter(|v| v.id != id).filter_map(|v| v.host.clone()).collect());
+            let expr = format!("window.__vpApplyScroll && window.__vpApplyScroll({}, {})", pos["x"].as_f64().unwrap_or(0.0), pos["y"].as_f64().unwrap_or(0.0));
+            for h in others {
+                cdp::send(&h, "Runtime.evaluate", json!({ "expression": expr }), |_| {});
+            }
+        }
+        return;
+    }
     if id == 0 {
         // Shell UI: surface its errors on stderr (debug aid).
         if method == "Runtime.exceptionThrown" {
@@ -530,6 +564,8 @@ wrap_life_span_handler! {
             for domain in ["Runtime.enable", "Log.enable", "Network.enable", "Page.enable"] {
                 cdp::fire(&host, domain, json!({}));
             }
+            cdp::fire(&host, "Runtime.addBinding", json!({ "name": "__vpScroll" }));
+            cdp::fire(&host, "Page.addScriptToEvaluateOnNewDocument", json!({ "source": SCROLL_SYNC_JS }));
             let id = self.id;
             let url = with_vp(id, |v| {
                 v.observer = reg;

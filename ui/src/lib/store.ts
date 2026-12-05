@@ -116,7 +116,16 @@ async function bootstrap() {
   }
 }
 
+let lastScrollSync: boolean | null = null
+useStore.subscribe((s) => {
+  if (s.connected && s.sync.scroll !== lastScrollSync) {
+    lastScrollSync = s.sync.scroll
+    call('set_sync', { scroll: s.sync.scroll }).catch(() => {})
+  }
+})
+
 onConnection((up) => {
+  if (!up) lastScrollSync = null
   set({ connected: up })
   if (up) bootstrap().catch((e) => toast(e.message, 'error'))
 })

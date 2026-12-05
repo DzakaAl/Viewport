@@ -155,6 +155,12 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
             on_ui(move || engine::apply_layout(slots)).await?;
             Ok(ok())
         }
+        "set_sync" => {
+            if let Some(v) = p.get("scroll").and_then(Value::as_bool) {
+                engine::SYNC_SCROLL.store(v, std::sync::atomic::Ordering::Relaxed);
+            }
+            Ok(ok())
+        }
         "set_overlays_visible" => {
             let v = p.get("visible").and_then(Value::as_bool).unwrap_or(true);
             on_ui(move || engine::set_overlays_visible(v)).await?;
