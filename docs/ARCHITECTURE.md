@@ -1,6 +1,6 @@
 # Viewport: Phase 1, Riset & Arsitektur (Rust edition)
 
-> Status: **DRAFT v2, menunggu persetujuan**. Belum ada kode.
+> Status: **disetujui dan diimplementasikan**. Lihat bagian "Catatan implementasi" di akhir untuk keputusan yang berubah saat dibangun.
 > Keputusan pengguna: **host aplikasi ditulis dalam Rust**, dengan seluruh fitur tetap ada dan pemakaian RAM/CPU seoptimal mungkin.
 > Lingkungan: Linux x86_64 (sesi **Wayland**), Node 24, RAM 16 GB, 12 core. Rust toolchain **belum terpasang**.
 
@@ -215,3 +215,21 @@ Aturan: `viewport` selalu CSS px. Validasi `screen ≈ viewport × dpr`. Perangk
 3. Mode rendering: windowed child (XWayland) diutamakan, OSR sebagai cadangan.
 4. MCP via `rmcp`, binary yang sama (`viewport mcp`), Control API loopback + token.
 5. Pemasangan Rust toolchain via rustup di mesin ini.
+
+---
+
+## Catatan implementasi (perubahan dari rancangan)
+
+| Rancangan | Implementasi | Alasan |
+|---|---|---|
+| Child window X11 (XWayland) atau OSR | **CEF Views**: satu `Window`, UI shell sebagai `BrowserView`, setiap viewport sebagai *overlay view* (`add_overlay_view`, `DockingMode::CUSTOM`) | Berjalan langsung di Wayland lewat Ozone, tanpa XWayland dan tanpa kode input forwarding |
+| Shell ↔ Rust lewat CEF process message | WebSocket ke server lokal yang sama dengan Control API | Satu protokol untuk UI dan MCP; token disimpan di hash URL shell |
+| Banyak crate | Satu crate `app` dengan modul per tanggung jawab | Lebih sederhana untuk ukuran proyek ini; batas modul tetap sama |
+| SQLite | File JSON di `~/.config/viewport` (`library.json`, `control.json`) | Datanya kecil; tanpa dependensi native tambahan |
+| Playwright opsional | Tidak dipakai | Locator engine sendiri (css/text/role/xpath) + `Input.*` CDP sudah cukup |
+
+Temuan teknis:
+- Saat `Emulation.setDeviceMetricsOverride` memakai `scale`, koordinat `Input.dispatchMouseEvent` / `dispatchTouchEvent` berada di ruang widget yang sudah diskalakan. Koordinat CSS dikalikan `scale` sebelum dikirim, sedangkan delta wheel dibagi `scale`.
+- `on_after_created` dipanggil secara sinkron di dalam `add_overlay_view`, dan `load_url` dapat memicu handler secara sinkron. Engine tidak memanggil CEF selama state `RefCell` dipinjam.
+- Klien MCP butuh `libcef.so` dapat ditemukan dari direktori mana pun, sehingga binary Linux di-link dengan `RUNPATH=$ORIGIN`.
+- Sandbox Chromium dinonaktifkan (`no_sandbox`) karena `chrome-sandbox` butuh SUID root. Halaman yang diuji tetap tanpa binding apa pun ke host.

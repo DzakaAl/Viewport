@@ -1,0 +1,57 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+env:
+    CEF_VERSION: 158.0.0
+    CARGO_TERM_COLOR: always
+
+jobs:
+    ui:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: ui/package-lock.json
+            - run: npm ci --no-audit --no-fund
+              working-directory: ui
+            - run: npm run build
+              working-directory: ui
+
+    rust:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: ui/package-lock.json
+            - name: System packages
+              run: sudo apt-get update -q && sudo apt-get install -yq libglib2.0-dev ninja-build
+            - uses: dtolnay/rust-toolchain@stable
+            - uses: Swatinem/rust-cache@v2
+            - name: Cache CEF
+              id: cef
+              uses: actions/cache@v4
+              with:
+                  path: ~/.local/share/cef
+                  key: cef-linux-${{ env.CEF_VERSION }}
+            - name: Download CEF
+              if: steps.cef.outputs.cache-hit != 'true'
+              run: |
+                  cargo install export-cef-dir --version "$CEF_VERSION" --locked
+                  export-cef-dir --force "$HOME/.local/share/cef"
+            - name: Build UI
+              working-directory: ui
+              run: npm ci --no-audit --no-fund && npm run build
+            - name: Test
+              run: CEF_PATH="$HOME/.local/share/cef" cargo test --locked
+            - name: Build
+              run: CEF_PATH="$HOME/.local/share/cef" cargo build --locked

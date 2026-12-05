@@ -39,7 +39,7 @@ pub fn start() -> anyhow::Result<String> {
     let port = listener.local_addr()?.port();
     let token = new_token();
     config::write_control(&Control {
-        port, token: token.clone(), pid: std::process::id(), version: env!("CARGO_PKG_VERSION").into(),
+        port, token: token.clone(), pid: std::process::id(), version: crate::VERSION.into(),
     })?;
     let ctx = Ctx { token: Arc::new(token.clone()), port };
     std::thread::Builder::new().name("viewport-server".into()).spawn(move || {
@@ -47,7 +47,7 @@ pub fn start() -> anyhow::Result<String> {
         rt.block_on(async move {
             let listener = tokio::net::TcpListener::from_std(listener).expect("listener");
             let app = Router::new()
-                .route("/health", get(|| async { Json(json!({ "ok": true, "app": "viewport", "version": env!("CARGO_PKG_VERSION") })) }))
+                .route("/health", get(|| async { Json(json!({ "ok": true, "app": "viewport", "version": crate::VERSION })) }))
                 .route("/rpc", post(rpc))
                 .route("/ws", get(ws))
                 .fallback(get(asset))

@@ -71,7 +71,7 @@ fn describe(method: &str, p: &Value) -> String {
 
 async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
     match method {
-        "ping" => Ok(json!({ "app": "viewport", "version": env!("CARGO_PKG_VERSION") })),
+        "ping" => Ok(json!({ "app": "viewport", "version": crate::VERSION })),
 
         // --- viewport management -------------------------------------------------
         "get_viewports" => Ok(json!(on_ui(engine::list).await?)),

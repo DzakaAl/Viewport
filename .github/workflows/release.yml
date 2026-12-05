@@ -1,0 +1,132 @@
+name: Release
+
+on:
+    push:
+        branches: [main]
+        paths-ignore: ['**.md', 'docs/**']
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+env:
+    CEF_VERSION: 158.0.0
+    CARGO_TERM_COLOR: always
+
+jobs:
+    build:
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - os: ubuntu-22.04
+                      platform: linux-x64
+                    - os: windows-latest
+                      platform: windows-x64
+        runs-on: ${{ matrix.os }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Version
+              shell: bash
+              run: echo "VIEWPORT_VERSION=0.1.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: ui/package-lock.json
+
+            - name: System packages
+              if: runner.os == 'Linux'
+              run: sudo apt-get update -q && sudo apt-get install -yq libglib2.0-dev ninja-build
+
+            - uses: dtolnay/rust-toolchain@stable
+            - uses: Swatinem/rust-cache@v2
+
+            - name: Cache CEF
+              id: cef
+              uses: actions/cache@v4
+              with:
+                  path: ~/.local/share/cef
+                  key: cef-${{ matrix.platform }}-${{ env.CEF_VERSION }}
+
+            - name: Download CEF
+              if: steps.cef.outputs.cache-hit != 'true'
+              shell: bash
+              run: |
+                  cargo install export-cef-dir --version "$CEF_VERSION" --locked
+                  export-cef-dir --force "$HOME/.local/share/cef"
+
+            - name: Build UI
+              shell: bash
+              working-directory: ui
+              run: npm ci --no-audit --no-fund && npm run build
+
+            - name: Build
+              shell: bash
+              run: CEF_PATH="$HOME/.local/share/cef" cargo build --release --locked
+
+            - name: Package
+              shell: bash
+              run: |
+                  NAME="viewport-${VIEWPORT_VERSION}-${{ matrix.platform }}"
+                  mkdir -p "dist/$NAME"
+                  CEF="$HOME/.local/share/cef"
+                  # Runtime files only: the CEF headers, cmake files and wrapper sources stay out.
+                  for f in "$CEF"/*; do
+                    case "$(basename "$f")" in include|cmake|libcef_dll|CMakeLists.txt|archive.json|*.txt|*.lib|chrome-sandbox|bootstrap*.exe) continue;; esac
+                    cp -R "$f" "dist/$NAME/"
+                  done
+                  if [ "$RUNNER_OS" = "Windows" ]; then
+                    cp target/release/viewport.exe "dist/$NAME/"
+                  else
+                    cp target/release/viewport "dist/$NAME/"
+                    strip "dist/$NAME/libcef.so" || true
+                  fi
+                  cp README.md docs/MCP.md "dist/$NAME/" 2>/dev/null || true
+                  cd dist
+                  if [ "$RUNNER_OS" = "Windows" ]; then
+                    7z a -tzip -mx=7 "$NAME.zip" "$NAME" > /dev/null
+                  else
+                    tar -cJf "$NAME.tar.xz" "$NAME"
+                  fi
+                  ls -la
+
+            - name: Smoke test
+              if: runner.os == 'Linux'
+              shell: bash
+              run: |
+                  ./dist/viewport-*-linux-x64/viewport --version
+                  echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+                    | timeout 10 ./dist/viewport-*-linux-x64/viewport mcp | head -c 300
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: viewport-${{ matrix.platform }}
+                  path: |
+                      dist/*.tar.xz
+                      dist/*.zip
+                  if-no-files-found: error
+
+    publish:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/download-artifact@v4
+              with:
+                  path: out
+                  merge-multiple: true
+            - name: Publish release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  TAG="v0.1.${GITHUB_RUN_NUMBER}"
+                  ls -la out
+                  gh release create "$TAG" out/* --target "$GITHUB_SHA" \
+                    --title "Viewport ${TAG}" --generate-notes --latest

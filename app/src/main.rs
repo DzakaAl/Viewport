@@ -1,6 +1,8 @@
 //! Viewport: multi-device responsive testing on real Chromium (CEF),
 //! controllable by AI coding agents over MCP.
 
+#![cfg_attr(all(not(debug_assertions), target_os = "windows"), windows_subsystem = "windows")]
+
 mod api;
 mod app;
 mod automation;
@@ -19,15 +21,21 @@ mod tools;
 
 use cef::*;
 
+/// Release builds get `VIEWPORT_VERSION` from CI (e.g. 0.1.42).
+pub const VERSION: &str = match option_env!("VIEWPORT_VERSION") {
+    Some(v) => v,
+    None => env!("CARGO_PKG_VERSION"),
+};
+
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("mcp") => mcp::main(),
         Some("--version" | "-V") => {
-            println!("viewport {}", env!("CARGO_PKG_VERSION"));
+            println!("viewport {}", crate::VERSION);
             return;
         }
         Some("--help" | "-h") => {
-            println!("viewport {}\n\nUsage:\n  viewport          Open the app\n  viewport mcp      Run the MCP server on stdio (the app must be open)\n  viewport --version", env!("CARGO_PKG_VERSION"));
+            println!("viewport {}\n\nUsage:\n  viewport          Open the app\n  viewport mcp      Run the MCP server on stdio (the app must be open)\n  viewport --version", crate::VERSION);
             return;
         }
         _ => {}
