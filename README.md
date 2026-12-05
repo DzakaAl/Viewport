@@ -14,10 +14,29 @@ computed styles, find responsive problems, and check the result after they chang
   monitors. Specs we could not verify are labelled *estimated*. Add your own devices, import
   and export them as JSON.
 - Visual scale is separate from the CSS viewport: a 1920×1080 desktop shown at 35% still lays
-  out at 1920 CSS px.
-- A breakpoint ruler under every device shows where 480/640/768/1024/1280/1536px fall.
-- Console and network panels per viewport, saved sessions, synced navigation and reload.
+  out at 1920 CSS px. Touch devices get real `(pointer: coarse)`, `(hover: none)`, touch events
+  and their user agent from the first page load.
+- A breakpoint ruler under every device shows where 480/640/768/1024/1280/1536px fall. Click a
+  device's size to try any width, rotate, minimize (pauses rendering) or maximize it, and drag
+  headers to reorder.
+- Sync navigation, reload, back/forward, scroll position and orientation across devices, each
+  switch on its own. Clicks and typing always stay independent.
+- Inspector: device details, an element picker with box model and computed styles (and the same
+  element compared across every device), console, network, a responsive issue scan with
+  evidence and history, and a live log of what your AI agent is doing.
+- Compare: save a baseline, change your code, then see before/after side by side, as an overlay
+  slider, or as a pixel diff, per device.
+- RAM and CPU of all Chromium processes in the footer, a configurable viewport limit, and
+  automatic recovery when a page crashes.
 - 39 MCP tools, from `get_screenshot_grid` to `run_responsive_test` and `compare_screenshots`.
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+L | Focus the URL bar |
+| Ctrl+R / Ctrl+Shift+R | Reload all / hard reload all |
+| Ctrl+1…9 | Select a viewport |
+| Ctrl+0 | Fit all devices |
+| Esc | Close library/compare, leave maximize |
 
 ## Install
 
