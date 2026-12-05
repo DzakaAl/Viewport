@@ -244,6 +244,7 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
         "navigate_all" => {
             let url = arg_str(&p, "url")?.to_string();
             crate::library::set_workspace_url(&engine::normalize_url(&url));
+            events::emit("workspace_url", json!({ "url": engine::normalize_url(&url) }));
             let ids = on_ui(move || {
                 let ids = engine::ids();
                 for id in &ids {

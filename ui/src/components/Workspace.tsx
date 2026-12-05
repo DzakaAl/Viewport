@@ -6,6 +6,7 @@ import { call, send } from '../lib/rpc'
 import { orderedViewports, set, toast, useStore } from '../lib/store'
 import { Button, IconButton } from './ui'
 import { ViewportFrame } from './ViewportFrame'
+import { Onboarding } from './Onboarding'
 
 const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 1]
 
@@ -79,6 +80,7 @@ export function Workspace() {
 
   return (
     <section className="flex min-w-0 flex-1 flex-col">
+      <Onboarding />
       <div
         ref={scroller}
         className="relative min-h-0 flex-1 overflow-auto"

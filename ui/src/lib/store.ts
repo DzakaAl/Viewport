@@ -174,6 +174,7 @@ onEvent((msg) => {
     case 'library': set({ custom: msg.custom, favorites: msg.favorites }); break
     case 'report': set({ report: msg.report }); break
     case 'resources': set({ resources: msg }); break
+    case 'workspace_url': if (!String(msg.url).includes('/start')) set({ url: msg.url }); break
     case 'layout_request': set((s) => ({ layoutTick: s.layoutTick + 1 })); break
   }
 })
