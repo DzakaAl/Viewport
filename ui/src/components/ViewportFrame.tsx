@@ -1,4 +1,6 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Maximize2, Minimize2, Minus, MoreHorizontal, RotateCw, Smartphone, X } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Copy, ExternalLink, Laptop, Link2, Maximize2, Minimize2, Minus, Monitor, MoreHorizontal, RotateCcw, RotateCw, Ruler as Ruler2, Smartphone, Tablet, X } from 'lucide-react'
+import { CARD_PAD, HEADER_H, MIN_CARD_W } from '../lib/layout'
+import type { Category } from '../lib/types'
 import { memo, useState } from 'react'
 import { focusViewport, history, navigateOne, recover, reload, removeViewport, rotate, saveScreenshot } from '../lib/actions'
 import { call } from '../lib/rpc'
@@ -27,81 +29,98 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
   const [editing, setEditing] = useState(false)
   const [sizing, setSizing] = useState(false)
   useOverlayBlocker(menu)
-  const headerW = Math.max(w, 180)
   const pct = Math.round(scale * 100)
+  const cardW = Math.max(w + CARD_PAD * 2, MIN_CARD_W)
+  const DeviceIcon = deviceIcon(v.device.category)
+  const rotatable = v.device.mobile || v.device.touch
+  const issues = v.consoleErrors + v.failedRequests
 
   return (
-    <div className="absolute" style={{ left: x, top: y, width: headerW }} onMouseDown={() => focusViewport(v.id)}>
+    <div
+      className={`group absolute rounded-xl border bg-panel shadow-[0_1px_0_rgba(255,255,255,0.03)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)] transition-colors ${active ? 'border-blueprint/50' : 'border-line hover:border-line-strong'} ${dragging ? 'opacity-50' : ''}`}
+      style={{ left: x, top: y, width: cardW, padding: CARD_PAD }}
+      onMouseDown={() => focusViewport(v.id)}
+    >
       <div
         draggable
         onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; set({ dragId: v.id }) }}
         onDragOver={(e) => { const d = useStore.getState().dragId; if (d != null && d !== v.id) { e.preventDefault(); moveViewport(d, v.id) } }}
         onDragEnd={() => set({ dragId: null })}
-        className={`flex h-[30px] cursor-grab items-center gap-1.5 pr-0.5 active:cursor-grabbing ${active ? 'text-fg' : 'text-muted'} ${dragging ? 'opacity-50' : ''}`}
+        className="-mt-1 flex cursor-grab items-center gap-2 active:cursor-grabbing"
+        style={{ height: HEADER_H }}
         title="Drag to reorder"
       >
-        <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${v.status === 'crashed' ? 'bg-bad' : v.loading ? 'bg-blueprint vp-pulse' : active ? 'bg-blueprint' : 'bg-line-strong'}`} />
-        <button type="button" className="min-w-[3.5rem] truncate text-left text-[12.5px] font-medium" title={v.device.name} onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: 'device' })}>
-          {v.device.name}
-        </button>
-        <button type="button" onClick={() => setSizing(true)} className={`num shrink-0 rounded px-0.5 text-2xs text-faint hover:bg-raised hover:text-fg ${w < 270 ? 'hidden' : ''}`} title={`CSS viewport ${v.width}×${v.height}, DPR ${v.dpr}, shown at ${pct}%. Click to change the size.`}>
-          {v.width}×{v.height}{w > 320 && <> · {v.dpr}x</>}{w > 380 && <> · {pct}%</>}
-        </button>
-        {(v.consoleErrors > 0 || v.failedRequests > 0) && (
-          <button type="button" className="num flex shrink-0 items-center gap-0.5 text-2xs text-bad" title={`${v.consoleErrors} console errors, ${v.failedRequests} failed requests`}
+        <span className={`relative flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${active ? 'bg-blueprint-dim text-blueprint' : 'bg-raised text-muted'}`}>
+          <DeviceIcon size={13} className={v.orientation === 'landscape' && rotatable ? 'rotate-90' : ''} />
+          {(v.loading || v.status === 'crashed') && <span className={`absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-panel ${v.status === 'crashed' ? 'bg-bad' : 'bg-blueprint vp-pulse'}`} />}
+        </span>
+        <div className="min-w-0 flex-1 leading-tight">
+          <button type="button" className={`block max-w-full truncate text-left text-[12.5px] font-medium ${active ? 'text-fg' : 'text-fg/85'}`} title={`${v.device.name}. Show details`}
+            onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: 'device' })}>
+            {v.device.name}
+          </button>
+          <button type="button" onClick={() => setSizing(true)} className="num block max-w-full truncate whitespace-nowrap text-left text-[10.5px] text-faint hover:text-fg"
+            title={`CSS viewport ${v.width}×${v.height}, pixel ratio ${v.dpr}, shown at ${pct}%. Click to change the size.`}>
+            {v.width} × {v.height}{cardW > 250 && <> · {v.dpr}x</>}{cardW > 320 && <> · {pct}%</>}
+          </button>
+        </div>
+        {issues > 0 && (
+          <button type="button" className="num flex shrink-0 items-center gap-1 rounded-md bg-bad/10 px-1.5 py-0.5 text-[10.5px] text-bad" title={`${v.consoleErrors} console errors, ${v.failedRequests} failed requests. Open details`}
             onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: v.consoleErrors ? 'console' : 'network' })}>
-            <AlertTriangle size={11} />{v.consoleErrors + v.failedRequests}
+            <AlertTriangle size={11} />{issues}
           </button>
         )}
-        <span className="flex-1" />
-        <div className="flex shrink-0 items-center">
-          {w > 260 && <IconButton label="Rotate" onClick={() => rotate(v)}><Smartphone size={13} className={v.orientation === 'landscape' ? 'rotate-90' : ''} /></IconButton>}
+        <div className="flex shrink-0 items-center opacity-70 transition-opacity group-hover:opacity-100">
+          {rotatable && cardW > 240 && <IconButton label="Rotate" onClick={() => rotate(v)}><RotateCcw size={13} /></IconButton>}
           <IconButton label="Reload" onClick={(e) => reload(v.id, e.shiftKey)}><RotateCw size={13} /></IconButton>
-          {!maximized && <IconButton label="Minimize (pauses rendering)" onClick={() => set((s) => ({ minimized: [...s.minimized, v.id] }))}><Minus size={13} /></IconButton>}
-          <IconButton label={maximized ? 'Restore grid' : 'Maximize'} onClick={() => set({ maximizedId: maximized ? null : v.id })}>
+          <IconButton label={maximized ? 'Back to grid' : 'Enlarge'} onClick={() => set({ maximizedId: maximized ? null : v.id })}>
             {maximized ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
           </IconButton>
           <div className="relative">
-            <IconButton label="More" onClick={() => setMenu(!menu)} active={menu}><MoreHorizontal size={14} /></IconButton>
+            <IconButton label="More actions" onClick={() => setMenu(!menu)} active={menu}><MoreHorizontal size={14} /></IconButton>
             {menu && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setMenu(false)} />
-                <div className="absolute right-0 top-8 z-50 w-52 rounded-lg border border-line-strong bg-raised p-1 text-[12.5px] shadow-2xl shadow-black/40" onClick={() => setMenu(false)}>
+                <div className="absolute right-0 top-8 z-50 w-56 rounded-lg border border-line-strong bg-raised p-1 text-[12.5px] shadow-2xl shadow-black/40" onClick={() => setMenu(false)}>
                   <MenuItem icon={<ArrowLeft size={13} />} disabled={!v.canGoBack} onClick={() => history(v.id, 'go_back')}>Back</MenuItem>
                   <MenuItem icon={<ArrowRight size={13} />} disabled={!v.canGoForward} onClick={() => history(v.id, 'go_forward')}>Forward</MenuItem>
-                  <MenuItem icon={<RotateCw size={13} />} onClick={() => reload(v.id, true)}>Hard reload</MenuItem>
-                  <MenuItem icon={<Smartphone size={13} />} onClick={() => rotate(v)}>Rotate to {v.orientation === 'portrait' ? 'landscape' : 'portrait'}</MenuItem>
+                  <MenuItem icon={<RotateCw size={13} />} onClick={() => reload(v.id, true)}>Hard reload (no cache)</MenuItem>
+                  <MenuItem icon={<RotateCcw size={13} />} onClick={() => rotate(v)}>Rotate to {v.orientation === 'portrait' ? 'landscape' : 'portrait'}</MenuItem>
+                  <MenuItem icon={<Ruler2 size={13} />} onClick={() => setSizing(true)}>Change size…</MenuItem>
+                  <MenuItem icon={<Link2 size={13} />} onClick={() => setEditing(true)}>Open another URL here…</MenuItem>
+                  <div className="my-1 h-px bg-line" />
                   <MenuItem icon={<Camera size={13} />} onClick={() => saveScreenshot(v.id)}>Save screenshot</MenuItem>
                   <MenuItem icon={<Camera size={13} />} onClick={() => saveScreenshot(v.id, true)}>Save full-page screenshot</MenuItem>
-                  <MenuItem onClick={() => setEditing(true)}>Open URL in this viewport…</MenuItem>
-                  <MenuItem onClick={() => setSizing(true)}>Custom size…</MenuItem>
-                  <MenuItem onClick={() => { navigator.clipboard.writeText(v.url); toast('URL copied') }}>Copy URL</MenuItem>
-                  <MenuItem disabled={!/^https?:/.test(v.url)} onClick={() => call('open_external', { url: v.url }).catch((e: Error) => toast(e.message, 'error'))}>Open in default browser</MenuItem>
+                  <MenuItem icon={<Copy size={13} />} onClick={() => { navigator.clipboard.writeText(v.url); toast('URL copied') }}>Copy URL</MenuItem>
+                  <MenuItem icon={<ExternalLink size={13} />} disabled={!/^https?:/.test(v.url)} onClick={() => call('open_external', { url: v.url }).catch((e: Error) => toast(e.message, 'error'))}>Open in your browser</MenuItem>
                   <div className="my-1 h-px bg-line" />
-                  <MenuItem icon={<X size={13} />} danger onClick={() => removeViewport(v.id)}>Remove viewport</MenuItem>
+                  <MenuItem icon={<Minus size={13} />} onClick={() => set((s) => ({ minimized: [...s.minimized, v.id] }))}>Minimize (pause)</MenuItem>
+                  <MenuItem icon={<X size={13} />} danger onClick={() => removeViewport(v.id)}>Remove device</MenuItem>
                 </div>
               </>
             )}
           </div>
         </div>
       </div>
+      <div className="mx-auto" style={{ width: w }}>
       <Ruler cssWidth={v.width} scale={scale} />
       <div
         ref={bodyRef}
         data-viewport-body={v.id}
-        className={`relative bg-white outline outline-1 ${active ? 'outline-blueprint/70' : 'outline-line'}`}
+        className="relative overflow-hidden bg-[#0e1013]"
         style={{ width: w, height: h }}
       >
         {(hidden || v.status !== 'ready') && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-raised text-center text-[12px] text-muted">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center text-[12px] text-muted">
             {v.status === 'crashed' ? (
               <>
                 <span className="text-bad">This page crashed</span>
-                <button type="button" className="rounded border border-line-strong px-2 py-0.5 hover:bg-panel" onClick={() => recover(v.id)}>Reload page</button>
+                <button type="button" className="rounded-md border border-line-strong px-2.5 py-1 hover:bg-raised" onClick={() => recover(v.id)}>Reload page</button>
               </>
-            ) : v.status === 'creating' ? <span className="vp-pulse">Starting browser…</span> : <span>Scroll to show</span>}
+            ) : v.status === 'creating' ? <span className="vp-pulse">Starting browser…</span> : <span className="px-3">Scroll the workspace to show this device</span>}
           </div>
         )}
+      </div>
       </div>
       {editing && <UrlDialog v={v} onClose={() => setEditing(false)} />}
       {sizing && <SizeDialog v={v} onClose={() => setSizing(false)} />}
@@ -171,4 +190,11 @@ function SizeDialog({ v, onClose }: { v: ViewportInfo; onClose: () => void }) {
       </form>
     </div>
   )
+}
+
+export function deviceIcon(c: Category) {
+  if (c === 'iphone' || c === 'android-phone') return Smartphone
+  if (c === 'ipad' || c === 'android-tablet') return Tablet
+  if (c.startsWith('laptop') || c === 'chromebook') return Laptop
+  return c === 'custom' ? Smartphone : Monitor
 }

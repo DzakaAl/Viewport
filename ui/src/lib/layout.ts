@@ -1,8 +1,13 @@
 // Packs device frames into the workspace. Frames keep their CSS aspect ratio;
 // only the visual scale changes, never the CSS viewport.
 
-export const FRAME_CHROME = 30 + 16 // header + ruler, in px
-export const GAP = 20
+/** Card around each device: padding + header + ruler. */
+export const CARD_PAD = 10
+export const HEADER_H = 34
+export const RULER_H = 16
+export const FRAME_CHROME = CARD_PAD * 2 + HEADER_H + RULER_H
+export const MIN_CARD_W = 210
+export const GAP = 18
 export const PAD = 24
 
 export interface Box { id: number; w: number; h: number }
@@ -15,7 +20,7 @@ export function flow(boxes: Box[], scale: number, width: number, maxCols = 0) {
   for (const b of boxes) {
     const w = Math.max(1, Math.round(b.w * scale))
     const h = Math.max(1, Math.round(b.h * scale))
-    const frameW = Math.max(w, 180)
+    const frameW = Math.max(w + CARD_PAD * 2, MIN_CARD_W)
     if ((x + frameW > width - PAD && col > 0) || (maxCols > 0 && col >= maxCols)) {
       x = PAD; y += rowH + GAP; rowH = 0; col = 0
     }
