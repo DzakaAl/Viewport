@@ -3,6 +3,7 @@
 
 mod api;
 mod app;
+mod automation;
 mod bridge;
 mod cdp;
 mod config;

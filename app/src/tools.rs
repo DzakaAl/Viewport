@@ -7,6 +7,9 @@ use crate::engine;
 use serde_json::{Value, json};
 
 pub async fn run(method: &str, p: Value) -> ApiResult<Value> {
+    if let Some(r) = crate::automation::run(method, &p).await {
+        return r;
+    }
     match method {
         "get_screenshot" => {
             let id = arg_u32(&p, "id")?;
@@ -50,6 +53,10 @@ pub async fn run(method: &str, p: Value) -> ApiResult<Value> {
                 });
             }).await??;
             Ok(r)
+        }
+        "debug_cdp" if cfg!(debug_assertions) => {
+            let id = arg_u32(&p, "id")?;
+            cdp::call(id, p["method"].as_str().unwrap_or(""), p.get("params").cloned().unwrap_or(json!({}))).await
         }
         "clear_logs" => {
             let id = arg_u32(&p, "id")?;

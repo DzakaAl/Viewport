@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewport fixture</title>
+<style>
+  body { font: 16px system-ui; margin: 0; }
+  nav { display: flex; gap: 24px; padding: 16px; background: #222; color: #fff; white-space: nowrap; }
+  nav a { color: #fff; }
+  .wide { width: 900px; background: #fde; padding: 8px; }   /* overflows on phones on purpose */
+  .tiny { font-size: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
+  .card { border: 1px solid #ccc; padding: 12px; }
+  @media (max-width: 768px) { .cards { grid-template-columns: 1fr; } }
+  @media (min-width: 1280px) { body { font-size: 18px; } }
+  .tap { width: 16px; height: 16px; padding: 0; }
+</style>
+</head>
+<body>
+<nav><a href="#">Home</a><a href="#">Products</a><a href="#">Pricing</a><a href="#">Documentation</a><a href="#">Contact sales</a><a href="#">Sign in</a></nav>
+<main>
+  <h1>Fixture page</h1>
+  <form id="f" onsubmit="event.preventDefault(); document.getElementById('out').textContent = 'Hello ' + this.name.value + ' (' + this.plan.value + ')';">
+    <label>Name <input name="name" id="name" placeholder="Your name"></label>
+    <select name="plan" id="plan"><option value="free">Free</option><option value="pro">Pro plan</option></select>
+    <button type="submit">Say hello</button>
+    <button type="button" class="tap" aria-label="tiny">x</button>
+  </form>
+  <p id="out"></p>
+  <p id="clicks">0</p>
+  <button id="counter" onclick="document.getElementById('clicks').textContent = +document.getElementById('clicks').textContent + 1">Count</button>
+  <div class="wide">This box is 900px wide.</div>
+  <p class="tiny">Tiny legal text.</p>
+  <div class="cards"><div class="card">One</div><div class="card">Two</div><div class="card">Three</div></div>
+  <img src="/missing.png" alt="broken">
+  <div style="height: 1500px"></div>
+  <footer id="bottom">Footer</footer>
+</main>
+<script>console.warn('fixture loaded'); console.error('fixture error for testing');</script>
+</body>
+</html>
