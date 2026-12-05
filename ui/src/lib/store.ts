@@ -41,6 +41,7 @@ interface State {
   testing: boolean
   layoutTick: number
   picking: number | null
+  dragId: number | null
   resources: { rssMB: number; cpuPercent: number; processes: number; systemTotalMB: number; systemAvailableMB: number } | null
 }
 
@@ -77,6 +78,7 @@ export const useStore = create<State>(() => ({
   resources: null,
   layoutTick: 0,
   picking: null,
+  dragId: null,
 }))
 
 export const set = useStore.setState
@@ -196,4 +198,16 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   'desktop-ultrawide': 'Ultrawide',
   'desktop-4k5k': '4K / 5K',
   custom: 'Custom',
+}
+
+/** Moves viewport `from` to the position of `to` in the workspace order. */
+export function moveViewport(from: number, to: number) {
+  if (from === to) return
+  set((s) => {
+    const order = s.order.filter((id) => id !== from)
+    const i = order.indexOf(to)
+    if (i < 0) return {}
+    order.splice(s.order.indexOf(from) < s.order.indexOf(to) ? i + 1 : i, 0, from)
+    return { order }
+  })
 }

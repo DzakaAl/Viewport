@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Maximize2, Minimize2, Min
 import { memo, useState } from 'react'
 import { focusViewport, history, navigateOne, recover, reload, removeViewport, rotate, saveScreenshot } from '../lib/actions'
 import { call } from '../lib/rpc'
-import { set, toast, useStore } from '../lib/store'
+import { moveViewport, set, toast, useStore } from '../lib/store'
 import type { ViewportInfo } from '../lib/types'
 import { useOverlayBlocker } from '../lib/useOverlayBlocker'
 import { Ruler } from './Ruler'
@@ -22,6 +22,7 @@ interface Props {
 export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale, hidden, bodyRef }: Props) {
   const active = useStore((s) => s.activeId === v.id)
   const maximized = useStore((s) => s.maximizedId === v.id)
+  const dragging = useStore((s) => s.dragId === v.id)
   const [menu, setMenu] = useState(false)
   const [editing, setEditing] = useState(false)
   const [sizing, setSizing] = useState(false)
@@ -31,7 +32,14 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
 
   return (
     <div className="absolute" style={{ left: x, top: y, width: headerW }} onMouseDown={() => focusViewport(v.id)}>
-      <div className={`flex h-[30px] items-center gap-1.5 pr-0.5 ${active ? 'text-fg' : 'text-muted'}`}>
+      <div
+        draggable
+        onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; set({ dragId: v.id }) }}
+        onDragOver={(e) => { const d = useStore.getState().dragId; if (d != null && d !== v.id) { e.preventDefault(); moveViewport(d, v.id) } }}
+        onDragEnd={() => set({ dragId: null })}
+        className={`flex h-[30px] cursor-grab items-center gap-1.5 pr-0.5 active:cursor-grabbing ${active ? 'text-fg' : 'text-muted'} ${dragging ? 'opacity-50' : ''}`}
+        title="Drag to reorder"
+      >
         <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${v.status === 'crashed' ? 'bg-bad' : v.loading ? 'bg-blueprint vp-pulse' : active ? 'bg-blueprint' : 'bg-line-strong'}`} />
         <button type="button" className="min-w-[3.5rem] truncate text-left text-[12.5px] font-medium" title={v.device.name} onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: 'device' })}>
           {v.device.name}

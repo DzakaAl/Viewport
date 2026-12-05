@@ -3,7 +3,7 @@ import { GripVertical, Save, Star, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { addDevices, focusViewport } from '../lib/actions'
 import { call } from '../lib/rpc'
-import { CATEGORY_LABELS, get, orderedViewports, set, toast, useStore } from '../lib/store'
+import { CATEGORY_LABELS, get, moveViewport, orderedViewports, set, toast, useStore } from '../lib/store'
 import type { Category, DevicePreset } from '../lib/types'
 
 interface Session { name: string; url: string; devices: { id: string; device?: DevicePreset; orientation: string }[] }
@@ -22,12 +22,7 @@ export function Sidebar() {
 
   const favDevices = favorites.map((id) => all.find((d) => d.id === id)).filter((d): d is DevicePreset => !!d)
   const reorder = (targetId: number) => {
-    if (dragId == null || dragId === targetId) return
-    set((s) => {
-      const order = s.order.filter((id) => id !== dragId)
-      order.splice(order.indexOf(targetId), 0, dragId)
-      return { order }
-    })
+    if (dragId != null) moveViewport(dragId, targetId)
   }
 
   const saveSession = () => {
