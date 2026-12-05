@@ -113,14 +113,14 @@ let restored = false
 async function bootstrap() {
   const [lib, list] = await Promise.all([call('library_get'), call<ViewportInfo[]>('get_viewports')])
   set({ builtin: lib.builtin, custom: lib.custom, favorites: lib.favorites, recent: lib.recent })
-  if (!get().url && lib.workspaceUrl && lib.workspaceUrl !== 'about:blank') set({ url: lib.workspaceUrl })
+  if (!get().url && lib.workspaceUrl && lib.workspaceUrl !== 'about:blank' && !lib.workspaceUrl.includes('/start')) set({ url: lib.workspaceUrl })
   if (list.length) {
     set({ viewports: list, order: list.map((v) => v.id), activeId: list[0].id })
   } else if (!restored) {
     restored = true
     const devices: { id: string; device?: DevicePreset; orientation?: string }[] =
       saved.devices?.length ? saved.devices : [{ id: 'apple-iphone-15' }, { id: 'apple-ipad-mini-6th-generation' }, { id: 'laptop-standard-1366-768' }]
-    const url = get().url || 'about:blank'
+    const url = get().url || undefined
     for (const d of devices) {
       await call('add_viewport', { device_id: d.id, device: d.device, orientation: d.orientation, url }).catch(() => {})
     }

@@ -20,6 +20,23 @@ use std::sync::Arc;
 #[allow_missing = true]
 struct UiAssets;
 
+static PORT: std::sync::OnceLock<u16> = std::sync::OnceLock::new();
+
+/// Page shown in new viewports before a URL is entered.
+pub fn start_page_url() -> String {
+    PORT.get()
+        .map(|p| format!("http://127.0.0.1:{p}/start"))
+        .unwrap_or_else(|| "about:blank".into())
+}
+
+const START_PAGE: &str = r#"<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viewport</title><style>
+html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#121418;color:#dfe2e8;font:16px/1.5 system-ui,sans-serif;text-align:center}
+.s{font:600 clamp(28px,9vw,64px)/1 ui-monospace,monospace;letter-spacing:-.02em}.d{color:#8fb0ff;font:500 clamp(14px,3.5vw,20px) ui-monospace,monospace;margin-top:10px}
+p{color:#8b919d;max-width:28ch;margin:22px auto 0;padding:0 16px}
+</style></head><body><div><div class="s" id="s"></div><div class="d" id="d"></div><p>Type a URL in the bar above and press Open all.</p></div>
+<script>function u(){s.textContent=innerWidth+' × '+innerHeight;d.textContent='@'+devicePixelRatio+'x · '+(matchMedia('(pointer:coarse)').matches?'touch':'mouse')+' · '+(innerWidth>innerHeight?'landscape':'portrait')}u();addEventListener('resize',u)</script></body></html>"#;
+
 #[derive(Clone)]
 struct Ctx {
     token: Arc<String>,
@@ -37,6 +54,7 @@ pub fn start() -> anyhow::Result<String> {
     let listener = std::net::TcpListener::bind(("127.0.0.1", port))?;
     listener.set_nonblocking(true)?;
     let port = listener.local_addr()?.port();
+    let _ = PORT.set(port);
     let token = new_token();
     config::write_control(&Control {
         port,
@@ -63,6 +81,10 @@ pub fn start() -> anyhow::Result<String> {
                     get(|| async { Json(json!({ "ok": true, "app": "viewport", "version": crate::VERSION })) }),
                 )
                 .route("/rpc", post(rpc))
+                .route(
+                    "/start",
+                    get(|| async { ([(header::CONTENT_TYPE, "text/html; charset=utf-8")], START_PAGE) }),
+                )
                 .route("/ws", get(ws))
                 .fallback(get(asset))
                 .layer(middleware::from_fn_with_state(ctx.clone(), guard))

@@ -46,7 +46,8 @@ pub fn workspace_url() -> String {
         .lock()
         .ok()
         .and_then(|s| s.workspace_url.clone())
-        .unwrap_or_else(|| "about:blank".into())
+        .filter(|u| u != "about:blank")
+        .unwrap_or_else(crate::server::start_page_url)
 }
 
 pub fn set_workspace_url(url: &str) {
