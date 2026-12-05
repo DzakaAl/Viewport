@@ -85,7 +85,16 @@ pub async fn screenshot(id: u32, full_page: bool) -> ApiResult<Value> {
         params["captureBeyondViewport"] = json!(true);
         params["clip"] = json!({ "x": 0, "y": 0, "width": w, "height": h, "scale": 1 });
     }
-    let r = cdp::call(id, "Page.captureScreenshot", params).await?;
+    let temp = on_ui(move || engine::begin_capture(id)).await?;
+    if temp {
+        // Give the compositor a couple of frames.
+        tokio::time::sleep(std::time::Duration::from_millis(120)).await;
+    }
+    let r = cdp::call_timeout(id, "Page.captureScreenshot", params, std::time::Duration::from_secs(15)).await;
+    if temp {
+        on_ui(move || engine::end_capture(id)).await?;
+    }
+    let r = r?;
     let data = r["data"].as_str().ok_or_else(|| ApiError::new("CDP_ERROR", "empty screenshot"))?;
     Ok(json!({
         "id": id, "device": info.device.name, "width": (w * info.dpr).round(), "height": (h * info.dpr).round(),

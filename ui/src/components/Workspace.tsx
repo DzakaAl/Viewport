@@ -14,7 +14,8 @@ export function Workspace() {
   const zoom = useStore((s) => s.zoom)
   const columns = useStore((s) => s.columns)
   const maximizedId = useStore((s) => s.maximizedId)
-  const blocked = useStore((s) => s.libraryOpen)
+  const blocked = useStore((s) => s.libraryOpen || s.compareOpen)
+  const layoutTick = useStore((s) => s.layoutTick)
   const scroller = useRef<HTMLDivElement>(null)
   const bodies = useRef(new Map<number, HTMLDivElement>())
   const [size, setSize] = useState({ w: 0, h: 0 })
@@ -61,7 +62,7 @@ export function Workspace() {
       }
     })
     return () => cancelAnimationFrame(id)
-  }, [report, placed, scrollTick, size])
+  }, [report, placed, scrollTick, size, layoutTick])
 
   useEffect(() => {
     const onResize = () => setScrollTick((n) => n + 1)

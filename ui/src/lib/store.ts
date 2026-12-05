@@ -22,6 +22,7 @@ interface State {
   zoom: Zoom
   columns: number
   libraryOpen: boolean
+  compareOpen: boolean
   libraryCategory: string
   inspectorOpen: boolean
   panel: Panel
@@ -36,6 +37,7 @@ interface State {
   toast: { text: string; tone: 'info' | 'error' } | null
   report: Report | null
   testing: boolean
+  layoutTick: number
   resources: { rssMB: number; cpuPercent: number; processes: number; systemTotalMB: number; systemAvailableMB: number } | null
 }
 
@@ -53,6 +55,7 @@ export const useStore = create<State>(() => ({
   zoom: saved.zoom ?? 'fit',
   columns: saved.columns ?? 0,
   libraryOpen: false,
+  compareOpen: false,
   libraryCategory: 'all',
   inspectorOpen: saved.inspectorOpen ?? true,
   panel: 'device',
@@ -68,6 +71,7 @@ export const useStore = create<State>(() => ({
   report: null,
   testing: false,
   resources: null,
+  layoutTick: 0,
 }))
 
 export const set = useStore.setState
@@ -153,6 +157,7 @@ onEvent((msg) => {
     case 'library': set({ custom: msg.custom, favorites: msg.favorites }); break
     case 'report': set({ report: msg.report }); break
     case 'resources': set({ resources: msg }); break
+    case 'layout_request': set((s) => ({ layoutTick: s.layoutTick + 1 })); break
   }
 })
 

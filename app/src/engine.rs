@@ -324,6 +324,44 @@ pub fn set_overlays_visible(visible: bool) {
     }
 }
 
+/// Screenshots need compositor frames. A hidden viewport is briefly shown as an 8×8 overlay
+/// in the window corner (its CSS viewport and capture size are unaffected) until `end_capture`.
+pub fn begin_capture(id: u32) -> bool {
+    let Some((visible, overlay, host, window)) = with(|e| {
+        let w = e.window.clone();
+        let blocked = !e.overlays_visible;
+        e.viewports.iter().find(|v| v.id == id).map(|v| (v.visible && !blocked, v.overlay.clone(), v.host.clone(), w))
+    }) else { return false };
+    if visible {
+        return false;
+    }
+    if let Some(o) = overlay {
+        let b = window.map(|w| w.bounds()).unwrap_or(Rect { x: 0, y: 0, width: 2, height: 2 });
+        // ~8px: smaller widgets stall mobile-emulated pages. The size changes every time so the
+        // resize forces a fresh compositor frame for the capture to wait on.
+        static FLIP: AtomicUsize = AtomicUsize::new(0);
+        let sz = 8 + (FLIP.fetch_add(1, Ordering::Relaxed) % 4) as i32;
+        o.set_bounds(Some(&Rect { x: b.width - sz, y: b.height - sz, width: sz, height: sz }));
+        o.set_visible(1);
+    }
+    if let Some(h) = host {
+        h.was_hidden(0);
+    }
+    true
+}
+
+pub fn end_capture(id: u32) {
+    let Some((overlay, host)) = with_vp(id, |v| (v.overlay.clone(), v.host.clone())) else { return };
+    if let Some(o) = overlay {
+        o.set_visible(0);
+    }
+    if let Some(h) = host {
+        h.was_hidden(1);
+    }
+    // The next layout pass from the shell restores the real bounds.
+    crate::events::emit("layout_request", json!({}));
+}
+
 pub fn focus(id: u32) -> bool {
     let Some((view, host)) = with_vp(id, |v| (v.view.clone(), v.host.clone())) else { return false };
     view.request_focus();
