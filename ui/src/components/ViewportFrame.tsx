@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Maximize2, Minimize2, MoreHorizontal, RotateCw, Smartphone, X } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Maximize2, Minimize2, Minus, MoreHorizontal, RotateCw, Smartphone, X } from 'lucide-react'
 import { memo, useState } from 'react'
 import { focusViewport, history, navigateOne, recover, reload, removeViewport, rotate, saveScreenshot } from '../lib/actions'
 import { set, useStore } from '../lib/store'
@@ -47,6 +47,7 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
         <div className="flex shrink-0 items-center">
           {w > 260 && <IconButton label="Rotate" onClick={() => rotate(v)}><Smartphone size={13} className={v.orientation === 'landscape' ? 'rotate-90' : ''} /></IconButton>}
           <IconButton label="Reload" onClick={(e) => reload(v.id, e.shiftKey)}><RotateCw size={13} /></IconButton>
+          {!maximized && <IconButton label="Minimize (pauses rendering)" onClick={() => set((s) => ({ minimized: [...s.minimized, v.id] }))}><Minus size={13} /></IconButton>}
           <IconButton label={maximized ? 'Restore grid' : 'Maximize'} onClick={() => set({ maximizedId: maximized ? null : v.id })}>
             {maximized ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
           </IconButton>

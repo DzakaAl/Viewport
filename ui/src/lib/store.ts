@@ -18,6 +18,7 @@ interface State {
   order: number[]
   activeId: number | null
   maximizedId: number | null
+  minimized: number[]
   url: string
   zoom: Zoom
   columns: number
@@ -52,6 +53,7 @@ export const useStore = create<State>(() => ({
   order: [],
   activeId: null,
   maximizedId: null,
+  minimized: [],
   url: saved.url ?? '',
   zoom: saved.zoom ?? 'fit',
   columns: saved.columns ?? 0,
@@ -147,6 +149,7 @@ onEvent((msg) => {
         order: s.order.filter((id) => id !== msg.id),
         activeId: s.activeId === msg.id ? s.order.find((id) => id !== msg.id) ?? null : s.activeId,
         maximizedId: s.maximizedId === msg.id ? null : s.maximizedId,
+        minimized: s.minimized.filter((x) => x !== msg.id),
       }))
       break
     case 'maximize': set({ maximizedId: msg.id ?? null }); break

@@ -14,6 +14,7 @@ export function Workspace() {
   const zoom = useStore((s) => s.zoom)
   const columns = useStore((s) => s.columns)
   const maximizedId = useStore((s) => s.maximizedId)
+  const minimized = useStore((s) => s.minimized)
   const blocked = useStore((s) => s.libraryOpen || s.compareOpen)
   const layoutTick = useStore((s) => s.layoutTick)
   const scroller = useRef<HTMLDivElement>(null)
@@ -30,7 +31,7 @@ export function Workspace() {
   }, [])
 
   const shown = maximizedId != null ? viewports.filter((v) => v.id === maximizedId) : viewports
-  const boxes = useMemo(() => shown.map((v) => ({ id: v.id, w: v.width, h: v.height })), [shown])
+  const boxes = useMemo(() => shown.filter((v) => !minimized.includes(v.id)).map((v) => ({ id: v.id, w: v.width, h: v.height })), [shown, minimized])
   const scale = zoom === 'fit' || maximizedId != null ? fitScale(boxes, size.w, size.h, columns) : zoom
   const { placed, contentW, contentH } = useMemo(() => flow(boxes, scale, size.w, columns), [boxes, scale, size.w, columns])
   const scaleRef = useRef(scale)
@@ -42,7 +43,7 @@ export function Workspace() {
     if (!host) return
     const slots = viewports.map((v) => {
       const el = bodies.current.get(v.id)
-      if (!el || blocked || (maximizedId != null && v.id !== maximizedId)) return { id: v.id, x: 0, y: 0, width: 0, height: 0, scale: scaleRef.current, visible: false }
+      if (!el || blocked || minimized.includes(v.id) || (maximizedId != null && v.id !== maximizedId)) return { id: v.id, x: 0, y: 0, width: 0, height: 0, scale: scaleRef.current, visible: false }
       const r = el.getBoundingClientRect()
       // Native views can't be clipped, so a frame is shown only when fully inside the workspace.
       const inside = r.top >= host.top - 0.5 && r.left >= host.left - 0.5 && r.bottom <= host.bottom + 0.5 && r.right <= host.right + 0.5
@@ -50,7 +51,7 @@ export function Workspace() {
     })
     send('layout', { slots })
     return slots
-  }, [viewports, blocked, maximizedId])
+  }, [viewports, blocked, maximizedId, minimized])
 
   const [hiddenIds, setHiddenIds] = useState<Set<number>>(new Set())
   useEffect(() => {
@@ -95,6 +96,16 @@ export function Workspace() {
         </div>
         {viewports.length === 0 && <EmptyState />}
       </div>
+      {maximizedId == null && minimized.length > 0 && (
+                <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-line bg-panel px-4 py-2">
+                  {viewports.filter((v) => minimized.includes(v.id)).map((v) => (
+                    <button key={v.id} type="button" onClick={() => set((s) => ({ minimized: s.minimized.filter((x) => x !== v.id) }))}
+                      className="flex items-center gap-2 rounded-md border border-line px-2 py-1 text-[12px] text-muted hover:border-line-strong hover:text-fg" title="Restore (paused: not rendering)">
+                      <span className="h-1.5 w-1.5 rounded-full bg-faint" />{v.device.name}<span className="num text-2xs text-faint">{v.width}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
       <footer className="flex h-9 shrink-0 items-center gap-1 border-t border-line bg-panel px-3 text-[12px] text-muted">
         <span className="num">{viewports.length} viewport{viewports.length === 1 ? '' : 's'}</span>
         <Resources />
