@@ -298,5 +298,142 @@
    "label": "Apple tech specs",
    "url": "https://support.apple.com/specs"
   }
+ },
+ {
+  "id": "desktop-1280-1024-5-4",
+  "kind": "generic",
+  "name": "1280 × 1024 (5:4)",
+  "category": "desktop",
+  "viewport": {
+   "width": 1280,
+   "height": 1024
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1680-1050",
+  "kind": "generic",
+  "name": "1680 × 1050",
+  "category": "desktop",
+  "viewport": {
+   "width": 1680,
+   "height": 1050
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1360-768",
+  "kind": "generic",
+  "name": "1360 × 768",
+  "category": "desktop",
+  "viewport": {
+   "width": 1360,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-ultrawide-3840-1600",
+  "kind": "generic",
+  "name": "3840 × 1600",
+  "category": "desktop-ultrawide",
+  "viewport": {
+   "width": 3840,
+   "height": 1600
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-ultrawide-3440-1440-125",
+  "kind": "generic",
+  "name": "3440 × 1440 (125%)",
+  "category": "desktop-ultrawide",
+  "viewport": {
+   "width": 2752,
+   "height": 1152
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 3440,
+   "height": 1440
+  }
+ },
+ {
+  "id": "desktop-qhd-qhd-at-125-2048-1152",
+  "kind": "generic",
+  "name": "QHD at 125% (2048 × 1152)",
+  "category": "desktop-qhd",
+  "viewport": {
+   "width": 2048,
+   "height": 1152
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 2560,
+   "height": 1440
+  }
+ },
+ {
+  "id": "desktop-4k5k-3200-1800",
+  "kind": "generic",
+  "name": "3200 × 1800",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 3200,
+   "height": 1800
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-4k5k-pro-display-xdr-6k",
+  "kind": "device",
+  "name": "Pro Display XDR (6K)",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 3008,
+   "height": 1692
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "manufacturer": "Apple",
+  "screen": {
+   "width": 6016,
+   "height": 3384
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
  }
 ]

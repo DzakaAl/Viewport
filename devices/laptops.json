@@ -1082,5 +1082,365 @@
    "width": 1920,
    "height": 1080
   }
+ },
+ {
+  "id": "lenovo-ideapad-duet-chromebook",
+  "kind": "device",
+  "name": "Lenovo IdeaPad Duet Chromebook",
+  "manufacturer": "Lenovo",
+  "category": "chromebook",
+  "releaseYear": 2020,
+  "viewport": {
+   "width": 1200,
+   "height": 750
+  },
+  "dpr": 1.6,
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "acer-chromebook-plus-514",
+  "kind": "device",
+  "name": "Acer Chromebook Plus 514",
+  "manufacturer": "Acer",
+  "category": "chromebook",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "hp-chromebook-14",
+  "kind": "device",
+  "name": "HP Chromebook 14",
+  "manufacturer": "HP",
+  "category": "chromebook",
+  "releaseYear": 2022,
+  "viewport": {
+   "width": 1366,
+   "height": 768
+  },
+  "dpr": 1,
+  "screen": {
+   "width": 1366,
+   "height": 768
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "dell-xps-13-fhd-plus",
+  "kind": "device",
+  "name": "Dell XPS 13 (FHD+)",
+  "manufacturer": "Dell",
+  "category": "laptop-standard",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "dpr": 1.5,
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "dell-xps-13-3k",
+  "kind": "device",
+  "name": "Dell XPS 13 (3K)",
+  "manufacturer": "Dell",
+  "category": "laptop-hidpi",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 2880,
+   "height": 1800
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "microsoft-surface-pro-9",
+  "kind": "device",
+  "name": "Surface Pro 9",
+  "manufacturer": "Microsoft",
+  "category": "laptop-hidpi",
+  "releaseYear": 2022,
+  "viewport": {
+   "width": 1440,
+   "height": 960
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 2880,
+   "height": 1920
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "microsoft-surface-laptop-15-inch",
+  "kind": "device",
+  "name": "Surface Laptop 15-inch",
+  "manufacturer": "Microsoft",
+  "category": "laptop-large",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 1664,
+   "height": 1109
+  },
+  "dpr": 1.5,
+  "screen": {
+   "width": 2496,
+   "height": 1664
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "samsung-galaxy-book4-pro-14",
+  "kind": "device",
+  "name": "Galaxy Book4 Pro 14",
+  "manufacturer": "Samsung",
+  "category": "laptop-hidpi",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 2880,
+   "height": 1800
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "framework-laptop-13",
+  "kind": "device",
+  "name": "Framework Laptop 13",
+  "manufacturer": "Framework",
+  "category": "laptop-standard",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 1504,
+   "height": 1003
+  },
+  "dpr": 1.5,
+  "screen": {
+   "width": 2256,
+   "height": 1504
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "lenovo-yoga-slim-7-14",
+  "kind": "device",
+  "name": "Lenovo Yoga Slim 7 14",
+  "manufacturer": "Lenovo",
+  "category": "laptop-standard",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 2880,
+   "height": 1800
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "hp-pavilion-15",
+  "kind": "device",
+  "name": "HP Pavilion 15",
+  "manufacturer": "HP",
+  "category": "laptop-large",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "acer-aspire-5-15-6",
+  "kind": "device",
+  "name": "Acer Aspire 5 15.6",
+  "manufacturer": "Acer",
+  "category": "laptop-large",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "asus-rog-zephyrus-g14",
+  "kind": "device",
+  "name": "ASUS ROG Zephyrus G14",
+  "manufacturer": "ASUS",
+  "category": "laptop-hidpi",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 1707,
+   "height": 1067
+  },
+  "dpr": 1.5,
+  "screen": {
+   "width": 2560,
+   "height": 1600
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "apple-macbook-pro-14-inch-scaled-1800-1169",
+  "kind": "device",
+  "name": "MacBook Pro 14-inch (scaled 1800×1169)",
+  "manufacturer": "Apple",
+  "category": "laptop-hidpi",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 1800,
+   "height": 1169
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 3600,
+   "height": 2338
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "apple-macbook-air-13-inch-more-space-1710-1112",
+  "kind": "device",
+  "name": "MacBook Air 13-inch (more space 1710×1112)",
+  "manufacturer": "Apple",
+  "category": "laptop-standard",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 1710,
+   "height": 1112
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 3420,
+   "height": 2224
+  },
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
  }
 ]

@@ -9,7 +9,7 @@ computed styles, find responsive problems, and check the result after they chang
   standing in for the page.
 - Independent viewports: each has its own cookies, storage, history and scroll. Clicking in
   the phone does not click on the desktop.
-- 187 device presets: iPhones from SE to 17, Galaxy, Pixel, Xiaomi, OPPO, vivo, OnePlus, iPads,
+- 272 device presets: iPhones from SE to 17, Galaxy, Pixel, Xiaomi, POCO, OPPO, vivo, OnePlus, Motorola, Sony, Huawei, iPads,
   Android tablets, small/standard/large laptops, Chromebooks, Full HD to 5K and ultrawide
   monitors. Specs we could not verify are labelled *estimated*. Add your own devices, import
   and export them as JSON.

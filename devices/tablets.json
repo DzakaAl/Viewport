@@ -608,5 +608,255 @@
    "height": 2816
   },
   "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "samsung-galaxy-tab-s10-plus",
+  "kind": "device",
+  "name": "Galaxy Tab S10+",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 876,
+   "height": 1400
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 1752,
+   "height": 2800
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "samsung-galaxy-tab-s9-fe-plus",
+  "kind": "device",
+  "name": "Galaxy Tab S9 FE+",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 1600,
+   "height": 2560
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "samsung-galaxy-tab-a9",
+  "kind": "device",
+  "name": "Galaxy Tab A9",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 602,
+   "height": 1008
+  },
+  "dpr": 1.33,
+  "screen": {
+   "width": 800,
+   "height": 1340
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "xiaomi-pad-7",
+  "kind": "device",
+  "name": "Xiaomi Pad 7",
+  "manufacturer": "Xiaomi",
+  "category": "android-tablet",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 854,
+   "height": 1280
+  },
+  "dpr": 2.5,
+  "screen": {
+   "width": 2136,
+   "height": 3200
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "xiaomi-redmi-pad-pro",
+  "kind": "device",
+  "name": "Redmi Pad Pro",
+  "manufacturer": "Xiaomi",
+  "category": "android-tablet",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 1600,
+   "height": 2560
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "lenovo-tab-p12",
+  "kind": "device",
+  "name": "Lenovo Tab P12",
+  "manufacturer": "Lenovo",
+  "category": "android-tablet",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 818,
+   "height": 1308
+  },
+  "dpr": 2.25,
+  "screen": {
+   "width": 1840,
+   "height": 2944
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "lenovo-tab-m11",
+  "kind": "device",
+  "name": "Lenovo Tab M11",
+  "manufacturer": "Lenovo",
+  "category": "android-tablet",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 1.5,
+  "screen": {
+   "width": 1200,
+   "height": 1920
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "oneplus-pad-2",
+  "kind": "device",
+  "name": "OnePlus Pad 2",
+  "manufacturer": "OnePlus",
+  "category": "android-tablet",
+  "releaseYear": 2024,
+  "viewport": {
+   "width": 848,
+   "height": 1200
+  },
+  "dpr": 2.5,
+  "screen": {
+   "width": 2120,
+   "height": 3000
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "huawei-matepad-pro-13-2",
+  "kind": "device",
+  "name": "Huawei MatePad Pro 13.2",
+  "manufacturer": "Huawei",
+  "category": "android-tablet",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 853,
+   "height": 1280
+  },
+  "dpr": 2.25,
+  "screen": {
+   "width": 1920,
+   "height": 2880
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
+ },
+ {
+  "id": "google-pixel-tablet",
+  "kind": "device",
+  "name": "Pixel Tablet",
+  "manufacturer": "Google",
+  "category": "android-tablet",
+  "releaseYear": 2023,
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 2,
+  "screen": {
+   "width": 1600,
+   "height": 2560
+  },
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size = resolution ÷ Chrome default DPR)"
+  },
+  "verification": "estimated"
  }
 ]
