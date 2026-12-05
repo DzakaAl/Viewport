@@ -170,7 +170,11 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
             }
             if d.category != devices::Category::Custom && !d.id.starts_with("custom-size-") {
                 d.id = format!("custom-size-{width}x{height}");
-                d.name = format!("{} ({width} × {height})", current.device.name);
+                d.name = if current.device.kind == devices::Kind::Generic {
+                    format!("{width} × {height}")
+                } else {
+                    format!("{} ({width} × {height})", current.device.name)
+                };
                 d.verification = devices::Verification::Generic;
             }
             d.validate().map_err(ApiError::bad_request)?;

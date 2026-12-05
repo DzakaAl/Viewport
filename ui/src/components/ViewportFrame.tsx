@@ -1,6 +1,7 @@
 import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Maximize2, Minimize2, Minus, MoreHorizontal, RotateCw, Smartphone, X } from 'lucide-react'
 import { memo, useState } from 'react'
 import { focusViewport, history, navigateOne, recover, reload, removeViewport, rotate, saveScreenshot } from '../lib/actions'
+import { call } from '../lib/rpc'
 import { set, useStore } from '../lib/store'
 import type { ViewportInfo } from '../lib/types'
 import { useOverlayBlocker } from '../lib/useOverlayBlocker'
@@ -23,6 +24,7 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
   const maximized = useStore((s) => s.maximizedId === v.id)
   const [menu, setMenu] = useState(false)
   const [editing, setEditing] = useState(false)
+  const [sizing, setSizing] = useState(false)
   useOverlayBlocker(menu)
   const headerW = Math.max(w, 180)
   const pct = Math.round(scale * 100)
@@ -34,9 +36,9 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
         <button type="button" className="min-w-[3.5rem] truncate text-left text-[12.5px] font-medium" title={v.device.name} onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: 'device' })}>
           {v.device.name}
         </button>
-        <span className={`num shrink-0 text-2xs text-faint ${w < 270 ? 'hidden' : ''}`} title={`CSS viewport ${v.width}×${v.height}, DPR ${v.dpr}, shown at ${pct}%`}>
+        <button type="button" onClick={() => setSizing(true)} className={`num shrink-0 rounded px-0.5 text-2xs text-faint hover:bg-raised hover:text-fg ${w < 270 ? 'hidden' : ''}`} title={`CSS viewport ${v.width}×${v.height}, DPR ${v.dpr}, shown at ${pct}%. Click to change the size.`}>
           {v.width}×{v.height}{w > 320 && <> · {v.dpr}x</>}{w > 380 && <> · {pct}%</>}
-        </span>
+        </button>
         {(v.consoleErrors > 0 || v.failedRequests > 0) && (
           <button type="button" className="num flex shrink-0 items-center gap-0.5 text-2xs text-bad" title={`${v.consoleErrors} console errors, ${v.failedRequests} failed requests`}
             onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: v.consoleErrors ? 'console' : 'network' })}>
@@ -64,6 +66,7 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
                   <MenuItem icon={<Camera size={13} />} onClick={() => saveScreenshot(v.id)}>Save screenshot</MenuItem>
                   <MenuItem icon={<Camera size={13} />} onClick={() => saveScreenshot(v.id, true)}>Save full-page screenshot</MenuItem>
                   <MenuItem onClick={() => setEditing(true)}>Open URL in this viewport…</MenuItem>
+                  <MenuItem onClick={() => setSizing(true)}>Custom size…</MenuItem>
                   <div className="my-1 h-px bg-line" />
                   <MenuItem icon={<X size={13} />} danger onClick={() => removeViewport(v.id)}>Remove viewport</MenuItem>
                 </div>
@@ -91,6 +94,7 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
         )}
       </div>
       {editing && <UrlDialog v={v} onClose={() => setEditing(false)} />}
+      {sizing && <SizeDialog v={v} onClose={() => setSizing(false)} />}
     </div>
   )
 })
@@ -115,6 +119,45 @@ function UrlDialog({ v, onClose }: { v: ViewportInfo; onClose: () => void }) {
         <p className="mb-2 text-[12.5px] text-muted">Open a URL in {v.device.name}{sync && ' (URL sync is on, so every viewport follows)'}</p>
         <input autoFocus value={url} onChange={(e) => setUrl(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && onClose()}
           className="num h-9 w-full rounded-md border border-line bg-ink px-3 outline-none focus:border-blueprint/60" />
+      </form>
+    </div>
+  )
+}
+
+const QUICK = [320, 375, 414, 768, 1024, 1280, 1440, 1920]
+
+function SizeDialog({ v, onClose }: { v: ViewportInfo; onClose: () => void }) {
+  const [w, setW] = useState(v.width)
+  const [h, setH] = useState(v.height)
+  const [error, setError] = useState('')
+  useOverlayBlocker(true)
+  const apply = async (width = w, height = h) => {
+    try {
+      await call('resize_viewport', { id: v.id, width, height })
+      onClose()
+    } catch (e) {
+      setError((e as Error).message)
+    }
+  }
+  const field = 'num h-9 w-28 rounded-md border border-line bg-ink px-3 outline-none focus:border-blueprint/60'
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 pt-32" onMouseDown={onClose}>
+      <form className="w-[440px] rounded-xl border border-line-strong bg-raised p-4 shadow-2xl" onMouseDown={(e) => e.stopPropagation()}
+        onSubmit={(e) => { e.preventDefault(); apply() }} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
+        <p className="mb-3 text-[12.5px] text-muted">CSS viewport for {v.device.name}. Pixel ratio, touch and user agent stay the same.</p>
+        <div className="flex items-center gap-2">
+          <input autoFocus type="number" min={200} max={8192} value={w} onChange={(e) => setW(Number(e.target.value))} aria-label="Width" className={field} />
+          <span className="text-faint">×</span>
+          <input type="number" min={200} max={8192} value={h} onChange={(e) => setH(Number(e.target.value))} aria-label="Height" className={field} />
+          <span className="flex-1" />
+          <button type="submit" className="h-8 rounded-md bg-blueprint px-3 text-[12.5px] font-medium text-ink">Apply</button>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {QUICK.map((q) => (
+            <button key={q} type="button" onClick={() => apply(q, h)} className={`num rounded-full border px-2 py-0.5 text-[11.5px] ${q === v.width ? 'border-blueprint/60 text-fg' : 'border-line text-muted hover:text-fg'}`}>{q}</button>
+          ))}
+        </div>
+        {error && <p className="mt-2 text-[12px] text-bad">{error}</p>}
       </form>
     </div>
   )
