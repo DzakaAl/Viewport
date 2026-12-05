@@ -119,6 +119,21 @@ fn changed(id: u32) {
     }
 }
 
+thread_local! {
+    static SHELL: RefCell<Option<(BrowserHost, Option<Registration>)>> = const { RefCell::new(None) };
+}
+
+pub fn set_shell_host(host: BrowserHost) {
+    let mut observer = cdp::CdpObserver::new(0);
+    let reg = host.add_dev_tools_message_observer(Some(&mut observer));
+    cdp::fire(&host, "Runtime.enable", json!({}));
+    SHELL.with(|s| *s.borrow_mut() = Some((host, reg)));
+}
+
+pub fn shell_host() -> Option<BrowserHost> {
+    SHELL.with(|s| s.borrow().as_ref().map(|(h, _)| h.clone()))
+}
+
 pub fn set_window(window: Window) {
     with(|e| e.window = Some(window));
 }
@@ -307,9 +322,8 @@ fn apply_emulation(id: u32) {
         "scale": scale, "screenWidth": size.width, "screenHeight": size.height,
         "screenOrientation": { "type": kind, "angle": angle },
     }));
-    cdp::fire(&host, "Emulation.setTouchEmulationEnabled", json!({
-        "enabled": device.touch, "maxTouchPoints": if device.touch { 5 } else { 0 },
-    }));
+    cdp::fire(&host, "Emulation.setTouchEmulationEnabled",
+        if device.touch { json!({ "enabled": true, "maxTouchPoints": 5 }) } else { json!({ "enabled": false }) });
     cdp::fire(&host, "Emulation.setEmitTouchEventsForMouse", json!({ "enabled": device.touch, "configuration": "mobile" }));
     if let Some(ua) = device.user_agent.as_deref() {
         cdp::fire(&host, "Emulation.setUserAgentOverride", json!({ "userAgent": ua }));
@@ -393,6 +407,15 @@ fn push_limited(buf: &mut VecDeque<Value>, v: Value, limit: usize) {
 }
 
 pub fn on_cdp_event(id: u32, method: &str, p: Value) {
+    if id == 0 {
+        // Shell UI: surface its errors on stderr (debug aid).
+        if method == "Runtime.exceptionThrown" {
+            eprintln!("[shell] {}", p.pointer("/exceptionDetails/exception/description").and_then(Value::as_str).unwrap_or("exception"));
+        } else if method == "Runtime.consoleAPICalled" && matches!(p["type"].as_str(), Some("error" | "warning")) {
+            eprintln!("[shell {}] {}", p["type"].as_str().unwrap_or(""), p["args"]);
+        }
+        return;
+    }
     let mut notify = false;
     with_vp(id, |v| match method {
         "Runtime.consoleAPICalled" => {

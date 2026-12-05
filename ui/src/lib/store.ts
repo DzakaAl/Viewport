@@ -1,0 +1,162 @@
+import { create } from 'zustand'
+import type { Activity, Category, DevicePreset, ViewportInfo } from './types'
+import { call, onConnection, onEvent } from './rpc'
+
+export type Zoom = 'fit' | number
+export type Panel = 'device' | 'console' | 'network' | 'issues' | 'activity'
+
+export interface SyncOptions {
+  navigation: boolean
+  reload: boolean
+  history: boolean
+  scroll: boolean
+}
+
+interface State {
+  connected: boolean
+  viewports: ViewportInfo[]
+  order: number[]
+  activeId: number | null
+  maximizedId: number | null
+  url: string
+  zoom: Zoom
+  columns: number
+  libraryOpen: boolean
+  libraryCategory: string
+  inspectorOpen: boolean
+  panel: Panel
+  sync: SyncOptions
+  builtin: DevicePreset[]
+  custom: DevicePreset[]
+  favorites: string[]
+  recent: string[]
+  activity: Activity[]
+  lastMcpAt: number
+  overlayBlockers: number
+  toast: { text: string; tone: 'info' | 'error' } | null
+}
+
+const saved = (() => {
+  try { return JSON.parse(localStorage.getItem('viewport.ui') ?? '{}') } catch { return {} }
+})()
+
+export const useStore = create<State>(() => ({
+  connected: false,
+  viewports: [],
+  order: [],
+  activeId: null,
+  maximizedId: null,
+  url: saved.url ?? '',
+  zoom: saved.zoom ?? 'fit',
+  columns: saved.columns ?? 0,
+  libraryOpen: false,
+  libraryCategory: 'all',
+  inspectorOpen: saved.inspectorOpen ?? true,
+  panel: 'device',
+  sync: saved.sync ?? { navigation: true, reload: true, history: false, scroll: false },
+  builtin: [],
+  custom: [],
+  favorites: [],
+  recent: [],
+  activity: [],
+  lastMcpAt: 0,
+  overlayBlockers: 0,
+  toast: null,
+}))
+
+export const set = useStore.setState
+export const get = useStore.getState
+
+useStore.subscribe((s) => {
+  const ws = { url: s.url, zoom: s.zoom, columns: s.columns, inspectorOpen: s.inspectorOpen, sync: s.sync,
+    devices: s.order.map((id) => { const v = s.viewports.find((x) => x.id === id); return v && { id: v.device.id, device: v.device.category === 'custom' || v.device.id.startsWith('custom-size-') ? v.device : undefined, orientation: v.orientation } }).filter(Boolean) }
+  localStorage.setItem('viewport.ui', JSON.stringify(ws))
+})
+
+export function toast(text: string, tone: 'info' | 'error' = 'info') {
+  set({ toast: { text, tone } })
+  setTimeout(() => { if (get().toast?.text === text) set({ toast: null }) }, 3200)
+}
+
+export function orderedViewports(s: State = get()) {
+  return s.order.map((id) => s.viewports.find((v) => v.id === id)).filter((v): v is ViewportInfo => !!v)
+}
+
+function upsert(v: ViewportInfo) {
+  set((s) => {
+    const exists = s.viewports.some((x) => x.id === v.id)
+    return {
+      viewports: exists ? s.viewports.map((x) => (x.id === v.id ? v : x)) : [...s.viewports, v],
+      order: s.order.includes(v.id) ? s.order : [...s.order, v.id],
+      activeId: s.activeId ?? v.id,
+    }
+  })
+}
+
+let restored = false
+
+async function bootstrap() {
+  const [lib, list] = await Promise.all([call('library_get'), call<ViewportInfo[]>('get_viewports')])
+  set({ builtin: lib.builtin, custom: lib.custom, favorites: lib.favorites, recent: lib.recent })
+  if (!get().url && lib.workspaceUrl && lib.workspaceUrl !== 'about:blank') set({ url: lib.workspaceUrl })
+  if (list.length) {
+    set({ viewports: list, order: list.map((v) => v.id), activeId: list[0].id })
+  } else if (!restored) {
+    restored = true
+    const devices: { id: string; device?: DevicePreset; orientation?: string }[] =
+      saved.devices?.length ? saved.devices : [{ id: 'apple-iphone-15' }, { id: 'apple-ipad-mini-6th-generation' }, { id: 'laptop-standard-1366-768' }]
+    const url = get().url || 'about:blank'
+    for (const d of devices) {
+      await call('add_viewport', { device_id: d.id, device: d.device, orientation: d.orientation, url }).catch(() => {})
+    }
+  }
+}
+
+onConnection((up) => {
+  set({ connected: up })
+  if (up) bootstrap().catch((e) => toast(e.message, 'error'))
+})
+
+onEvent((msg) => {
+  switch (msg.type) {
+    case 'viewport': upsert(msg.viewport); break
+    case 'viewport_removed':
+      set((s) => ({
+        viewports: s.viewports.filter((v) => v.id !== msg.id),
+        order: s.order.filter((id) => id !== msg.id),
+        activeId: s.activeId === msg.id ? s.order.find((id) => id !== msg.id) ?? null : s.activeId,
+        maximizedId: s.maximizedId === msg.id ? null : s.maximizedId,
+      }))
+      break
+    case 'maximize': set({ maximizedId: msg.id ?? null }); break
+    case 'activity':
+      set((s) => ({
+        activity: [msg as Activity, ...s.activity].slice(0, 400),
+        lastMcpAt: msg.source === 'mcp' ? Date.now() : s.lastMcpAt,
+      }))
+      break
+    case 'library': set({ custom: msg.custom, favorites: msg.favorites }); break
+  }
+})
+
+export async function refreshLibrary() {
+  const lib = await call('library_get')
+  set({ builtin: lib.builtin, custom: lib.custom, favorites: lib.favorites, recent: lib.recent })
+}
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  iphone: 'iPhone',
+  'android-phone': 'Android',
+  ipad: 'iPad',
+  'android-tablet': 'Android tablet',
+  'laptop-small': 'Small laptop',
+  'laptop-standard': 'Standard laptop',
+  'laptop-large': 'Large laptop',
+  'laptop-hidpi': 'High-res laptop',
+  chromebook: 'Chromebook',
+  desktop: 'Desktop',
+  'desktop-qhd': '2K / QHD',
+  'desktop-ultrawide': 'Ultrawide',
+  'desktop-4k5k': '4K / 5K',
+  custom: 'Custom',
+}

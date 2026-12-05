@@ -76,8 +76,11 @@ wrap_client! {
 wrap_life_span_handler! {
     struct ShellLifeSpan;
     impl LifeSpanHandler {
-        fn on_after_created(&self, _browser: Option<&mut Browser>) {
+        fn on_after_created(&self, browser: Option<&mut Browser>) {
             OPEN_BROWSERS.fetch_add(1, Ordering::SeqCst);
+            if let Some(host) = browser.and_then(|b| b.host()) {
+                engine::set_shell_host(host);
+            }
         }
         fn on_before_popup(
             &self,

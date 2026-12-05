@@ -1,0 +1,127 @@
+import { useShallow } from 'zustand/react/shallow'
+import { Columns3, Minus, Plus, ScanLine } from 'lucide-react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { fitScale, flow, PAD } from '../lib/layout'
+import { send } from '../lib/rpc'
+import { orderedViewports, set, useStore } from '../lib/store'
+import { Button, IconButton } from './ui'
+import { ViewportFrame } from './ViewportFrame'
+
+const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 1]
+
+export function Workspace() {
+  const viewports = useStore(useShallow((s) => orderedViewports(s)))
+  const zoom = useStore((s) => s.zoom)
+  const columns = useStore((s) => s.columns)
+  const maximizedId = useStore((s) => s.maximizedId)
+  const blocked = useStore((s) => s.libraryOpen)
+  const scroller = useRef<HTMLDivElement>(null)
+  const bodies = useRef(new Map<number, HTMLDivElement>())
+  const [size, setSize] = useState({ w: 0, h: 0 })
+  const [scrollTick, setScrollTick] = useState(0)
+
+  useLayoutEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const shown = maximizedId != null ? viewports.filter((v) => v.id === maximizedId) : viewports
+  const boxes = useMemo(() => shown.map((v) => ({ id: v.id, w: v.width, h: v.height })), [shown])
+  const scale = zoom === 'fit' || maximizedId != null ? fitScale(boxes, size.w, size.h, columns) : zoom
+  const { placed, contentW, contentH } = useMemo(() => flow(boxes, scale, size.w, columns), [boxes, scale, size.w, columns])
+  const scaleRef = useRef(scale)
+  scaleRef.current = scale
+
+  // Report where each viewport body sits so the core can place the native browser there.
+  const report = useCallback(() => {
+    const host = scroller.current?.getBoundingClientRect()
+    if (!host) return
+    const slots = viewports.map((v) => {
+      const el = bodies.current.get(v.id)
+      if (!el || blocked || (maximizedId != null && v.id !== maximizedId)) return { id: v.id, x: 0, y: 0, width: 0, height: 0, scale: scaleRef.current, visible: false }
+      const r = el.getBoundingClientRect()
+      // Native views can't be clipped, so a frame is shown only when fully inside the workspace.
+      const inside = r.top >= host.top - 0.5 && r.left >= host.left - 0.5 && r.bottom <= host.bottom + 0.5 && r.right <= host.right + 0.5
+      return { id: v.id, x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height), scale: scaleRef.current, visible: inside }
+    })
+    send('layout', { slots })
+    return slots
+  }, [viewports, blocked, maximizedId])
+
+  const [hiddenIds, setHiddenIds] = useState<Set<number>>(new Set())
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const slots = report()
+      if (slots) {
+        const next = slots.filter((s) => !s.visible).map((s) => s.id).sort().join(',')
+        setHiddenIds((prev) => ([...prev].sort().join(',') === next ? prev : new Set(next ? next.split(',').map(Number) : [])))
+      }
+    })
+    return () => cancelAnimationFrame(id)
+  }, [report, placed, scrollTick, size])
+
+  useEffect(() => {
+    const onResize = () => setScrollTick((n) => n + 1)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const stepZoom = (dir: 1 | -1) => {
+    const cur = scale
+    const next = dir > 0 ? ZOOMS.find((z) => z > cur + 0.001) : [...ZOOMS].reverse().find((z) => z < cur - 0.001)
+    set({ zoom: next ?? (dir > 0 ? 1 : ZOOMS[0]) })
+  }
+
+  return (
+    <section className="flex min-w-0 flex-1 flex-col">
+      <div
+        ref={scroller}
+        className="relative min-h-0 flex-1 overflow-auto"
+        onScroll={() => setScrollTick((n) => n + 1)}
+        style={{ backgroundImage: 'radial-gradient(var(--color-line) 1px, transparent 1px)', backgroundSize: '24px 24px', backgroundPosition: `${PAD}px ${PAD}px` }}
+      >
+        <div className="relative" style={{ width: Math.max(contentW, 1), height: Math.max(contentH, 1) }}>
+          {placed.map((p) => {
+            const v = shown.find((x) => x.id === p.id)!
+            return (
+              <ViewportFrame key={p.id} v={v} x={p.x} y={p.y} w={p.w} h={p.h} scale={p.scale} hidden={hiddenIds.has(p.id)}
+                bodyRef={(el) => { if (el) bodies.current.set(p.id, el); else bodies.current.delete(p.id) }} />
+            )
+          })}
+        </div>
+        {viewports.length === 0 && <EmptyState />}
+      </div>
+      <footer className="flex h-9 shrink-0 items-center gap-1 border-t border-line bg-panel px-3 text-[12px] text-muted">
+        <span className="num">{viewports.length} viewport{viewports.length === 1 ? '' : 's'}</span>
+        {maximizedId != null && <Button className="ml-2 h-6" variant="outline" onClick={() => set({ maximizedId: null })}>Back to grid</Button>}
+        <span className="flex-1" />
+        <Columns3 size={13} className="text-faint" />
+        <select value={columns} onChange={(e) => set({ columns: Number(e.target.value) })} aria-label="Columns"
+          className="h-6 rounded bg-transparent px-1 text-[12px] outline-none hover:bg-raised">
+          <option value={0}>Auto columns</option>
+          {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} per row</option>)}
+        </select>
+        <div className="mx-2 h-4 w-px bg-line" />
+        <IconButton label="Zoom out" onClick={() => stepZoom(-1)}><Minus size={13} /></IconButton>
+        <span className="num w-11 text-center">{Math.round(scale * 100)}%</span>
+        <IconButton label="Zoom in" onClick={() => stepZoom(1)}><Plus size={13} /></IconButton>
+        <Button className="h-6" variant={zoom === 'fit' ? 'outline' : 'ghost'} onClick={() => set({ zoom: 'fit' })}><ScanLine size={13} />Fit</Button>
+      </footer>
+    </section>
+  )
+}
+
+function EmptyState() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center">
+      <div className="max-w-sm text-center">
+        <p className="text-[15px] font-medium">No devices yet</p>
+        <p className="mt-1 text-muted">Pick the phones, tablets and screens you want to test. Each one runs its own Chromium page with separate cookies and storage.</p>
+        <Button variant="primary" className="mt-4" onClick={() => set({ libraryOpen: true })}>Choose devices</Button>
+      </div>
+    </div>
+  )
+}
