@@ -3,7 +3,7 @@ import type { Activity, Category, DevicePreset, Report, ViewportInfo } from './t
 import { call, onConnection, onEvent } from './rpc'
 
 export type Zoom = 'fit' | number
-export type Panel = 'device' | 'issues' | 'console' | 'network' | 'activity'
+export type Panel = 'device' | 'element' | 'issues' | 'console' | 'network' | 'activity'
 
 export interface SyncOptions {
   navigation: boolean
@@ -38,6 +38,7 @@ interface State {
   report: Report | null
   testing: boolean
   layoutTick: number
+  picking: number | null
   resources: { rssMB: number; cpuPercent: number; processes: number; systemTotalMB: number; systemAvailableMB: number } | null
 }
 
@@ -72,6 +73,7 @@ export const useStore = create<State>(() => ({
   testing: false,
   resources: null,
   layoutTick: 0,
+  picking: null,
 }))
 
 export const set = useStore.setState

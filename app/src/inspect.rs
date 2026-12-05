@@ -23,6 +23,8 @@ pub async fn run(method: &str, p: &Value) -> Option<ApiResult<Value>> {
         "inspect_performance" => performance(p).await,
         "compare_viewports" => compare_viewports(p).await,
         "run_responsive_test" => responsive_test(p).await,
+        "inspect_pick" => pick(p).await,
+        "inspect_node" => inspect_node(p).await,
         "get_responsive_report" => {
             let last = LAST_REPORT.lock().ok().and_then(|r| r.clone());
             match last {
@@ -389,4 +391,53 @@ async fn responsive_test(p: &Value) -> ApiResult<Value> {
     if let Ok(mut l) = LAST_REPORT.lock() { *l = Some(report.clone()); }
     crate::events::emit("report", json!({ "report": report }));
     Ok(report)
+}
+
+/// Toggles the DevTools-style element picker inside one viewport.
+async fn pick(p: &Value) -> ApiResult<Value> {
+    let id = arg_u32(p, "id")?;
+    let on = p.get("enabled").and_then(Value::as_bool).unwrap_or(true);
+    if on {
+        cdp::call(id, "DOM.enable", json!({})).await?;
+        cdp::call(id, "Overlay.enable", json!({})).await?;
+    }
+    let rgba = |r: u8, g: u8, b: u8, a: f64| json!({ "r": r, "g": g, "b": b, "a": a });
+    cdp::call(id, "Overlay.setInspectMode", json!({
+        "mode": if on { "searchForNode" } else { "none" },
+        "highlightConfig": {
+            "showInfo": true, "showStyles": false, "showRulers": false, "showExtensionLines": false,
+            "contentColor": rgba(143, 176, 255, 0.28), "paddingColor": rgba(111, 207, 151, 0.28),
+            "borderColor": rgba(230, 192, 105, 0.45), "marginColor": rgba(240, 122, 122, 0.22),
+        }
+    })).await?;
+    Ok(json!({ "picking": on }))
+}
+
+/// Details for a node chosen with the picker (by backend node id).
+async fn inspect_node(p: &Value) -> ApiResult<Value> {
+    let id = arg_u32(p, "id")?;
+    let backend = p.get("backend_node_id").and_then(Value::as_u64).ok_or_else(|| ApiError::bad_request("`backend_node_id` is required"))?;
+    cdp::eval(id, FIND_JS).await?;
+    let obj = cdp::call(id, "DOM.resolveNode", json!({ "backendNodeId": backend })).await?;
+    let object_id = obj.pointer("/object/objectId").and_then(Value::as_str)
+        .ok_or_else(|| ApiError::new("ELEMENT_NOT_FOUND", "The picked element no longer exists"))?;
+    let r = cdp::call(id, "Runtime.callFunctionOn", json!({
+        "objectId": object_id, "returnByValue": true,
+        "functionDeclaration": format!(r#"function() {{
+            const el = this.nodeType === 1 ? this : this.parentElement;
+            const st = getComputedStyle(el); const r = el.getBoundingClientRect();
+            const num = (v) => Math.round(parseFloat(v) * 10) / 10 || 0;
+            const side = (p) => [num(st[p + 'Top'] ?? st.getPropertyValue(p + '-top')), num(st[p + 'Right'] ?? st.getPropertyValue(p + '-right')), num(st[p + 'Bottom'] ?? st.getPropertyValue(p + '-bottom')), num(st[p + 'Left'] ?? st.getPropertyValue(p + '-left'))];
+            const styles = {{}}; for (const k of {STYLE_PROPS}) {{ const v = st.getPropertyValue(k); if (v) styles[k] = v; }}
+            const attrs = {{}}; for (const a of el.attributes) attrs[a.name] = a.value.slice(0, 160);
+            return {{ selector: window.__vpPath(el), tag: el.tagName.toLowerCase(), id: el.id || null, classes: [...el.classList],
+              attributes: attrs, text: (el.innerText || '').trim().slice(0, 200),
+              box: {{ x: Math.round(r.left), y: Math.round(r.top + scrollY), width: Math.round(r.width * 10) / 10, height: Math.round(r.height * 10) / 10 }},
+              margin: side('margin'), padding: side('padding'),
+              border: [num(st.borderTopWidth), num(st.borderRightWidth), num(st.borderBottomWidth), num(st.borderLeftWidth)],
+              accessibleName: window.__vpAccName(el), role: el.getAttribute('role'), computed: styles,
+              overflows: el.scrollWidth > el.clientWidth + 1, viewportWidth: document.documentElement.clientWidth }};
+        }}"#),
+    })).await?;
+    Ok(r.pointer("/result/value").cloned().unwrap_or(Value::Null))
 }

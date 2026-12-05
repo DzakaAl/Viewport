@@ -467,6 +467,14 @@ fn push_limited(buf: &mut VecDeque<Value>, v: Value, limit: usize) {
 }
 
 pub fn on_cdp_event(id: u32, method: &str, p: Value) {
+    if method == "Overlay.inspectNodeRequested" {
+        let backend = p["backendNodeId"].clone();
+        if let Some(h) = host(id) {
+            cdp::fire(&h, "Overlay.setInspectMode", json!({ "mode": "none", "highlightConfig": {} }));
+        }
+        events::emit("node_picked", json!({ "id": id, "backendNodeId": backend }));
+        return;
+    }
     if method == "Runtime.bindingCalled" && p["name"] == "__vpScroll" {
         if SYNC_SCROLL.load(Ordering::Relaxed)
             && let Ok(pos) = serde_json::from_str::<Value>(p["payload"].as_str().unwrap_or("{}"))

@@ -5,12 +5,14 @@ import { CATEGORY_LABELS, set, useStore, type Panel } from '../lib/store'
 import type { Activity, ConsoleEntry, NetworkEntry, ViewportInfo } from '../lib/types'
 import { IconButton } from './ui'
 import { IssuesPanel } from './IssuesPanel'
+import { ElementPanel } from './ElementPanel'
 
 const TABS: { id: Panel; label: string }[] = [
   { id: 'device', label: 'Device' },
+  { id: 'element', label: 'Element' },
   { id: 'issues', label: 'Issues' },
   { id: 'console', label: 'Console' },
-  { id: 'network', label: 'Network' },
+  { id: 'network', label: 'Net' },
   { id: 'activity', label: 'AI' },
 ]
 
@@ -20,7 +22,7 @@ export function Inspector() {
   const report = useStore((s) => s.report)
   return (
     <aside className="flex w-[340px] shrink-0 flex-col border-l border-line bg-panel">
-      <div className="flex h-10 shrink-0 items-end gap-3 border-b border-line px-3">
+      <div className="flex h-10 shrink-0 items-end gap-2.5 border-b border-line px-3">
         {TABS.map((t) => (
           <button key={t.id} type="button" onClick={() => set({ panel: t.id })}
             className={`-mb-px h-9 border-b-2 text-[12.5px] ${panel === t.id ? 'border-blueprint text-fg' : 'border-transparent text-muted hover:text-fg'}`}>
@@ -32,7 +34,7 @@ export function Inspector() {
         ))}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {panel === 'activity' ? <ActivityPanel /> : panel === 'issues' ? <IssuesPanel /> : !v ? <p className="p-4 text-muted">Select a viewport to inspect it.</p>
+        {panel === 'activity' ? <ActivityPanel /> : panel === 'issues' ? <IssuesPanel /> : panel === 'element' ? <ElementPanel /> : !v ? <p className="p-4 text-muted">Select a viewport to inspect it.</p>
           : panel === 'device' ? <DevicePanel v={v} /> : panel === 'console' ? <ConsolePanel v={v} /> : <NetworkPanel v={v} />}
       </div>
     </aside>
