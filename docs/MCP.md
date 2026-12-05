@@ -58,6 +58,11 @@ They are downscaled to 1568px on the longest side by default (`max_size` changes
 5. Edit the site's source with the agent's own file tools. Viewport never writes source files.
 6. `reload_all`, then `compare_screenshots` and `run_responsive_test` again.
 
+This loop was run end to end with Claude Code (Sonnet) against `tests/fixture/index.html`:
+it saved a baseline, found the 523px sideways scroll on iPhone, the overflowing 900px box,
+the `nowrap` navbar and the 10px text, edited the file, reloaded, re-tested (only the
+intentionally broken image remained) and compared screenshots.
+
 Example prompt:
 
 > Check every open viewport of this site for responsive problems in the navbar, typography,

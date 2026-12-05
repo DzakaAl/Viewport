@@ -200,7 +200,11 @@ const ISSUES_JS: &str = r#"
         // Two undersized targets: their 24px circles must not intersect.
         return small(q) && Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy) < 24;
       });
-      if (!crowded) continue;
+      if (!crowded) {
+        // Passes WCAG through spacing, but very small targets are still easy to miss on touch screens.
+        if (Math.min(r.width, r.height) < 20) { taps++; add('suggestion', 'small-tap-target', `Tap target is only ${Math.round(r.width)}×${Math.round(r.height)}px. It passes WCAG 2.2 thanks to spacing, but 24px or more is easier to hit.`, el, { width: Math.round(r.width), height: Math.round(r.height) }); }
+        continue;
+      }
       taps++; add('medium', 'small-tap-target', `Tap target is ${Math.round(r.width)}×${Math.round(r.height)}px and sits close to other controls (WCAG 2.2 asks for 24×24 or enough spacing).`, el, { width: Math.round(r.width), height: Math.round(r.height) });
     }
   }
