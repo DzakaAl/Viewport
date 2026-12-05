@@ -13,6 +13,9 @@ pub async fn run(method: &str, p: Value) -> ApiResult<Value> {
     if let Some(r) = crate::inspect::run(method, &p).await {
         return r;
     }
+    if let Some(r) = crate::imaging::run(method, &p).await {
+        return r;
+    }
     match method {
         "get_screenshot" => {
             let id = arg_u32(&p, "id")?;
