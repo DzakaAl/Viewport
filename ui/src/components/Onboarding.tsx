@@ -5,7 +5,15 @@ import { set, toast, useStore } from '../lib/store'
 
 /** First-run checklist. Each step ticks itself off from real app state. */
 export function Onboarding() {
-  const [hidden, setHidden] = useState(() => localStorage.getItem('viewport.onboarding') === 'done')
+  // Shown only during the very first session after install; later launches start clean.
+  const [hidden, setHidden] = useState(() => {
+    const seen = localStorage.getItem('viewport.onboarding')
+    if (seen === 'done') return true
+    if (seen === 'shown' && sessionStorage.getItem('viewport.onboardingSession') !== '1') return true
+    localStorage.setItem('viewport.onboarding', 'shown')
+    sessionStorage.setItem('viewport.onboardingSession', '1')
+    return false
+  })
   const url = useStore((s) => s.url)
   const count = useStore((s) => s.viewports.length)
   const picked = useStore((s) => s.recent.length > 3)
