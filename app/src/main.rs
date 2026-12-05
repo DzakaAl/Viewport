@@ -10,6 +10,7 @@ mod config;
 mod devices;
 mod engine;
 mod events;
+mod inspect;
 mod library;
 mod server;
 mod tools;

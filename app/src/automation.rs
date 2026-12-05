@@ -136,11 +136,13 @@ async fn input_scale(id: u32) -> f64 {
     on_ui(move || engine::info(id).map(|i| i.scale)).await.ok().flatten().unwrap_or(1.0)
 }
 
-async fn mouse(id: u32, kind: &str, x: f64, y: f64, mut extra: Value) -> ApiResult<()> {
+async fn mouse(id: u32, kind: &str, x: f64, y: f64, extra: Value) -> ApiResult<()> {
     let s = input_scale(id).await;
+    // Wheel deltas are scaled down by the compositor, so pre-divide to scroll `delta` CSS px.
+    let mut extra = extra;
     for k in ["deltaX", "deltaY"] {
         if let Some(d) = extra.get(k).and_then(Value::as_f64) {
-            extra[k] = json!(d * s);
+            extra[k] = json!(d / s.max(0.01));
         }
     }
     let mut params = json!({ "type": kind, "x": x * s, "y": y * s });
