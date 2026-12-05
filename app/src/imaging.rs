@@ -289,7 +289,13 @@ async fn compare(p: &Value) -> ApiResult<Value> {
         let before = image::load_from_memory(&bytes).map_err(|e| ApiError::new("INTERNAL", e.to_string()))?.to_rgba8();
         let after = decode(screenshot(id, full).await?["data"].as_str().unwrap_or(""))?;
         let d = diff(&before, &after, threshold);
+        let images = if p.get("include_images").and_then(Value::as_bool) == Some(true) {
+            json!({ "before": encode(&fit(before.clone(), max))?, "after": encode(&fit(after.clone(), max))? })
+        } else {
+            Value::Null
+        };
         results.push(json!({
+            "images": images,
             "id": id, "device": info.device.name, "size": format!("{}×{}", info.width, info.height),
             "changedPercent": (d.percent * 100.0).round() / 100.0, "changed": d.percent > 0.01, "resized": d.resized,
             "regions": d.regions, "mimeType": "image/png", "diff": encode(&fit(d.image, max))?,

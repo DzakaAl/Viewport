@@ -205,7 +205,7 @@ fn to_content(tool: &str, result: &Value) -> Vec<ContentBlock> {
         "compare_screenshots" => {
             let mut out = Vec::new();
             for r in result["results"].as_array().into_iter().flatten() {
-                out.push(ContentBlock::text(pretty(&without(r, "diff"))));
+                out.push(ContentBlock::text(pretty(&without(&without(r, "diff"), "images"))));
                 if r["changed"] == true {
                     out.extend(image_block(r, "diff"));
                 }

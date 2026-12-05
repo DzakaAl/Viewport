@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Link2, PanelRight, Plus, RotateCw, Square, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, GitCompare, Link2, PanelRight, Plus, RotateCw, Square, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { history, openAll, reloadAll } from '../lib/actions'
 import { set, useStore } from '../lib/store'
@@ -64,7 +64,8 @@ export function Toolbar() {
         <Button variant="primary" type="submit" className="h-6">Open all</Button>
       </form>
       <SyncMenu />
-      <Button variant="outline" onClick={() => set({ libraryOpen: true, libraryCategory: 'all' })}><Plus size={14} />Add device</Button>
+      <Button variant="ghost" onClick={() => set({ compareOpen: true, libraryOpen: false })}><GitCompare size={14} />Compare</Button>
+      <Button variant="outline" onClick={() => set({ libraryOpen: true, compareOpen: false, libraryCategory: 'all' })}><Plus size={14} />Add device</Button>
       <McpStatus />
       <IconButton label={inspectorOpen ? 'Hide inspector' : 'Show inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
         <PanelRight size={15} />
