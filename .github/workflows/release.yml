@@ -87,6 +87,8 @@ jobs:
                   else
                     cp target/release/viewport "dist/$NAME/"
                     strip "dist/$NAME/libcef.so" || true
+                    cp packaging/linux/install.sh "dist/$NAME/"
+                    mkdir -p "dist/$NAME/icons" && cp app/assets/icons/viewport-*.png "dist/$NAME/icons/"
                   fi
                   cp README.md docs/MCP.md "dist/$NAME/" 2>/dev/null || true
                   cd dist

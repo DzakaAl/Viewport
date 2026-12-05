@@ -136,6 +136,16 @@ wrap_window_delegate! {
         fn on_window_created(&self, window: Option<&mut Window>) {
             let Some(window) = window else { return };
             window.set_title(Some(&CefString::from("Viewport")));
+            if let Some(mut icon) = image_create() {
+                icon.add_png(1.0, Some(include_bytes!("../assets/icons/viewport-64.png")));
+                icon.add_png(2.0, Some(include_bytes!("../assets/icons/viewport-128.png")));
+                window.set_window_icon(Some(&mut icon));
+                let mut app_icon = image_create();
+                if let Some(a) = app_icon.as_mut() {
+                    a.add_png(1.0, Some(include_bytes!("../assets/icons/viewport-256.png")));
+                }
+                window.set_window_app_icon(app_icon.as_mut());
+            }
             if let Some(shell) = self.shell.borrow().as_ref() {
                 window.add_child_view(Some(&mut View::from(shell)));
             }
