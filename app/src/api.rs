@@ -309,6 +309,23 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
         // --- devices / library -----------------------------------------------------
         "list_devices" => Ok(crate::library::search(&p)),
         "get_settings" => Ok(crate::library::settings()),
+        "open_external" if source == "ui" => {
+            let url = arg_str(&p, "url")?;
+            if !(url.starts_with("http://") || url.starts_with("https://")) {
+                return Err(ApiError::bad_request("only http(s) URLs can be opened in the system browser"));
+            }
+            #[cfg(target_os = "linux")]
+            let cmd = "xdg-open";
+            #[cfg(target_os = "macos")]
+            let cmd = "open";
+            #[cfg(target_os = "windows")]
+            let cmd = "explorer";
+            std::process::Command::new(cmd)
+                .arg(url)
+                .spawn()
+                .map_err(|e| ApiError::new("IO_ERROR", e.to_string()))?;
+            Ok(ok())
+        }
         "set_settings" => crate::library::set_settings(&p),
         "open_folder" if source == "ui" => crate::library::open_folder(p.get("which").and_then(Value::as_str).unwrap_or("")),
         m if m.starts_with("library_") => crate::library::handle(m, &p),

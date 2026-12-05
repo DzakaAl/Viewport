@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Maximize2, Minimize2, Min
 import { memo, useState } from 'react'
 import { focusViewport, history, navigateOne, recover, reload, removeViewport, rotate, saveScreenshot } from '../lib/actions'
 import { call } from '../lib/rpc'
-import { set, useStore } from '../lib/store'
+import { set, toast, useStore } from '../lib/store'
 import type { ViewportInfo } from '../lib/types'
 import { useOverlayBlocker } from '../lib/useOverlayBlocker'
 import { Ruler } from './Ruler'
@@ -67,6 +67,8 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
                   <MenuItem icon={<Camera size={13} />} onClick={() => saveScreenshot(v.id, true)}>Save full-page screenshot</MenuItem>
                   <MenuItem onClick={() => setEditing(true)}>Open URL in this viewport…</MenuItem>
                   <MenuItem onClick={() => setSizing(true)}>Custom size…</MenuItem>
+                  <MenuItem onClick={() => { navigator.clipboard.writeText(v.url); toast('URL copied') }}>Copy URL</MenuItem>
+                  <MenuItem disabled={!/^https?:/.test(v.url)} onClick={() => call('open_external', { url: v.url }).catch((e: Error) => toast(e.message, 'error'))}>Open in default browser</MenuItem>
                   <div className="my-1 h-px bg-line" />
                   <MenuItem icon={<X size={13} />} danger onClick={() => removeViewport(v.id)}>Remove viewport</MenuItem>
                 </div>
