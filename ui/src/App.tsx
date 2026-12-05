@@ -13,6 +13,7 @@ export default function App() {
   const libraryOpen = useStore((s) => s.libraryOpen)
   const compareOpen = useStore((s) => s.compareOpen)
   const inspectorOpen = useStore((s) => s.inspectorOpen)
+  const sidebarOpen = useStore((s) => s.sidebarOpen)
   const connected = useStore((s) => s.connected)
   const toast = useStore((s) => s.toast)
   useOverlayBlocker(libraryOpen || compareOpen)
@@ -38,7 +39,7 @@ export default function App() {
     <div className="flex h-full flex-col">
       <Toolbar />
       <div className="flex min-h-0 flex-1">
-        <Sidebar />
+        {sidebarOpen && <Sidebar />}
         {libraryOpen ? <DeviceLibrary /> : compareOpen ? <ComparePanel /> : <Workspace />}
         {inspectorOpen && !libraryOpen && !compareOpen && <Inspector />}
       </div>

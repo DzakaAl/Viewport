@@ -27,6 +27,7 @@ interface State {
   compareOpen: boolean
   libraryCategory: string
   inspectorOpen: boolean
+  sidebarOpen: boolean
   panel: Panel
   sync: SyncOptions
   builtin: DevicePreset[]
@@ -63,6 +64,7 @@ export const useStore = create<State>(() => ({
   compareOpen: false,
   libraryCategory: 'all',
   inspectorOpen: saved.inspectorOpen ?? true,
+  sidebarOpen: saved.sidebarOpen ?? true,
   panel: 'device',
   sync: { navigation: true, reload: true, history: false, scroll: false, orientation: false, ...saved.sync },
   builtin: [],
@@ -85,7 +87,7 @@ export const set = useStore.setState
 export const get = useStore.getState
 
 useStore.subscribe((s) => {
-  const ws = { url: s.url, zoom: s.zoom, columns: s.columns, inspectorOpen: s.inspectorOpen, sync: s.sync,
+  const ws = { url: s.url, zoom: s.zoom, columns: s.columns, inspectorOpen: s.inspectorOpen, sidebarOpen: s.sidebarOpen, sync: s.sync,
     devices: s.order.map((id) => { const v = s.viewports.find((x) => x.id === id); return v && { id: v.device.id, device: v.device.category === 'custom' || v.device.id.startsWith('custom-size-') ? v.device : undefined, orientation: v.orientation } }).filter(Boolean) }
   localStorage.setItem('viewport.ui', JSON.stringify(ws))
 })

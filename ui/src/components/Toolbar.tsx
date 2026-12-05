@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, GitCompare, Link2, PanelRight, Plus, RotateCw, Settings, Square, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, GitCompare, Link2, PanelLeft, PanelRight, Plus, RotateCw, Settings, Square, X } from 'lucide-react'
 import { SettingsDialog } from './SettingsDialog'
 import { useEffect, useRef, useState } from 'react'
 import { history, openAll, reloadAll } from '../lib/actions'
@@ -22,6 +22,7 @@ export function Toolbar() {
   const activeId = useStore((s) => s.activeId)
   const loading = useStore((s) => s.viewports.some((v) => v.loading))
   const inspectorOpen = useStore((s) => s.inspectorOpen)
+  const sidebarOpen = useStore((s) => s.sidebarOpen)
   const [draft, setDraft] = useState(url)
   const [settings, setSettings] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -38,7 +39,10 @@ export function Toolbar() {
 
   return (
     <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-3">
-      <div className="flex w-[196px] shrink-0 items-center gap-2 pl-1">
+      <IconButton label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'} active={!sidebarOpen} onClick={() => set({ sidebarOpen: !sidebarOpen })}>
+        <PanelLeft size={15} />
+      </IconButton>
+      <div className={`flex shrink-0 items-center gap-2 pl-1 ${sidebarOpen ? 'w-[160px]' : 'w-auto pr-2'}`}>
         <Logo />
         <span className="text-[14px] font-semibold tracking-[-0.01em]">Viewport</span>
       </div>
@@ -70,7 +74,7 @@ export function Toolbar() {
       <Button variant="outline" onClick={() => set({ libraryOpen: true, compareOpen: false, libraryCategory: 'all' })}><Plus size={14} />Add device</Button>
       <McpStatus />
       <IconButton label="Workspace settings" onClick={() => setSettings(true)}><Settings size={15} /></IconButton>
-      <IconButton label={inspectorOpen ? 'Hide inspector' : 'Show inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
+      <IconButton label={inspectorOpen ? 'Collapse inspector' : 'Expand inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
         <PanelRight size={15} />
       </IconButton>
       {settings && <SettingsDialog onClose={() => setSettings(false)} />}
