@@ -5,6 +5,7 @@ import { call } from '../lib/rpc'
 import { CATEGORY_LABELS, refreshLibrary, set, toast, useStore } from '../lib/store'
 import type { Category, DevicePreset } from '../lib/types'
 import { Button, IconButton } from './ui'
+import { matchesQuery } from '../lib/search'
 
 export function DeviceLibrary() {
   const category = useStore((s) => s.libraryCategory)
@@ -27,15 +28,7 @@ export function DeviceLibrary() {
     else if (category !== 'all') l = l.filter((d) => d.category === category)
     const tokens = query.toLowerCase().split(/\s+/).filter(Boolean)
     return l.filter((d) => {
-      const words = `${d.name} ${d.manufacturer ?? ''} ${CATEGORY_LABELS[d.category]}`.toLowerCase()
-      const size = `${d.viewport.width}x${d.viewport.height}`
-      // Words match anywhere in the name; numbers match whole words ("9" ≠ "915") or exact sizes; "390x844" matches the size.
-      const matches = (t: string) => {
-        if (/^\d+\s*[x×]\s*\d+$/.test(t)) return size === t.replace(/\s|×/g, (c) => (c === '×' ? 'x' : ''))
-        if (/^\d+$/.test(t)) return new RegExp(`(^|[^\\d])${t}([^\\d]|$)`).test(words) || String(d.viewport.width) === t || String(d.viewport.height) === t
-        return words.includes(t)
-      }
-      if (!tokens.every(matches)) return false
+      if (!matchesQuery(d, tokens, CATEGORY_LABELS[d.category])) return false
       if (dpr !== 'any' && (dpr === '3+' ? d.dpr < 3 : Math.abs(d.dpr - Number(dpr)) > 0.3)) return false
       if (orientation !== 'any' && d.defaultOrientation !== orientation) return false
       return true
