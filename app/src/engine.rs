@@ -165,6 +165,28 @@ thread_local! {
     static SHELL_VIEW: RefCell<Option<BrowserView>> = const { RefCell::new(None) };
 }
 
+pub fn debug_geometry() -> Value {
+    let win = with(|e| e.window.clone());
+    let shell = SHELL_VIEW.with(|s| s.borrow().clone());
+    let r = |r: Rect| json!([r.x, r.y, r.width, r.height]);
+    let ov: Vec<Value> = with(|e| {
+        e.viewports
+            .iter()
+            .filter_map(|v| {
+                v.overlay
+                    .as_ref()
+                    .map(|o| json!({"id": v.id, "bounds": r(o.bounds()), "screen": r(o.bounds_in_screen())}))
+            })
+            .collect()
+    });
+    json!({
+        "window": win.as_ref().map(|w| r(w.bounds())), "windowScreen": win.as_ref().map(|w| r(w.bounds_in_screen())),
+        "client": win.as_ref().map(|w| r(w.client_area_bounds_in_screen())),
+        "shellScreen": shell.as_ref().map(|s| r(View::from(s).bounds_in_screen())), "shellBounds": shell.as_ref().map(|s| r(View::from(s).bounds())),
+        "overlays": ov,
+    })
+}
+
 pub fn set_shell_view(view: BrowserView) {
     SHELL_VIEW.with(|s| *s.borrow_mut() = Some(view));
 }
@@ -172,18 +194,16 @@ pub fn set_shell_view(view: BrowserView) {
 /// Where the shell's (0,0) sits in window coordinates. Overlays are positioned in window
 /// coordinates while the shell reports DOM coordinates, so window decorations would shift them.
 pub fn shell_origin() -> (i32, i32) {
-    SHELL_VIEW.with(|s| {
-        s.borrow()
-            .as_ref()
-            .map(|v| {
-                let mut p = Point { x: 0, y: 0 };
-                if View::from(v).convert_point_to_window(Some(&mut p)) != 0 {
-                    (p.x, p.y)
-                } else {
-                    (0, 0)
-                }
-            })
-            .unwrap_or((0, 0))
+    // Overlays live in window-surface coordinates, which include client-side decorations
+    // (title bar, shadow insets on Wayland). The shell starts at the client area.
+    let win = with(|e| e.window.clone());
+    SHELL_VIEW.with(|s| match (s.borrow().as_ref(), win) {
+        (Some(v), Some(w)) => {
+            let sv = View::from(v).bounds_in_screen();
+            let wb = w.bounds_in_screen();
+            (sv.x - wb.x, sv.y - wb.y)
+        }
+        _ => (0, 0),
     })
 }
 
