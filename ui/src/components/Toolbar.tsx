@@ -86,7 +86,7 @@ function SyncMenu() {
   return (
     <div className="relative">
       <Button variant="ghost" onClick={() => setOpen(!open)} aria-expanded={open}>
-        Sync <span className={`num rounded px-1 text-2xs ${on ? 'bg-blueprint-dim text-blueprint' : 'bg-raised text-faint'}`}>{on}/4</span>
+        Sync <span className={`num rounded px-1 text-2xs ${on ? 'bg-blueprint-dim text-blueprint' : 'bg-raised text-faint'}`}>{on}/5</span>
       </Button>
       {open && (
         <>
@@ -97,6 +97,7 @@ function SyncMenu() {
             <Toggle label="Reload" checked={sync.reload} onChange={(v) => set({ sync: { ...sync, reload: v } })} />
             <Toggle label="Back / forward" checked={sync.history} onChange={(v) => set({ sync: { ...sync, history: v } })} />
             <Toggle label="Scroll position" checked={sync.scroll} onChange={(v) => set({ sync: { ...sync, scroll: v } })} />
+            <Toggle label="Orientation (phones and tablets)" checked={sync.orientation} onChange={(v) => set({ sync: { ...sync, orientation: v } })} />
           </div>
         </>
       )}

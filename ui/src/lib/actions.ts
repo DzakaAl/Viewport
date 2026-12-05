@@ -38,8 +38,11 @@ export const addDevices = wrap(async (devices: DevicePreset[]) => {
 
 export const removeViewport = wrap((id: number) => call('remove_viewport', { id }))
 
-export const rotate = wrap((v: ViewportInfo) =>
-  call('set_orientation', { id: v.id, orientation: (v.orientation === 'portrait' ? 'landscape' : 'portrait') as Orientation }))
+export const rotate = wrap(async (v: ViewportInfo) => {
+  const orientation: Orientation = v.orientation === 'portrait' ? 'landscape' : 'portrait'
+  const targets = get().sync.orientation ? get().viewports.filter((x) => x.device.mobile || x.device.touch || x.id === v.id) : [v]
+  for (const t of targets) await call('set_orientation', { id: t.id, orientation })
+})
 
 export const recover = wrap((id: number) => call('recover_viewport', { id }))
 

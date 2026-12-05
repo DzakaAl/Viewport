@@ -10,6 +10,7 @@ export interface SyncOptions {
   reload: boolean
   history: boolean
   scroll: boolean
+  orientation: boolean
 }
 
 interface State {
@@ -62,7 +63,7 @@ export const useStore = create<State>(() => ({
   libraryCategory: 'all',
   inspectorOpen: saved.inspectorOpen ?? true,
   panel: 'device',
-  sync: saved.sync ?? { navigation: true, reload: true, history: false, scroll: false },
+  sync: { navigation: true, reload: true, history: false, scroll: false, orientation: false, ...saved.sync },
   builtin: [],
   custom: [],
   favorites: [],
