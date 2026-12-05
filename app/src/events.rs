@@ -9,6 +9,10 @@ fn bus() -> &'static broadcast::Sender<String> {
     BUS.get_or_init(|| broadcast::channel(512).0)
 }
 
+pub fn receivers() -> usize {
+    bus().receiver_count()
+}
+
 pub fn subscribe() -> broadcast::Receiver<String> {
     bus().subscribe()
 }

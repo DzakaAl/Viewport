@@ -96,6 +96,7 @@ export function Workspace() {
       </div>
       <footer className="flex h-9 shrink-0 items-center gap-1 border-t border-line bg-panel px-3 text-[12px] text-muted">
         <span className="num">{viewports.length} viewport{viewports.length === 1 ? '' : 's'}</span>
+        <Resources />
         {maximizedId != null && <Button className="ml-2 h-6" variant="outline" onClick={() => set({ maximizedId: null })}>Back to grid</Button>}
         <span className="flex-1" />
         <Columns3 size={13} className="text-faint" />
@@ -123,5 +124,18 @@ function EmptyState() {
         <Button variant="primary" className="mt-4" onClick={() => set({ libraryOpen: true })}>Choose devices</Button>
       </div>
     </div>
+  )
+}
+
+function Resources() {
+  const r = useStore((s) => s.resources)
+  if (!r) return null
+  const gb = (mb: number) => (mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${mb} MB`)
+  const low = r.systemAvailableMB < 1024
+  return (
+    <span className={`num ml-3 ${low ? 'text-warn' : 'text-faint'}`}
+      title={`${r.processes} Chromium processes. System memory available: ${gb(r.systemAvailableMB)} of ${gb(r.systemTotalMB)}. Hidden viewports stop rendering to save CPU.`}>
+      {gb(r.rssMB)} RAM · {r.cpuPercent}% CPU{low && ' · system memory low'}
+    </span>
   )
 }

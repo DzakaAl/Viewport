@@ -16,6 +16,7 @@ mod imaging;
 mod inspect;
 mod library;
 mod mcp;
+mod monitor;
 mod server;
 mod tools;
 

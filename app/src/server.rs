@@ -46,6 +46,7 @@ pub fn start() -> anyhow::Result<String> {
         let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().expect("tokio runtime");
         rt.block_on(async move {
             let listener = tokio::net::TcpListener::from_std(listener).expect("listener");
+            tokio::spawn(crate::monitor::run());
             let app = Router::new()
                 .route("/health", get(|| async { Json(json!({ "ok": true, "app": "viewport", "version": crate::VERSION })) }))
                 .route("/rpc", post(rpc))

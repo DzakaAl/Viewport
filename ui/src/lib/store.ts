@@ -36,6 +36,7 @@ interface State {
   toast: { text: string; tone: 'info' | 'error' } | null
   report: Report | null
   testing: boolean
+  resources: { rssMB: number; cpuPercent: number; processes: number; systemTotalMB: number; systemAvailableMB: number } | null
 }
 
 const saved = (() => {
@@ -66,6 +67,7 @@ export const useStore = create<State>(() => ({
   toast: null,
   report: null,
   testing: false,
+  resources: null,
 }))
 
 export const set = useStore.setState
@@ -150,6 +152,7 @@ onEvent((msg) => {
       break
     case 'library': set({ custom: msg.custom, favorites: msg.favorites }); break
     case 'report': set({ report: msg.report }); break
+    case 'resources': set({ resources: msg }); break
   }
 })
 
