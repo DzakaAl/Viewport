@@ -58,6 +58,7 @@ pub struct Viewport {
     pub visible: bool,
     pub console: VecDeque<Value>,
     pub network: VecDeque<Value>,
+    last_auto_recover: u64,
     view: BrowserView,
     overlay: Option<OverlayController>,
     observer: Option<Registration>,
@@ -203,7 +204,7 @@ pub fn create(device: DevicePreset, orientation: Orientation, url: String) -> Re
     };
     with(|e| e.viewports.push(Viewport {
         id, device, orientation, url, title: String::new(), loading: true, can_go_back: false, can_go_forward: false,
-        status: Status::Creating, scale: 1.0, visible: false, console: VecDeque::new(), network: VecDeque::new(),
+        status: Status::Creating, scale: 1.0, visible: false, console: VecDeque::new(), network: VecDeque::new(), last_auto_recover: 0,
         view: view.clone(), overlay: None, observer: None, host: None,
     }));
     // Attaching the view creates the browser (on_after_created fires during this call).
@@ -706,12 +707,23 @@ wrap_request_handler! {
     impl RequestHandler {
         fn on_render_process_terminated(&self, _browser: Option<&mut Browser>, status: TerminationStatus, _error_code: i32, _error_string: Option<&CefString>) {
             let id = self.id;
-            with_vp(id, |v| {
+            let auto = with_vp(id, |v| {
                 v.status = Status::Crashed;
                 v.loading = false;
                 push_limited(&mut v.console, json!({ "level": "error", "source": "renderer", "text": format!("Renderer process terminated ({status:?})"), "at": now_ms() }), LOG_LIMIT);
-            });
+                // Recover automatically once per minute; repeated crashes wait for the user.
+                let now = now_ms();
+                let ok = now.saturating_sub(v.last_auto_recover) > 60_000;
+                if ok { v.last_auto_recover = now; }
+                ok
+            }).unwrap_or(false);
             changed(id);
+            if auto {
+                std::thread::spawn(move || {
+                    std::thread::sleep(std::time::Duration::from_millis(800));
+                    crate::bridge::post(move || { recover(id); });
+                });
+            }
         }
     }
 }
