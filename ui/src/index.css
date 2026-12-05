@@ -27,6 +27,7 @@
   --text-2xs: 0.6875rem;
 }
 
+@layer base {
 html, body, #root { height: 100%; }
 body {
   margin: 0;
@@ -44,6 +45,7 @@ input, textarea { user-select: text; }
 ::selection { background: var(--color-blueprint-dim); }
 :focus-visible { outline: 2px solid var(--color-blueprint); outline-offset: 1px; border-radius: 4px; }
 * { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+}
 
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
