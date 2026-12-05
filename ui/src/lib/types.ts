@@ -74,3 +74,30 @@ export interface NetworkEntry {
   durationMs?: number
   encodedBytes?: number
 }
+
+export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'suggestion'
+
+export interface Issue {
+  severity: Severity
+  type: string
+  message: string
+  selector: string | null
+  evidence: Record<string, unknown>
+}
+
+export interface ViewportReport {
+  id: number
+  device: string
+  viewport?: { width: number; height: number }
+  issues?: Issue[]
+  consoleErrors?: number
+  failedRequests?: number
+  error?: string
+}
+
+export interface Report {
+  generatedAt: number
+  summary: Partial<Record<Severity, number>>
+  viewports: ViewportReport[]
+  markdown: string
+}

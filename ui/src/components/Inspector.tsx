@@ -4,17 +4,20 @@ import { call } from '../lib/rpc'
 import { CATEGORY_LABELS, set, useStore, type Panel } from '../lib/store'
 import type { Activity, ConsoleEntry, NetworkEntry, ViewportInfo } from '../lib/types'
 import { IconButton } from './ui'
+import { IssuesPanel } from './IssuesPanel'
 
 const TABS: { id: Panel; label: string }[] = [
   { id: 'device', label: 'Device' },
+  { id: 'issues', label: 'Issues' },
   { id: 'console', label: 'Console' },
   { id: 'network', label: 'Network' },
-  { id: 'activity', label: 'AI activity' },
+  { id: 'activity', label: 'AI' },
 ]
 
 export function Inspector() {
   const panel = useStore((s) => s.panel)
   const v = useStore((s) => s.viewports.find((x) => x.id === s.activeId))
+  const report = useStore((s) => s.report)
   return (
     <aside className="flex w-[340px] shrink-0 flex-col border-l border-line bg-panel">
       <div className="flex h-10 shrink-0 items-end gap-3 border-b border-line px-3">
@@ -23,12 +26,13 @@ export function Inspector() {
             className={`-mb-px h-9 border-b-2 text-[12.5px] ${panel === t.id ? 'border-blueprint text-fg' : 'border-transparent text-muted hover:text-fg'}`}>
             {t.label}
             {t.id === 'console' && v && v.consoleErrors > 0 && <span className="num ml-1 text-2xs text-bad">{v.consoleErrors}</span>}
+            {t.id === 'issues' && report && <span className="num ml-1 text-2xs text-faint">{(report.summary.critical ?? 0) + (report.summary.high ?? 0) + (report.summary.medium ?? 0) + (report.summary.low ?? 0)}</span>}
             {t.id === 'network' && v && v.failedRequests > 0 && <span className="num ml-1 text-2xs text-bad">{v.failedRequests}</span>}
           </button>
         ))}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {panel === 'activity' ? <ActivityPanel /> : !v ? <p className="p-4 text-muted">Select a viewport to inspect it.</p>
+        {panel === 'activity' ? <ActivityPanel /> : panel === 'issues' ? <IssuesPanel /> : !v ? <p className="p-4 text-muted">Select a viewport to inspect it.</p>
           : panel === 'device' ? <DevicePanel v={v} /> : panel === 'console' ? <ConsolePanel v={v} /> : <NetworkPanel v={v} />}
       </div>
     </aside>

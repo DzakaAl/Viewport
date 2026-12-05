@@ -1,9 +1,9 @@
 import { create } from 'zustand'
-import type { Activity, Category, DevicePreset, ViewportInfo } from './types'
+import type { Activity, Category, DevicePreset, Report, ViewportInfo } from './types'
 import { call, onConnection, onEvent } from './rpc'
 
 export type Zoom = 'fit' | number
-export type Panel = 'device' | 'console' | 'network' | 'issues' | 'activity'
+export type Panel = 'device' | 'issues' | 'console' | 'network' | 'activity'
 
 export interface SyncOptions {
   navigation: boolean
@@ -34,6 +34,8 @@ interface State {
   lastMcpAt: number
   overlayBlockers: number
   toast: { text: string; tone: 'info' | 'error' } | null
+  report: Report | null
+  testing: boolean
 }
 
 const saved = (() => {
@@ -62,6 +64,8 @@ export const useStore = create<State>(() => ({
   lastMcpAt: 0,
   overlayBlockers: 0,
   toast: null,
+  report: null,
+  testing: false,
 }))
 
 export const set = useStore.setState
@@ -136,6 +140,7 @@ onEvent((msg) => {
       }))
       break
     case 'library': set({ custom: msg.custom, favorites: msg.favorites }); break
+    case 'report': set({ report: msg.report }); break
   }
 })
 
