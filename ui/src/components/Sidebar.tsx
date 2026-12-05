@@ -1,5 +1,6 @@
 import { useShallow } from 'zustand/react/shallow'
-import { GripVertical, Save, Star, Trash2 } from 'lucide-react'
+import { GripVertical, History, LayoutGrid, Save, Star, Trash2 } from 'lucide-react'
+import { deviceIcon } from './ViewportFrame'
 import { useMemo, useState } from 'react'
 import { addDevices, focusViewport } from '../lib/actions'
 import { call } from '../lib/rpc'
@@ -14,6 +15,8 @@ export function Sidebar() {
   const viewports = useStore(useShallow((s) => orderedViewports(s)))
   const activeId = useStore((s) => s.activeId)
   const favorites = useStore((s) => s.favorites)
+  const libraryOpen = useStore((s) => s.libraryOpen)
+  const libraryCategory = useStore((s) => s.libraryCategory)
   const custom = useStore((s) => s.custom)
   const builtin = useStore((s) => s.builtin)
   const all = useMemo(() => [...custom, ...builtin], [custom, builtin])
@@ -45,8 +48,8 @@ export function Sidebar() {
 
   return (
     <aside className="flex w-[220px] shrink-0 flex-col overflow-y-auto border-r border-line bg-panel py-3">
-      <Section title="Workspace">
-        {viewports.length === 0 && <p className="px-3 text-[12px] text-faint">Nothing open</p>}
+      <Section title="Open devices">
+        {viewports.length === 0 && <p className="px-3 text-[12px] text-faint">No devices yet. Pick some from the library below.</p>}
         {viewports.map((v) => (
           <div
             key={v.id}
@@ -57,7 +60,8 @@ export function Sidebar() {
             onClick={() => focusViewport(v.id)}
             className={`group mx-1.5 flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ${activeId === v.id ? 'bg-raised text-fg' : 'text-muted hover:bg-raised/60'} ${dragId === v.id ? 'opacity-50' : ''}`}
           >
-            <GripVertical size={12} className="shrink-0 text-faint opacity-0 group-hover:opacity-100" />
+            <GripVertical size={12} className="-ml-1 shrink-0 text-faint opacity-0 group-hover:opacity-100" />
+            {(() => { const I = deviceIcon(v.device.category); return <I size={13} className={`shrink-0 ${activeId === v.id ? 'text-blueprint' : 'text-faint'}`} /> })()}
             <span className="min-w-0 flex-1 truncate">{v.device.name}</span>
             <span className="num text-2xs text-faint">{v.width}</span>
           </div>
@@ -65,12 +69,25 @@ export function Sidebar() {
       </Section>
 
       <Section title="Device library">
-        <NavItem onClick={() => set({ libraryOpen: true, libraryCategory: 'all' })}>All devices</NavItem>
-        <NavItem onClick={() => set({ libraryOpen: true, libraryCategory: 'favorites' })}>Favorites</NavItem>
-        <NavItem onClick={() => set({ libraryOpen: true, libraryCategory: 'recent' })}>Recently used</NavItem>
-        {(Object.keys(CATEGORY_LABELS) as Category[]).map((c) => (
-          <NavItem key={c} onClick={() => set({ libraryOpen: true, libraryCategory: c })}>{CATEGORY_LABELS[c]}</NavItem>
-        ))}
+        <NavItem active={libraryOpen && libraryCategory === 'all'} onClick={() => set({ libraryOpen: true, compareOpen: false, libraryCategory: 'all' })}>
+          <LayoutGrid size={13} className="shrink-0 text-faint" /><span className="flex-1">All devices</span><span className="num text-2xs text-faint">{all.length}</span>
+        </NavItem>
+        <NavItem active={libraryOpen && libraryCategory === 'favorites'} onClick={() => set({ libraryOpen: true, compareOpen: false, libraryCategory: 'favorites' })}>
+          <Star size={13} className="shrink-0 text-faint" /><span className="flex-1">Favorites</span><span className="num text-2xs text-faint">{favorites.length || ''}</span>
+        </NavItem>
+        <NavItem active={libraryOpen && libraryCategory === 'recent'} onClick={() => set({ libraryOpen: true, compareOpen: false, libraryCategory: 'recent' })}>
+          <History size={13} className="shrink-0 text-faint" /><span className="flex-1">Recently used</span>
+        </NavItem>
+        <div className="mx-3 my-1.5 h-px bg-line" />
+        {(Object.keys(CATEGORY_LABELS) as Category[]).map((c) => {
+          const Icon = deviceIcon(c)
+          const n = all.filter((d) => d.category === c).length
+          return (
+            <NavItem key={c} active={libraryOpen && libraryCategory === c} onClick={() => set({ libraryOpen: true, compareOpen: false, libraryCategory: c })}>
+              <Icon size={13} className="shrink-0 text-faint" /><span className="flex-1 truncate">{CATEGORY_LABELS[c]}</span><span className="num text-2xs text-faint">{n || ''}</span>
+            </NavItem>
+          )
+        })}
       </Section>
 
       {favDevices.length > 0 && (
@@ -109,9 +126,9 @@ function Section({ title, children, action }: { title: string; children: React.R
   )
 }
 
-function NavItem({ children, onClick, title }: { children: React.ReactNode; onClick: () => void; title?: string }) {
+function NavItem({ children, onClick, title, active }: { children: React.ReactNode; onClick: () => void; title?: string; active?: boolean }) {
   return (
-    <button type="button" title={title} onClick={onClick} className="mx-1.5 flex w-[calc(100%-12px)] items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-muted hover:bg-raised/60 hover:text-fg">
+    <button type="button" title={title} onClick={onClick} className={`mx-1.5 flex w-[calc(100%-12px)] items-center gap-2 rounded-md px-2 py-1 text-left ${active ? 'bg-raised text-fg' : 'text-muted hover:bg-raised/60 hover:text-fg'}`}>
       {children}
     </button>
   )

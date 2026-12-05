@@ -85,8 +85,8 @@ function SyncMenu() {
   const on = Object.values(sync).filter(Boolean).length
   return (
     <div className="relative">
-      <Button variant="ghost" onClick={() => setOpen(!open)} aria-expanded={open}>
-        Sync <span className={`num rounded px-1 text-2xs ${on ? 'bg-blueprint-dim text-blueprint' : 'bg-raised text-faint'}`}>{on}/5</span>
+      <Button variant="ghost" onClick={() => setOpen(!open)} aria-expanded={open} title="Repeat navigation, reload, scroll or rotation across all devices">
+        <Link2 size={13} />Sync <span className={`num rounded px-1 text-2xs ${on ? 'bg-blueprint-dim text-blueprint' : 'bg-raised text-faint'}`}>{on}/5</span>
       </Button>
       {open && (
         <>
@@ -111,14 +111,14 @@ function McpStatus() {
   const [, tick] = useState(0)
   useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 5000); return () => clearInterval(t) }, [])
   const aiActive = Date.now() - lastMcpAt < 60_000
-  const label = !connected ? 'Core offline' : aiActive ? 'AI session active' : 'MCP ready'
+  const label = !connected ? 'App offline' : aiActive ? 'AI is working' : 'AI ready'
   const color = !connected ? 'bg-bad' : aiActive ? 'bg-blueprint' : 'bg-ok'
   return (
     <button
       type="button"
       onClick={() => set({ inspectorOpen: true, panel: 'activity' })}
       className="flex h-7 items-center gap-2 rounded-md px-2 text-[12px] text-muted hover:bg-raised hover:text-fg"
-      title="MCP server status. Open AI activity"
+      title={aiActive ? 'An AI agent used Viewport in the last minute. Show what it did' : 'Viewport is ready for Claude Code or another MCP client. Show the AI activity log'}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${color} ${aiActive ? 'vp-pulse' : ''}`} />
       {label}
