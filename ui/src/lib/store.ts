@@ -155,10 +155,19 @@ onEvent((msg) => {
       break
     case 'maximize': set({ maximizedId: msg.id ?? null }); break
     case 'activity':
-      set((s) => ({
-        activity: [msg as Activity, ...s.activity].slice(0, 400),
-        lastMcpAt: msg.source === 'mcp' ? Date.now() : s.lastMcpAt,
-      }))
+      set((s) => {
+        const a = msg as Activity
+        const lastMcpAt = a.source === 'mcp' ? Date.now() : s.lastMcpAt
+        if (a.status !== 'running') {
+          // Complete the matching running entry instead of adding a second row.
+          const i = s.activity.findIndex((x) => x.status === 'running' && x.tool === a.tool && x.viewport === a.viewport && x.source === a.source)
+          if (i >= 0) {
+            const done = { ...s.activity[i], status: a.status, durationMs: a.at - s.activity[i].at, error: a.status === 'error' ? a.message : undefined }
+            return { activity: [...s.activity.slice(0, i), done, ...s.activity.slice(i + 1)], lastMcpAt }
+          }
+        }
+        return { activity: [a, ...s.activity].slice(0, 400), lastMcpAt }
+      })
       break
     case 'library': set({ custom: msg.custom, favorites: msg.favorites }); break
     case 'report': set({ report: msg.report }); break

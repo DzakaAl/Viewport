@@ -145,17 +145,38 @@ function ActivityPanel() {
       </div>
     )
   }
+  const mcp = activity.filter((a) => a.source === 'mcp')
+  const errors = activity.filter((a) => a.status === 'error').length
+  const span = mcp.length > 1 ? mcp[0].at - mcp[mcp.length - 1].at : 0
+  const viewportsTouched = new Set(mcp.map((a) => a.viewport).filter((v) => v != null)).size
   return (
-    <div className="py-1">
-      {activity.map((a: Activity, i) => (
-        <div key={i} className="flex gap-2 px-3 py-1">
-          <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${a.status === 'error' ? 'bg-bad' : a.status === 'running' ? 'bg-blueprint vp-pulse' : 'bg-ok'}`} />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[12.5px]"><span className="text-muted">{a.source}</span> {a.message || a.tool}</p>
-            <p className="num text-[10.5px] text-faint">{new Date(a.at).toLocaleTimeString()}{a.status === 'error' && <span className="text-bad"> failed</span>}</p>
+    <div>
+      <div className="sticky top-0 z-10 border-b border-line bg-panel px-3 py-2 text-[12px] text-muted">
+        <span className="num text-fg">{mcp.length}</span> AI actions
+        {viewportsTouched > 0 && <> on <span className="num text-fg">{viewportsTouched}</span> viewport{viewportsTouched === 1 ? '' : 's'}</>}
+        {span > 0 && <> over <span className="num text-fg">{formatSpan(span)}</span></>}
+        {errors > 0 && <span className="text-bad"> · {errors} failed</span>}
+      </div>
+      <div className="py-1">
+        {activity.map((a: Activity, i) => (
+          <div key={i} className="flex gap-2 px-3 py-1">
+            <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${a.status === 'error' ? 'bg-bad' : a.status === 'running' ? 'bg-blueprint vp-pulse' : 'bg-ok'}`} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[12.5px]" title={a.message}><span className="text-muted">{a.source === 'mcp' ? 'AI' : a.source}</span> {a.message || a.tool}</p>
+              <p className="num text-[10.5px] text-faint">
+                {new Date(a.at).toLocaleTimeString()}
+                {a.durationMs != null && ` · ${a.durationMs < 1000 ? `${a.durationMs}ms` : `${(a.durationMs / 1000).toFixed(1)}s`}`}
+                {a.error && <span className="text-bad"> · {a.error}</span>}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   )
+}
+
+function formatSpan(ms: number) {
+  const m = Math.floor(ms / 60000), sec = Math.round((ms % 60000) / 1000)
+  return m ? `${m}m ${sec}s` : `${sec}s`
 }

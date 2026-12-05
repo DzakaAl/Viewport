@@ -52,6 +52,8 @@ export interface Activity {
   status: 'running' | 'done' | 'error'
   message: string
   at: number
+  durationMs?: number
+  error?: string
 }
 
 export interface ConsoleEntry {

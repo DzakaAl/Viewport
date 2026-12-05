@@ -65,22 +65,35 @@ fn ok() -> Value {
 
 pub async fn dispatch(method: &str, p: Value, source: &str) -> ApiResult<Value> {
     let viewport = p.get("id").and_then(Value::as_u64).map(|v| v as u32);
-    let tracked = source != "ui" && !matches!(method, "get_viewports" | "list_devices" | "ping");
+    let tracked = source != "ui" && !method.starts_with("debug_") && !matches!(method, "get_viewports" | "list_devices" | "ping");
+    // The MCP layer may serve one tool through another RPC; show the name the agent used.
+    let shown = p.get("__tool").and_then(Value::as_str).unwrap_or(method).to_string();
+    let viewport = viewport.or_else(|| {
+        p.pointer("/ids/0")
+            .and_then(Value::as_u64)
+            .map(|v| v as u32)
+            .filter(|_| p.get("__tool").is_some())
+    });
     if tracked {
-        events::activity(source, method, viewport, "running", describe(method, &p));
+        events::activity(source, &shown, viewport, "running", describe(&shown, &p));
     }
     let result = run(method, p, source).await;
     if tracked {
         match &result {
-            Ok(_) => events::activity(source, method, viewport, "done", ""),
-            Err(e) => events::activity(source, method, viewport, "error", e.message.clone()),
+            Ok(_) => events::activity(source, &shown, viewport, "done", ""),
+            Err(e) => events::activity(source, &shown, viewport, "error", e.message.clone()),
         }
     }
     result
 }
 
 fn describe(method: &str, p: &Value) -> String {
-    let target = p.get("id").and_then(Value::as_u64).map(|id| format!(" #{id}")).unwrap_or_default();
+    let target = p
+        .get("id")
+        .or_else(|| p.pointer("/ids/0").filter(|_| p.get("__tool").is_some()))
+        .and_then(Value::as_u64)
+        .map(|id| format!(" #{id}"))
+        .unwrap_or_default();
     let extra = p
         .get("url")
         .or_else(|| p.get("selector"))

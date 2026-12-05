@@ -489,7 +489,7 @@ impl ServerHandler for ViewportMcp {
         if name == "get_screenshot" {
             // Screenshot downscaling happens app-side via get_screenshot_all with a single id.
             let max = args.get("max_size").cloned().unwrap_or(json!(1568));
-            params = json!({ "ids": [args.get("id").cloned().unwrap_or(Value::Null)], "full_page": args.get("full_page").cloned().unwrap_or(json!(false)), "max_size": max });
+            params = json!({ "ids": [args.get("id").cloned().unwrap_or(Value::Null)], "full_page": args.get("full_page").cloned().unwrap_or(json!(false)), "max_size": max, "__tool": "get_screenshot" });
             return Ok(CallToolResponse::Complete(match post_rpc("get_screenshot_all", params).await {
                 Ok(v) if v.get("result").is_some() => {
                     let shot = v["result"]["screenshots"][0].clone();
