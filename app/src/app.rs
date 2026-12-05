@@ -150,6 +150,9 @@ wrap_window_delegate! {
                 window.add_child_view(Some(&mut View::from(shell)));
             }
             engine::set_window(window.clone());
+            if let Some(shell) = self.shell.borrow().as_ref() {
+                engine::set_shell_view(shell.clone());
+            }
             window.show();
             if let Some(shell) = self.shell.borrow().as_ref() {
                 shell.request_focus();

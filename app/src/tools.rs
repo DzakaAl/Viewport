@@ -74,6 +74,10 @@ pub async fn run(method: &str, p: Value) -> ApiResult<Value> {
             .await??;
             Ok(r)
         }
+        "debug_shell_origin" if cfg!(debug_assertions) => {
+            let (x, y) = on_ui(engine::shell_origin).await?;
+            Ok(json!({ "x": x, "y": y }))
+        }
         "debug_cdp" if cfg!(debug_assertions) => {
             let id = arg_u32(&p, "id")?;
             cdp::call(

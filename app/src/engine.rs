@@ -161,6 +161,32 @@ pub fn set_window(window: Window) {
     with(|e| e.window = Some(window));
 }
 
+thread_local! {
+    static SHELL_VIEW: RefCell<Option<BrowserView>> = const { RefCell::new(None) };
+}
+
+pub fn set_shell_view(view: BrowserView) {
+    SHELL_VIEW.with(|s| *s.borrow_mut() = Some(view));
+}
+
+/// Where the shell's (0,0) sits in window coordinates. Overlays are positioned in window
+/// coordinates while the shell reports DOM coordinates, so window decorations would shift them.
+pub fn shell_origin() -> (i32, i32) {
+    SHELL_VIEW.with(|s| {
+        s.borrow()
+            .as_ref()
+            .map(|v| {
+                let mut p = Point { x: 0, y: 0 };
+                if View::from(v).convert_point_to_window(Some(&mut p)) != 0 {
+                    (p.x, p.y)
+                } else {
+                    (0, 0)
+                }
+            })
+            .unwrap_or((0, 0))
+    })
+}
+
 /// `None` if the viewport doesn't exist, `Some(None)` while its browser is being created.
 fn host_entry(id: u32) -> Option<Option<BrowserHost>> {
     with_vp(id, |v| v.host.clone())
@@ -315,6 +341,7 @@ fn yes() -> bool {
 /// Visual scale is applied by the compositor; the CSS viewport never changes.
 pub fn apply_layout(slots: Vec<Slot>) {
     let overlays_visible = with(|e| e.overlays_visible);
+    let (ox, oy) = shell_origin();
     // Collect work under the borrow, call into CEF afterwards (CEF may re-enter our handlers).
     let mut ops = Vec::new();
     let mut rescale = Vec::new();
@@ -323,8 +350,8 @@ pub fn apply_layout(slots: Vec<Slot>) {
             let slot = slots.iter().find(|s| s.id == vp.id);
             let visible = slot.is_some_and(|s| s.visible && s.width > 0 && s.height > 0);
             let rect = slot.filter(|_| visible).map(|s| Rect {
-                x: s.x,
-                y: s.y,
+                x: s.x + ox,
+                y: s.y + oy,
                 width: s.width,
                 height: s.height,
             });
