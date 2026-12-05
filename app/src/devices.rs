@@ -102,8 +102,14 @@ impl DevicePreset {
     /// CSS viewport for the requested orientation.
     pub fn viewport_for(&self, o: Orientation) -> Size {
         let Size { width, height } = self.viewport;
-        let portrait = Size { width: width.min(height), height: width.max(height) };
-        let landscape = Size { width: portrait.height, height: portrait.width };
+        let portrait = Size {
+            width: width.min(height),
+            height: width.max(height),
+        };
+        let landscape = Size {
+            width: portrait.height,
+            height: portrait.width,
+        };
         if width == height {
             return self.viewport;
         }
@@ -119,7 +125,10 @@ impl DevicePreset {
         }
         let ok = |v: u32| (200..=8192).contains(&v);
         if !ok(self.viewport.width) || !ok(self.viewport.height) {
-            return Err(format!("viewport must be between 200 and 8192 CSS px (got {}x{})", self.viewport.width, self.viewport.height));
+            return Err(format!(
+                "viewport must be between 200 and 8192 CSS px (got {}x{})",
+                self.viewport.width, self.viewport.height
+            ));
         }
         if !(0.5..=5.0).contains(&self.dpr) {
             return Err(format!("dpr must be between 0.5 and 5 (got {})", self.dpr));
@@ -167,8 +176,13 @@ mod tests {
             if let (Some(screen), Kind::Device) = (d.screen, d.kind) {
                 let w = (d.viewport.width.min(d.viewport.height) as f64 * d.dpr).round() as i64;
                 let sw = screen.width.min(screen.height) as i64;
-                assert!((w - sw).abs() <= 4 || d.verification != Verification::Verified,
-                    "{}: verified preset has screen {} != viewport*dpr {}", d.id, sw, w);
+                assert!(
+                    (w - sw).abs() <= 4 || d.verification != Verification::Verified,
+                    "{}: verified preset has screen {} != viewport*dpr {}",
+                    d.id,
+                    sw,
+                    w
+                );
             }
         }
         assert!(builtin().len() >= 20);

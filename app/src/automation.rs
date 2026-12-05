@@ -77,7 +77,10 @@ pub async fn with_element(id: u32, locator: &str, body: &str) -> ApiResult<Value
     );
     let v = cdp::eval(id, &expr).await?;
     if v.get("__missing").is_some() {
-        return Err(ApiError::new("ELEMENT_NOT_FOUND", format!("No element matches `{locator}`. Use inspect_dom to see what is on the page.")));
+        return Err(ApiError::new(
+            "ELEMENT_NOT_FOUND",
+            format!("No element matches `{locator}`. Use inspect_dom to see what is on the page."),
+        ));
     }
     Ok(v)
 }
@@ -90,10 +93,19 @@ struct Target {
 
 async fn locate(id: u32, p: &Value) -> ApiResult<Target> {
     if let (Some(x), Some(y)) = (p.get("x").and_then(Value::as_f64), p.get("y").and_then(Value::as_f64)) {
-        return Ok(Target { x, y, describe: format!("point ({x}, {y})") });
+        return Ok(Target {
+            x,
+            y,
+            describe: format!("point ({x}, {y})"),
+        });
     }
-    let locator = p.get("locator").or_else(|| p.get("selector")).and_then(Value::as_str)
-        .ok_or_else(|| ApiError::bad_request("`locator` (e.g. \"css=#login\", \"text=Sign in\", \"role=button[name=Save]\") or `x`/`y` is required"))?;
+    let locator = p
+        .get("locator")
+        .or_else(|| p.get("selector"))
+        .and_then(Value::as_str)
+        .ok_or_else(|| {
+            ApiError::bad_request("`locator` (e.g. \"css=#login\", \"text=Sign in\", \"role=button[name=Save]\") or `x`/`y` is required")
+        })?;
     let v = with_element(id, locator, r#"
         el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -106,29 +118,55 @@ async fn locate(id: u32, p: &Value) -> ApiResult<Target> {
                  submit: !!(el.form && (el.type === 'submit' || (el.tagName === 'BUTTON' && !el.type))) || el.type === 'submit' };
     "#).await?;
     if v["w"].as_f64() == Some(0.0) {
-        return Err(ApiError::new("ELEMENT_NOT_VISIBLE", format!("`{locator}` exists but has no size (hidden or display:none)")));
+        return Err(ApiError::new(
+            "ELEMENT_NOT_VISIBLE",
+            format!("`{locator}` exists but has no size (hidden or display:none)"),
+        ));
     }
     if v["disabled"] == true {
         return Err(ApiError::new("ELEMENT_DISABLED", format!("`{locator}` is disabled")));
     }
     if let Some(cov) = v["covered"].as_str() {
-        return Err(ApiError::new("ELEMENT_COVERED", format!("`{locator}` is covered by `{cov}` at its center point. Close the overlay first or click the covering element.")));
+        return Err(ApiError::new(
+            "ELEMENT_COVERED",
+            format!("`{locator}` is covered by `{cov}` at its center point. Close the overlay first or click the covering element."),
+        ));
     }
     if v["submit"] == true && p.get("confirm").and_then(Value::as_bool) != Some(true) && !is_local(id).await {
-        return Err(ApiError::new("CONFIRMATION_REQUIRED",
-            "This click submits a form on a non-local site. Ask the user to confirm, then call again with `confirm: true`."));
+        return Err(ApiError::new(
+            "CONFIRMATION_REQUIRED",
+            "This click submits a form on a non-local site. Ask the user to confirm, then call again with `confirm: true`.",
+        ));
     }
-    Ok(Target { x: v["x"].as_f64().unwrap_or(0.0), y: v["y"].as_f64().unwrap_or(0.0), describe: format!("<{}> {}", v["tag"].as_str().unwrap_or("?"), v["text"].as_str().unwrap_or("")) })
+    Ok(Target {
+        x: v["x"].as_f64().unwrap_or(0.0),
+        y: v["y"].as_f64().unwrap_or(0.0),
+        describe: format!("<{}> {}", v["tag"].as_str().unwrap_or("?"), v["text"].as_str().unwrap_or("")),
+    })
 }
 
 async fn is_local(id: u32) -> bool {
-    let url = on_ui(move || engine::info(id).map(|i| i.url)).await.ok().flatten().unwrap_or_default();
+    let url = on_ui(move || engine::info(id).map(|i| i.url))
+        .await
+        .ok()
+        .flatten()
+        .unwrap_or_default();
     let host = url.split("://").nth(1).unwrap_or("").split(['/', ':', '?']).next().unwrap_or("");
-    host == "localhost" || host.starts_with("127.") || host.ends_with(".test") || host.ends_with(".local") || host.starts_with("192.168.") || host.starts_with("10.") || url.starts_with("file:")
+    host == "localhost"
+        || host.starts_with("127.")
+        || host.ends_with(".test")
+        || host.ends_with(".local")
+        || host.starts_with("192.168.")
+        || host.starts_with("10.")
+        || url.starts_with("file:")
 }
 
 async fn is_touch(id: u32) -> bool {
-    on_ui(move || engine::info(id).map(|i| i.device.touch)).await.ok().flatten().unwrap_or(false)
+    on_ui(move || engine::info(id).map(|i| i.device.touch))
+        .await
+        .ok()
+        .flatten()
+        .unwrap_or(false)
 }
 
 /// CDP input coordinates live in the scaled widget space; page coordinates are CSS px.
@@ -156,7 +194,12 @@ async fn click_at(id: u32, x: f64, y: f64, count: u32, button: &str) -> ApiResul
     if is_touch(id).await && button == "left" {
         let s = input_scale(id).await;
         for _ in 0..count {
-            cdp::call(id, "Input.dispatchTouchEvent", json!({ "type": "touchStart", "touchPoints": [{ "x": x * s, "y": y * s }] })).await?;
+            cdp::call(
+                id,
+                "Input.dispatchTouchEvent",
+                json!({ "type": "touchStart", "touchPoints": [{ "x": x * s, "y": y * s }] }),
+            )
+            .await?;
             cdp::call(id, "Input.dispatchTouchEvent", json!({ "type": "touchEnd", "touchPoints": [] })).await?;
         }
         return Ok(());
@@ -200,7 +243,10 @@ fn key_def(name: &str) -> Option<KeyDef> {
 async fn press(id: u32, combo: &str) -> ApiResult<()> {
     let parts: Vec<&str> = combo.split('+').map(str::trim).filter(|s| !s.is_empty()).collect();
     let (mods, key) = parts.split_at(parts.len().saturating_sub(1));
-    let key = key.first().copied().ok_or_else(|| ApiError::bad_request("`key` is required, e.g. \"Enter\" or \"Control+A\""))?;
+    let key = key
+        .first()
+        .copied()
+        .ok_or_else(|| ApiError::bad_request("`key` is required, e.g. \"Enter\" or \"Control+A\""))?;
     let mut modifiers = 0;
     for m in mods {
         modifiers |= match m.to_ascii_lowercase().as_str() {
@@ -216,8 +262,19 @@ async fn press(id: u32, combo: &str) -> ApiResult<()> {
         None if key.chars().count() == 1 => {
             let c = key.chars().next().unwrap();
             let upper = c.to_ascii_uppercase();
-            let code = if c.is_ascii_alphabetic() { format!("Key{upper}") } else if c.is_ascii_digit() { format!("Digit{c}") } else { String::new() };
-            (key.to_string(), code, upper as i32, if modifiers & 6 == 0 { Some(key.to_string()) } else { None })
+            let code = if c.is_ascii_alphabetic() {
+                format!("Key{upper}")
+            } else if c.is_ascii_digit() {
+                format!("Digit{c}")
+            } else {
+                String::new()
+            };
+            (
+                key.to_string(),
+                code,
+                upper as i32,
+                if modifiers & 6 == 0 { Some(key.to_string()) } else { None },
+            )
         }
         None => return Err(ApiError::bad_request(format!("unknown key `{key}`"))),
     };
@@ -226,7 +283,12 @@ async fn press(id: u32, combo: &str) -> ApiResult<()> {
         down["text"] = json!(t);
     }
     cdp::call(id, "Input.dispatchKeyEvent", down).await?;
-    cdp::call(id, "Input.dispatchKeyEvent", json!({ "type": "keyUp", "key": k, "code": code, "windowsVirtualKeyCode": vk, "modifiers": modifiers })).await?;
+    cdp::call(
+        id,
+        "Input.dispatchKeyEvent",
+        json!({ "type": "keyUp", "key": k, "code": code, "windowsVirtualKeyCode": vk, "modifiers": modifiers }),
+    )
+    .await?;
     Ok(())
 }
 
@@ -268,8 +330,15 @@ async fn hover(p: &Value) -> ApiResult<Value> {
 
 async fn fill(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
-    let value = p.get("value").and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`value` is required"))?;
-    let locator = p.get("locator").or_else(|| p.get("selector")).and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`locator` is required"))?;
+    let value = p
+        .get("value")
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_request("`value` is required"))?;
+    let locator = p
+        .get("locator")
+        .or_else(|| p.get("selector"))
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_request("`locator` is required"))?;
     let info = with_element(id, locator, r#"
         el.scrollIntoView({ block: 'center', behavior: 'instant' });
         if (el.tagName === 'SELECT') return { select: true };
@@ -282,7 +351,10 @@ async fn fill(p: &Value) -> ApiResult<Value> {
         return select_option(&json!({ "id": id, "locator": locator, "value": value })).await;
     }
     if info["focused"] != true {
-        return Err(ApiError::new("ELEMENT_NOT_EDITABLE", format!("`{locator}` cannot take keyboard focus")));
+        return Err(ApiError::new(
+            "ELEMENT_NOT_EDITABLE",
+            format!("`{locator}` cannot take keyboard focus"),
+        ));
     }
     // Replace the selection with real text input events (fires beforeinput/input like a user).
     if value.is_empty() {
@@ -290,13 +362,21 @@ async fn fill(p: &Value) -> ApiResult<Value> {
     } else {
         cdp::call(id, "Input.insertText", json!({ "text": value })).await?;
     }
-    let after = with_element(id, locator, "el.dispatchEvent(new Event('change', { bubbles: true })); return el.isContentEditable ? el.innerText : el.value;").await?;
+    let after = with_element(
+        id,
+        locator,
+        "el.dispatchEvent(new Event('change', { bubbles: true })); return el.isContentEditable ? el.innerText : el.value;",
+    )
+    .await?;
     Ok(json!({ "filled": locator, "value": after }))
 }
 
 async fn type_text(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
-    let text = p.get("text").and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`text` is required"))?;
+    let text = p
+        .get("text")
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_request("`text` is required"))?;
     if let Some(loc) = p.get("locator").and_then(Value::as_str) {
         with_element(id, loc, "el.focus(); return true;").await?;
     }
@@ -304,7 +384,12 @@ async fn type_text(p: &Value) -> ApiResult<Value> {
         if ch == '\n' {
             press(id, "Enter").await?;
         } else {
-            cdp::call(id, "Input.dispatchKeyEvent", json!({ "type": "keyDown", "key": ch.to_string(), "text": ch.to_string() })).await?;
+            cdp::call(
+                id,
+                "Input.dispatchKeyEvent",
+                json!({ "type": "keyDown", "key": ch.to_string(), "text": ch.to_string() }),
+            )
+            .await?;
             cdp::call(id, "Input.dispatchKeyEvent", json!({ "type": "keyUp", "key": ch.to_string() })).await?;
         }
     }
@@ -314,7 +399,10 @@ async fn type_text(p: &Value) -> ApiResult<Value> {
 
 async fn press_key(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
-    let key = p.get("key").and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`key` is required, e.g. \"Enter\", \"Tab\", \"Control+A\""))?;
+    let key = p
+        .get("key")
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_request("`key` is required, e.g. \"Enter\", \"Tab\", \"Control+A\""))?;
     let times = p.get("times").and_then(Value::as_u64).unwrap_or(1).clamp(1, 50);
     for _ in 0..times {
         press(id, key).await?;
@@ -340,7 +428,9 @@ async fn scroll(p: &Value) -> ApiResult<Value> {
         let dy = p.get("delta_y").and_then(Value::as_f64).unwrap_or(0.0);
         let dx = p.get("delta_x").and_then(Value::as_f64).unwrap_or(0.0);
         if dx == 0.0 && dy == 0.0 {
-            return Err(ApiError::bad_request("give `delta_y`/`delta_x` (CSS px), `to` (top|bottom) or `locator`"));
+            return Err(ApiError::bad_request(
+                "give `delta_y`/`delta_x` (CSS px), `to` (top|bottom) or `locator`",
+            ));
         }
         let info = on_ui(move || engine::info(id)).await?.ok_or_else(|| ApiError::not_found(id))?;
         let (cx, cy) = (info.width as f64 / 2.0, info.height as f64 / 2.0);
@@ -356,18 +446,30 @@ async fn scroll(p: &Value) -> ApiResult<Value> {
     let mut last = Value::Null;
     for _ in 0..10 {
         let now = cdp::eval(id, "[scrollX, scrollY]").await?;
-        if now == last { break; }
+        if now == last {
+            break;
+        }
         last = now;
         tokio::time::sleep(std::time::Duration::from_millis(100)).await;
     }
-    let pos = cdp::eval(id, "({ x: Math.round(scrollX), y: Math.round(scrollY), maxY: Math.max(0, document.documentElement.scrollHeight - innerHeight) })").await?;
+    let pos = cdp::eval(
+        id,
+        "({ x: Math.round(scrollX), y: Math.round(scrollY), maxY: Math.max(0, document.documentElement.scrollHeight - innerHeight) })",
+    )
+    .await?;
     Ok(json!({ "scroll": pos }))
 }
 
 async fn select_option(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
-    let locator = p.get("locator").and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`locator` is required"))?;
-    let value = p.get("value").and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`value` (option value or label) is required"))?;
+    let locator = p
+        .get("locator")
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_request("`locator` is required"))?;
+    let value = p
+        .get("value")
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_request("`value` (option value or label) is required"))?;
     let v = with_element(id, locator, &format!(r#"
         if (el.tagName !== 'SELECT') return {{ notSelect: true }};
         const want = {};
@@ -379,7 +481,10 @@ async fn select_option(p: &Value) -> ApiResult<Value> {
         return {{ selected: opt.label.trim(), value: opt.value }};
     "#, js_str(value))).await?;
     if v["notSelect"] == true {
-        return Err(ApiError::new("NOT_A_SELECT", format!("`{locator}` is not a <select>. For custom dropdowns click it, then click the option.")));
+        return Err(ApiError::new(
+            "NOT_A_SELECT",
+            format!("`{locator}` is not a <select>. For custom dropdowns click it, then click the option."),
+        ));
     }
     if let Some(opts) = v.get("options") {
         return Err(ApiError::new("OPTION_NOT_FOUND", format!("No option `{value}`. Options: {opts}")));

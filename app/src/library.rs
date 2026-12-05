@@ -42,7 +42,11 @@ pub fn find_custom(id: &str) -> Option<DevicePreset> {
 }
 
 pub fn workspace_url() -> String {
-    state().lock().ok().and_then(|s| s.workspace_url.clone()).unwrap_or_else(|| "about:blank".into())
+    state()
+        .lock()
+        .ok()
+        .and_then(|s| s.workspace_url.clone())
+        .unwrap_or_else(|| "about:blank".into())
 }
 
 pub fn set_workspace_url(url: &str) {
@@ -64,7 +68,9 @@ fn chromium_version() -> String {
 
 /// App settings plus paths the UI needs to show (MCP command, screenshot folder).
 pub fn settings() -> Value {
-    let exe = std::env::current_exe().map(|p| p.to_string_lossy().into_owned()).unwrap_or_else(|_| "viewport".into());
+    let exe = std::env::current_exe()
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or_else(|_| "viewport".into());
     json!({
         "maxViewports": max_viewports(), "hardMaxViewports": HARD_MAX_VIEWPORTS,
         "version": crate::VERSION, "chromium": chromium_version(), "exe": exe,
@@ -76,7 +82,9 @@ pub fn settings() -> Value {
 pub fn set_settings(p: &Value) -> Result<Value, ApiError> {
     if let Some(n) = p.get("maxViewports").and_then(Value::as_u64) {
         if !(1..=HARD_MAX_VIEWPORTS as u64).contains(&n) {
-            return Err(ApiError::bad_request(format!("maxViewports must be between 1 and {HARD_MAX_VIEWPORTS}")));
+            return Err(ApiError::bad_request(format!(
+                "maxViewports must be between 1 and {HARD_MAX_VIEWPORTS}"
+            )));
         }
         update(|s| s.max_viewports = Some(n as usize));
     }
@@ -89,7 +97,9 @@ pub fn open_folder(which: &str) -> Result<Value, ApiError> {
         "screenshots" => config::data_dir().join("screenshots"),
         "baselines" => config::data_dir().join("baselines"),
         "data" => config::data_dir(),
-        _ => return Err(ApiError::bad_request("`which` must be screenshots, baselines or data")),
+        _ => {
+            return Err(ApiError::bad_request("`which` must be screenshots, baselines or data"));
+        }
     };
     std::fs::create_dir_all(&dir).map_err(|e| ApiError::new("IO_ERROR", e.to_string()))?;
     #[cfg(target_os = "linux")]
@@ -98,7 +108,10 @@ pub fn open_folder(which: &str) -> Result<Value, ApiError> {
     let cmd = "open";
     #[cfg(target_os = "windows")]
     let cmd = "explorer";
-    std::process::Command::new(cmd).arg(&dir).spawn().map_err(|e| ApiError::new("IO_ERROR", e.to_string()))?;
+    std::process::Command::new(cmd)
+        .arg(&dir)
+        .spawn()
+        .map_err(|e| ApiError::new("IO_ERROR", e.to_string()))?;
     Ok(json!({ "opened": dir }))
 }
 
@@ -121,15 +134,36 @@ pub fn search(p: &Value) -> Value {
     let cat = p.get("category").and_then(Value::as_str);
     let limit = p.get("limit").and_then(Value::as_u64).unwrap_or(50) as usize;
     let tokens: Vec<&str> = q.split_whitespace().collect();
-    let list: Vec<Value> = all_devices().into_iter().filter(|d| {
-        let cat_ok = cat.is_none_or(|c| serde_json::to_value(d.category).ok().and_then(|v| v.as_str().map(|s| s == c)).unwrap_or(false));
-        let hay = format!("{} {} {}x{} {}×{} {:?}", d.name, d.manufacturer.as_deref().unwrap_or(""), d.viewport.width, d.viewport.height,
-            d.viewport.width, d.viewport.height, d.category).to_lowercase();
-        cat_ok && tokens.iter().all(|t| hay.contains(t))
-    }).take(limit).map(|d| json!({
-        "id": d.id, "name": d.name, "manufacturer": d.manufacturer, "category": d.category,
-        "width": d.viewport.width, "height": d.viewport.height, "dpr": d.dpr, "mobile": d.mobile, "verification": d.verification,
-    })).collect();
+    let list: Vec<Value> = all_devices()
+        .into_iter()
+        .filter(|d| {
+            let cat_ok = cat.is_none_or(|c| {
+                serde_json::to_value(d.category)
+                    .ok()
+                    .and_then(|v| v.as_str().map(|s| s == c))
+                    .unwrap_or(false)
+            });
+            let hay = format!(
+                "{} {} {}x{} {}×{} {:?}",
+                d.name,
+                d.manufacturer.as_deref().unwrap_or(""),
+                d.viewport.width,
+                d.viewport.height,
+                d.viewport.width,
+                d.viewport.height,
+                d.category
+            )
+            .to_lowercase();
+            cat_ok && tokens.iter().all(|t| hay.contains(t))
+        })
+        .take(limit)
+        .map(|d| {
+            json!({
+                "id": d.id, "name": d.name, "manufacturer": d.manufacturer, "category": d.category,
+                "width": d.viewport.width, "height": d.viewport.height, "dpr": d.dpr, "mobile": d.mobile, "verification": d.verification,
+            })
+        })
+        .collect();
     json!({ "count": list.len(), "devices": list })
 }
 
@@ -143,7 +177,11 @@ pub fn handle(method: &str, p: &Value) -> ApiResult<Value> {
             }))
         }
         "library_toggle_favorite" => {
-            let id = p.get("device_id").and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`device_id` is required"))?.to_string();
+            let id = p
+                .get("device_id")
+                .and_then(Value::as_str)
+                .ok_or_else(|| ApiError::bad_request("`device_id` is required"))?
+                .to_string();
             Ok(json!({ "favorites": update(|s| {
                 if s.favorites.contains(&id) { s.favorites.retain(|f| f != &id) } else { s.favorites.push(id) }
                 s.favorites.clone()
@@ -152,7 +190,11 @@ pub fn handle(method: &str, p: &Value) -> ApiResult<Value> {
         "library_save_custom" => {
             let mut d: DevicePreset = serde_json::from_value(p.get("device").cloned().unwrap_or(Value::Null))
                 .map_err(|e| ApiError::bad_request(format!("invalid device: {e}")))?;
-            d.category = if d.category == Category::Custom { Category::Custom } else { d.category };
+            d.category = if d.category == Category::Custom {
+                Category::Custom
+            } else {
+                d.category
+            };
             if !d.id.starts_with("custom-") {
                 d.id = format!("custom-{}", slug(&d.name));
             }
@@ -166,8 +208,15 @@ pub fn handle(method: &str, p: &Value) -> ApiResult<Value> {
             Ok(json!(saved))
         }
         "library_delete_custom" => {
-            let id = p.get("device_id").and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`device_id` is required"))?.to_string();
-            update(|s| { s.custom.retain(|c| c.id != id); s.favorites.retain(|f| f != &id); });
+            let id = p
+                .get("device_id")
+                .and_then(Value::as_str)
+                .ok_or_else(|| ApiError::bad_request("`device_id` is required"))?
+                .to_string();
+            update(|s| {
+                s.custom.retain(|c| c.id != id);
+                s.favorites.retain(|f| f != &id);
+            });
             Ok(json!({ "ok": true }))
         }
         "library_import" => {
@@ -175,16 +224,20 @@ pub fn handle(method: &str, p: &Value) -> ApiResult<Value> {
                 .map_err(|e| ApiError::bad_request(format!("expected an array of devices: {e}")))?;
             let mut imported = 0;
             let mut errors = Vec::new();
-            update(|s| for mut d in list {
-                if !d.id.starts_with("custom-") { d.id = format!("custom-{}", slug(&d.name)); }
-                d.verification = Verification::Generic;
-                match d.validate() {
-                    Ok(()) => {
-                        s.custom.retain(|c| c.id != d.id);
-                        s.custom.push(d);
-                        imported += 1;
+            update(|s| {
+                for mut d in list {
+                    if !d.id.starts_with("custom-") {
+                        d.id = format!("custom-{}", slug(&d.name));
                     }
-                    Err(e) => errors.push(format!("{}: {e}", d.name)),
+                    d.verification = Verification::Generic;
+                    match d.validate() {
+                        Ok(()) => {
+                            s.custom.retain(|c| c.id != d.id);
+                            s.custom.push(d);
+                            imported += 1;
+                        }
+                        Err(e) => errors.push(format!("{}: {e}", d.name)),
+                    }
                 }
             });
             Ok(json!({ "imported": imported, "errors": errors }))
@@ -197,8 +250,16 @@ pub fn handle(method: &str, p: &Value) -> ApiResult<Value> {
 fn slug(s: &str) -> String {
     let mut out = String::new();
     for c in s.to_lowercase().chars() {
-        if c.is_ascii_alphanumeric() { out.push(c) } else if !out.ends_with('-') { out.push('-') }
+        if c.is_ascii_alphanumeric() {
+            out.push(c)
+        } else if !out.ends_with('-') {
+            out.push('-')
+        }
     }
     let out = out.trim_matches('-').to_string();
-    if out.is_empty() { format!("device-{}", rand::random::<u32>()) } else { out }
+    if out.is_empty() {
+        format!("device-{}", rand::random::<u32>())
+    } else {
+        out
+    }
 }

@@ -36,7 +36,10 @@ fn main() {
             return;
         }
         Some("--help" | "-h") => {
-            println!("viewport {}\n\nUsage:\n  viewport          Open the app\n  viewport mcp      Run the MCP server on stdio (the app must be open)\n  viewport --version", crate::VERSION);
+            println!(
+                "viewport {}\n\nUsage:\n  viewport          Open the app\n  viewport mcp      Run the MCP server on stdio (the app must be open)\n  viewport --version",
+                crate::VERSION
+            );
             return;
         }
         _ => {}
@@ -61,7 +64,11 @@ fn main() {
     let settings = Settings {
         no_sandbox: 1,
         root_cache_path: CefString::from(cache_root.to_string_lossy().as_ref()),
-        log_severity: if cfg!(debug_assertions) { LogSeverity::WARNING } else { LogSeverity::ERROR },
+        log_severity: if cfg!(debug_assertions) {
+            LogSeverity::WARNING
+        } else {
+            LogSeverity::ERROR
+        },
         persist_session_cookies: 0,
         ..Default::default()
     };

@@ -187,7 +187,9 @@ pub fn count() -> usize {
 }
 
 pub fn create(device: DevicePreset, orientation: Orientation, url: String) -> Result<u32, String> {
-    let Some(window) = with(|e| e.window.clone()) else { return Err("window not ready".into()) };
+    let Some(window) = with(|e| e.window.clone()) else {
+        return Err("window not ready".into());
+    };
     let id = with(|e| {
         let id = e.next_id;
         e.next_id += 1;
@@ -198,15 +200,42 @@ pub fn create(device: DevicePreset, orientation: Orientation, url: String) -> Re
     let mut client = ViewportClient::new(id);
     let mut delegate = ViewportViewDelegate::new();
     let blank = CefString::from("about:blank");
-    let settings = BrowserSettings { background_color: 0xFFFFFFFF, ..Default::default() };
-    let Some(view) = browser_view_create(Some(&mut client), Some(&blank), Some(&settings), None, ctx.as_mut(), Some(&mut delegate)) else {
+    let settings = BrowserSettings {
+        background_color: 0xFFFFFFFF,
+        ..Default::default()
+    };
+    let Some(view) = browser_view_create(
+        Some(&mut client),
+        Some(&blank),
+        Some(&settings),
+        None,
+        ctx.as_mut(),
+        Some(&mut delegate),
+    ) else {
         return Err("browser_view_create failed".into());
     };
-    with(|e| e.viewports.push(Viewport {
-        id, device, orientation, url, title: String::new(), loading: true, can_go_back: false, can_go_forward: false,
-        status: Status::Creating, scale: 1.0, visible: false, console: VecDeque::new(), network: VecDeque::new(), last_auto_recover: 0,
-        view: view.clone(), overlay: None, observer: None, host: None,
-    }));
+    with(|e| {
+        e.viewports.push(Viewport {
+            id,
+            device,
+            orientation,
+            url,
+            title: String::new(),
+            loading: true,
+            can_go_back: false,
+            can_go_forward: false,
+            status: Status::Creating,
+            scale: 1.0,
+            visible: false,
+            console: VecDeque::new(),
+            network: VecDeque::new(),
+            last_auto_recover: 0,
+            view: view.clone(),
+            overlay: None,
+            observer: None,
+            host: None,
+        })
+    });
     // Attaching the view creates the browser (on_after_created fires during this call).
     let overlay = window.add_overlay_view(Some(&mut View::from(&view)), DockingMode::CUSTOM, 1);
     if let Some(o) = &overlay {
@@ -218,7 +247,9 @@ pub fn create(device: DevicePreset, orientation: Orientation, url: String) -> Re
 }
 
 pub fn remove(id: u32) -> bool {
-    let Some(vp) = with(|e| e.viewports.iter().position(|v| v.id == id).map(|i| e.viewports.remove(i))) else { return false };
+    let Some(vp) = with(|e| e.viewports.iter().position(|v| v.id == id).map(|i| e.viewports.remove(i))) else {
+        return false;
+    };
     if let Some(host) = &vp.host {
         host.close_browser(1);
     }
@@ -240,7 +271,8 @@ pub fn set_device(id: u32, device: DevicePreset, orientation: Option<Orientation
     let ok = with_vp(id, |v| {
         v.orientation = orientation.unwrap_or(v.device.default_orientation);
         v.device = device;
-    }).is_some();
+    })
+    .is_some();
     if ok {
         apply_emulation(id);
         changed(id);
@@ -284,7 +316,12 @@ pub fn apply_layout(slots: Vec<Slot>) {
         for vp in e.viewports.iter_mut() {
             let slot = slots.iter().find(|s| s.id == vp.id);
             let visible = slot.is_some_and(|s| s.visible && s.width > 0 && s.height > 0);
-            let rect = slot.filter(|_| visible).map(|s| Rect { x: s.x, y: s.y, width: s.width, height: s.height });
+            let rect = slot.filter(|_| visible).map(|s| Rect {
+                x: s.x,
+                y: s.y,
+                width: s.width,
+                height: s.height,
+            });
             let hidden_changed = visible != vp.visible;
             vp.visible = visible;
             ops.push((vp.overlay.clone(), vp.host.clone(), rect, visible, hidden_changed));
@@ -299,7 +336,9 @@ pub fn apply_layout(slots: Vec<Slot>) {
     });
     for (overlay, host, rect, visible, hidden_changed) in ops {
         if let Some(o) = overlay {
-            if let Some(r) = rect { o.set_bounds(Some(&r)); }
+            if let Some(r) = rect {
+                o.set_bounds(Some(&r));
+            }
             o.set_visible((visible && overlays_visible) as i32);
         }
         if hidden_changed && let Some(h) = host {
@@ -332,18 +371,33 @@ pub fn begin_capture(id: u32) -> bool {
     let Some((visible, overlay, host, window)) = with(|e| {
         let w = e.window.clone();
         let blocked = !e.overlays_visible;
-        e.viewports.iter().find(|v| v.id == id).map(|v| (v.visible && !blocked, v.overlay.clone(), v.host.clone(), w))
-    }) else { return false };
+        e.viewports
+            .iter()
+            .find(|v| v.id == id)
+            .map(|v| (v.visible && !blocked, v.overlay.clone(), v.host.clone(), w))
+    }) else {
+        return false;
+    };
     if visible {
         return false;
     }
     if let Some(o) = overlay {
-        let b = window.map(|w| w.bounds()).unwrap_or(Rect { x: 0, y: 0, width: 2, height: 2 });
+        let b = window.map(|w| w.bounds()).unwrap_or(Rect {
+            x: 0,
+            y: 0,
+            width: 2,
+            height: 2,
+        });
         // ~8px: smaller widgets stall mobile-emulated pages. The size changes every time so the
         // resize forces a fresh compositor frame for the capture to wait on.
         static FLIP: AtomicUsize = AtomicUsize::new(0);
         let sz = 8 + (FLIP.fetch_add(1, Ordering::Relaxed) % 4) as i32;
-        o.set_bounds(Some(&Rect { x: b.width - sz, y: b.height - sz, width: sz, height: sz }));
+        o.set_bounds(Some(&Rect {
+            x: b.width - sz,
+            y: b.height - sz,
+            width: sz,
+            height: sz,
+        }));
         o.set_visible(1);
     }
     if let Some(h) = host {
@@ -353,7 +407,9 @@ pub fn begin_capture(id: u32) -> bool {
 }
 
 pub fn end_capture(id: u32) {
-    let Some((overlay, host)) = with_vp(id, |v| (v.overlay.clone(), v.host.clone())) else { return };
+    let Some((overlay, host)) = with_vp(id, |v| (v.overlay.clone(), v.host.clone())) else {
+        return;
+    };
     if let Some(o) = overlay {
         o.set_visible(0);
     }
@@ -365,7 +421,9 @@ pub fn end_capture(id: u32) {
 }
 
 pub fn focus(id: u32) -> bool {
-    let Some((view, host)) = with_vp(id, |v| (v.view.clone(), v.host.clone())) else { return false };
+    let Some((view, host)) = with_vp(id, |v| (v.view.clone(), v.host.clone())) else {
+        return false;
+    };
     view.request_focus();
     if let Some(h) = host {
         h.set_focus(1);
@@ -374,19 +432,40 @@ pub fn focus(id: u32) -> bool {
 }
 
 fn apply_emulation(id: u32) {
-    let Some((host, device, orientation, scale)) = with_vp(id, |v| (v.host.clone(), v.device.clone(), v.orientation, v.scale)) else { return };
+    let Some((host, device, orientation, scale)) = with_vp(id, |v| (v.host.clone(), v.device.clone(), v.orientation, v.scale)) else {
+        return;
+    };
     let Some(host) = host else { return };
     let size = device.viewport_for(orientation);
     let angle = if orientation == Orientation::Landscape { 90 } else { 0 };
-    let kind = if orientation == Orientation::Landscape { "landscapePrimary" } else { "portraitPrimary" };
-    cdp::fire(&host, "Emulation.setDeviceMetricsOverride", json!({
-        "width": size.width, "height": size.height, "deviceScaleFactor": device.dpr, "mobile": device.mobile,
-        "scale": scale, "screenWidth": size.width, "screenHeight": size.height,
-        "screenOrientation": { "type": kind, "angle": angle },
-    }));
-    cdp::fire(&host, "Emulation.setTouchEmulationEnabled",
-        if device.touch { json!({ "enabled": true, "maxTouchPoints": 5 }) } else { json!({ "enabled": false }) });
-    cdp::fire(&host, "Emulation.setEmitTouchEventsForMouse", json!({ "enabled": device.touch, "configuration": "mobile" }));
+    let kind = if orientation == Orientation::Landscape {
+        "landscapePrimary"
+    } else {
+        "portraitPrimary"
+    };
+    cdp::fire(
+        &host,
+        "Emulation.setDeviceMetricsOverride",
+        json!({
+            "width": size.width, "height": size.height, "deviceScaleFactor": device.dpr, "mobile": device.mobile,
+            "scale": scale, "screenWidth": size.width, "screenHeight": size.height,
+            "screenOrientation": { "type": kind, "angle": angle },
+        }),
+    );
+    cdp::fire(
+        &host,
+        "Emulation.setTouchEmulationEnabled",
+        if device.touch {
+            json!({ "enabled": true, "maxTouchPoints": 5 })
+        } else {
+            json!({ "enabled": false })
+        },
+    );
+    cdp::fire(
+        &host,
+        "Emulation.setEmitTouchEventsForMouse",
+        json!({ "enabled": device.touch, "configuration": "mobile" }),
+    );
     if let Some(ua) = device.user_agent.as_deref() {
         cdp::fire(&host, "Emulation.setUserAgentOverride", json!({ "userAgent": ua }));
     }
@@ -397,7 +476,9 @@ pub fn navigate(id: u32, url: &str) -> bool {
     let Some(host) = with_vp(id, |v| {
         v.url = url.clone();
         v.host.clone()
-    }) else { return false };
+    }) else {
+        return false;
+    };
     if let Some(f) = host.and_then(|h| h.browser()).and_then(|b| b.main_frame()) {
         f.load_url(Some(&CefString::from(url.as_str())));
     }
@@ -405,7 +486,9 @@ pub fn navigate(id: u32, url: &str) -> bool {
 }
 
 pub fn reload(id: u32, ignore_cache: bool) -> bool {
-    let Some(host) = host_entry(id) else { return false };
+    let Some(host) = host_entry(id) else {
+        return false;
+    };
     if let Some(b) = host.and_then(|h| h.browser()) {
         if ignore_cache { b.reload_ignore_cache() } else { b.reload() }
     }
@@ -413,7 +496,9 @@ pub fn reload(id: u32, ignore_cache: bool) -> bool {
 }
 
 pub fn history(id: u32, action: &str) -> bool {
-    let Some(host) = host_entry(id) else { return false };
+    let Some(host) = host_entry(id) else {
+        return false;
+    };
     if let Some(b) = host.and_then(|h| h.browser()) {
         match action {
             "back" => b.go_back(),
@@ -451,14 +536,24 @@ pub fn normalize_url(input: &str) -> String {
         return s.to_string();
     }
     let host = s.split(['/', '?', '#']).next().unwrap_or(s);
-    let local = host.starts_with("localhost") || host.starts_with("127.") || host.starts_with("0.0.0.0")
-        || host.starts_with('[') || host.ends_with(".test") || host.ends_with(".local")
-        || host.split(':').next().is_some_and(|h| h.split('.').count() == 4 && h.split('.').all(|p| p.parse::<u8>().is_ok()));
+    let local = host.starts_with("localhost")
+        || host.starts_with("127.")
+        || host.starts_with("0.0.0.0")
+        || host.starts_with('[')
+        || host.ends_with(".test")
+        || host.ends_with(".local")
+        || host
+            .split(':')
+            .next()
+            .is_some_and(|h| h.split('.').count() == 4 && h.split('.').all(|p| p.parse::<u8>().is_ok()));
     format!("{}://{s}", if local { "http" } else { "https" })
 }
 
 fn now_ms() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0)
 }
 
 fn push_limited(buf: &mut VecDeque<Value>, v: Value, limit: usize) {
@@ -482,7 +577,11 @@ pub fn on_cdp_event(id: u32, method: &str, p: Value) {
             && let Ok(pos) = serde_json::from_str::<Value>(p["payload"].as_str().unwrap_or("{}"))
         {
             let others: Vec<BrowserHost> = with(|e| e.viewports.iter().filter(|v| v.id != id).filter_map(|v| v.host.clone()).collect());
-            let expr = format!("window.__vpApplyScroll && window.__vpApplyScroll({}, {})", pos["x"].as_f64().unwrap_or(0.0), pos["y"].as_f64().unwrap_or(0.0));
+            let expr = format!(
+                "window.__vpApplyScroll && window.__vpApplyScroll({}, {})",
+                pos["x"].as_f64().unwrap_or(0.0),
+                pos["y"].as_f64().unwrap_or(0.0)
+            );
             for h in others {
                 cdp::send(&h, "Runtime.evaluate", json!({ "expression": expr }), |_| {});
             }
@@ -492,7 +591,12 @@ pub fn on_cdp_event(id: u32, method: &str, p: Value) {
     if id == 0 {
         // Shell UI: surface its errors on stderr (debug aid).
         if method == "Runtime.exceptionThrown" {
-            eprintln!("[shell] {}", p.pointer("/exceptionDetails/exception/description").and_then(Value::as_str).unwrap_or("exception"));
+            eprintln!(
+                "[shell] {}",
+                p.pointer("/exceptionDetails/exception/description")
+                    .and_then(Value::as_str)
+                    .unwrap_or("exception")
+            );
         } else if method == "Runtime.consoleAPICalled" && matches!(p["type"].as_str(), Some("error" | "warning")) {
             eprintln!("[shell {}] {}", p["type"].as_str().unwrap_or(""), p["args"]);
         }
@@ -507,24 +611,45 @@ pub fn on_cdp_event(id: u32, method: &str, p: Value) {
                 "debug" => "debug",
                 _ => "info",
             };
-            let text = p["args"].as_array().map(|a| a.iter().map(|x| {
-                x.get("value").map(|v| v.as_str().map(str::to_string).unwrap_or_else(|| v.to_string()))
-                    .or_else(|| x.get("description").and_then(Value::as_str).map(str::to_string))
-                    .unwrap_or_default()
-            }).collect::<Vec<_>>().join(" ")).unwrap_or_default();
+            let text = p["args"]
+                .as_array()
+                .map(|a| {
+                    a.iter()
+                        .map(|x| {
+                            x.get("value")
+                                .map(|v| v.as_str().map(str::to_string).unwrap_or_else(|| v.to_string()))
+                                .or_else(|| x.get("description").and_then(Value::as_str).map(str::to_string))
+                                .unwrap_or_default()
+                        })
+                        .collect::<Vec<_>>()
+                        .join(" ")
+                })
+                .unwrap_or_default();
             let frame = &p["stackTrace"]["callFrames"][0];
-            push_limited(&mut v.console, json!({
-                "level": level, "source": "console", "text": text, "at": now_ms(),
-                "url": frame["url"], "line": frame["lineNumber"],
-            }), LOG_LIMIT);
+            push_limited(
+                &mut v.console,
+                json!({
+                    "level": level, "source": "console", "text": text, "at": now_ms(),
+                    "url": frame["url"], "line": frame["lineNumber"],
+                }),
+                LOG_LIMIT,
+            );
             notify = level == "error" || level == "warning";
         }
         "Runtime.exceptionThrown" => {
             let d = &p["exceptionDetails"];
-            let text = d.pointer("/exception/description").and_then(Value::as_str).or_else(|| d["text"].as_str()).unwrap_or("Uncaught exception");
-            push_limited(&mut v.console, json!({
-                "level": "error", "source": "exception", "text": text, "at": now_ms(), "url": d["url"], "line": d["lineNumber"],
-            }), LOG_LIMIT);
+            let text = d
+                .pointer("/exception/description")
+                .and_then(Value::as_str)
+                .or_else(|| d["text"].as_str())
+                .unwrap_or("Uncaught exception");
+            push_limited(
+                &mut v.console,
+                json!({
+                    "level": "error", "source": "exception", "text": text, "at": now_ms(), "url": d["url"], "line": d["lineNumber"],
+                }),
+                LOG_LIMIT,
+            );
             notify = true;
         }
         "Log.entryAdded" => {
@@ -535,16 +660,24 @@ pub fn on_cdp_event(id: u32, method: &str, p: Value) {
                 "verbose" => "debug",
                 _ => "info",
             };
-            push_limited(&mut v.console, json!({
-                "level": level, "source": e["source"], "text": e["text"], "at": now_ms(), "url": e["url"], "line": e["lineNumber"],
-            }), LOG_LIMIT);
+            push_limited(
+                &mut v.console,
+                json!({
+                    "level": level, "source": e["source"], "text": e["text"], "at": now_ms(), "url": e["url"], "line": e["lineNumber"],
+                }),
+                LOG_LIMIT,
+            );
             notify = level == "error" || level == "warning";
         }
         "Network.requestWillBeSent" => {
-            push_limited(&mut v.network, json!({
-                "requestId": p["requestId"], "url": p["request"]["url"], "method": p["request"]["method"],
-                "type": p["type"], "startedAt": now_ms(), "status": Value::Null, "failed": false,
-            }), NET_LIMIT);
+            push_limited(
+                &mut v.network,
+                json!({
+                    "requestId": p["requestId"], "url": p["request"]["url"], "method": p["request"]["method"],
+                    "type": p["type"], "startedAt": now_ms(), "status": Value::Null, "failed": false,
+                }),
+                NET_LIMIT,
+            );
         }
         "Network.responseReceived" => {
             if let Some(r) = v.network.iter_mut().rev().find(|r| r["requestId"] == p["requestId"]) {
@@ -745,7 +878,9 @@ pub fn recover(id: u32) -> bool {
     let Some(host) = with_vp(id, |v| {
         v.status = Status::Ready;
         v.host.clone()
-    }) else { return false };
+    }) else {
+        return false;
+    };
     changed(id);
     if let Some(b) = host.and_then(|h| h.browser()) {
         b.reload();

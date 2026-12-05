@@ -34,7 +34,10 @@ pub async fn run(method: &str, p: &Value) -> Option<ApiResult<Value>> {
         }
         "get_report" => {
             let at = p.get("generated_at").and_then(Value::as_u64).unwrap_or(0);
-            REPORTS.lock().ok().and_then(|r| r.iter().find(|x| x["generatedAt"].as_u64() == Some(at)).cloned())
+            REPORTS
+                .lock()
+                .ok()
+                .and_then(|r| r.iter().find(|x| x["generatedAt"].as_u64() == Some(at)).cloned())
                 .ok_or_else(|| ApiError::new("REPORT_NOT_FOUND", "That report is no longer in the history"))
         }
         "get_responsive_report" => {
@@ -89,9 +92,16 @@ async fn inspect_dom(p: &Value) -> ApiResult<Value> {
     let root = p.get("locator").or_else(|| p.get("selector")).and_then(Value::as_str);
     let depth = p.get("depth").and_then(Value::as_u64).unwrap_or(6).min(20);
     let max = p.get("max_nodes").and_then(Value::as_u64).unwrap_or(300).min(2000);
-    let v = cdp::eval(id, &format!("{FIND_JS}; {DOM_JS}({}, {depth}, {max})", root.map(js_str).unwrap_or("null".into()))).await?;
+    let v = cdp::eval(
+        id,
+        &format!("{FIND_JS}; {DOM_JS}({}, {depth}, {max})", root.map(js_str).unwrap_or("null".into())),
+    )
+    .await?;
     if v.get("__missing").is_some() {
-        return Err(ApiError::new("ELEMENT_NOT_FOUND", format!("No element matches `{}`", root.unwrap_or(""))));
+        return Err(ApiError::new(
+            "ELEMENT_NOT_FOUND",
+            format!("No element matches `{}`", root.unwrap_or("")),
+        ));
     }
     Ok(v)
 }
@@ -100,7 +110,11 @@ const STYLE_PROPS: &str = "['display','position','top','right','bottom','left','
 
 async fn inspect_element(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
-    let loc = p.get("locator").or_else(|| p.get("selector")).and_then(Value::as_str).ok_or_else(|| ApiError::bad_request("`locator` is required"))?;
+    let loc = p
+        .get("locator")
+        .or_else(|| p.get("selector"))
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_request("`locator` is required"))?;
     with_element(id, loc, &format!(r#"
         const st = getComputedStyle(el); const r = el.getBoundingClientRect();
         const styles = {{}}; for (const k of {STYLE_PROPS}) {{ const v = st.getPropertyValue(k); if (v && v !== 'normal' && v !== 'none' && v !== 'auto' && v !== '0px') styles[k] = v; }}
@@ -114,7 +128,11 @@ async fn inspect_element(p: &Value) -> ApiResult<Value> {
 
 async fn inspect_layout(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
-    let loc = p.get("locator").or_else(|| p.get("selector")).and_then(Value::as_str).unwrap_or("body");
+    let loc = p
+        .get("locator")
+        .or_else(|| p.get("selector"))
+        .and_then(Value::as_str)
+        .unwrap_or("body");
     with_element(id, loc, r#"
         const vw = document.documentElement.clientWidth;
         const describe = (e) => {
@@ -253,7 +271,11 @@ async fn detect(p: &Value) -> ApiResult<Value> {
 
 async fn detect_one(id: u32) -> ApiResult<Value> {
     let info = on_ui(move || engine::info(id)).await?.ok_or_else(|| ApiError::not_found(id))?;
-    let mut v = cdp::eval(id, &format!("{FIND_JS}; {ISSUES_JS}({}, {})", info.device.touch, info.device.mobile)).await?;
+    let mut v = cdp::eval(
+        id,
+        &format!("{FIND_JS}; {ISSUES_JS}({}, {})", info.device.touch, info.device.mobile),
+    )
+    .await?;
     v["id"] = json!(id);
     v["device"] = json!(info.device.name);
     v["consoleErrors"] = json!(info.console_errors);
@@ -273,18 +295,34 @@ async fn accessibility(p: &Value) -> ApiResult<Value> {
         while let Some(pid) = cur {
             d += 1;
             cur = by_id.get(pid).and_then(|p| p["parentId"].as_str());
-            if d > 60 { break; }
+            if d > 60 {
+                break;
+            }
         }
         d
     };
     let mut lines = Vec::new();
     for n in &nodes {
-        if n["ignored"] == true { continue; }
+        if n["ignored"] == true {
+            continue;
+        }
         let role = n["role"]["value"].as_str().unwrap_or("");
-        if matches!(role, "generic" | "none" | "InlineTextBox" | "LineBreak" | "StaticText" | "") { continue; }
+        if matches!(role, "generic" | "none" | "InlineTextBox" | "LineBreak" | "StaticText" | "") {
+            continue;
+        }
         let name = n["name"]["value"].as_str().unwrap_or("");
-        lines.push(format!("{}{role}{}", "  ".repeat(depth_of(n).min(12)), if name.is_empty() { String::new() } else { format!(" \"{}\"", name.chars().take(80).collect::<String>()) }));
-        if lines.len() >= max { break; }
+        lines.push(format!(
+            "{}{role}{}",
+            "  ".repeat(depth_of(n).min(12)),
+            if name.is_empty() {
+                String::new()
+            } else {
+                format!(" \"{}\"", name.chars().take(80).collect::<String>())
+            }
+        ));
+        if lines.len() >= max {
+            break;
+        }
     }
     let checks = cdp::eval(id, r#"(() => {
       const out = [];
@@ -327,22 +365,56 @@ async fn breakpoints(p: &Value) -> ApiResult<Value> {
     for id in ids {
         let info = on_ui(move || engine::info(id)).await?.ok_or_else(|| ApiError::not_found(id))?;
         let w = info.width as f64;
-        let active: Vec<String> = found["breakpoints"].as_array().map(|a| a.iter().filter(|b| {
-            let px = b["px"].as_f64().unwrap_or(0.0);
-            if b["kind"] == "min" { w >= px } else { w <= px }
-        }).map(|b| format!("{}-width: {}px", b["kind"].as_str().unwrap_or(""), b["px"])).collect()).unwrap_or_default();
+        let active: Vec<String> = found["breakpoints"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter(|b| {
+                        let px = b["px"].as_f64().unwrap_or(0.0);
+                        if b["kind"] == "min" { w >= px } else { w <= px }
+                    })
+                    .map(|b| format!("{}-width: {}px", b["kind"].as_str().unwrap_or(""), b["px"]))
+                    .collect()
+            })
+            .unwrap_or_default();
         per_viewport.push(json!({ "id": id, "device": info.device.name, "width": info.width, "matchingQueries": active }));
     }
-    Ok(json!({ "breakpoints": found["breakpoints"], "crossOriginSheetsSkipped": found["crossOriginSheetsSkipped"], "viewports": per_viewport }))
+    Ok(
+        json!({ "breakpoints": found["breakpoints"], "crossOriginSheetsSkipped": found["crossOriginSheetsSkipped"], "viewports": per_viewport }),
+    )
 }
 
 async fn performance(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
     cdp::call(id, "Performance.enable", json!({})).await?;
     let metrics = cdp::call(id, "Performance.getMetrics", json!({})).await?;
-    let pick: serde_json::Map<String, Value> = metrics["metrics"].as_array().map(|a| a.iter().filter(|m| {
-        matches!(m["name"].as_str(), Some("Nodes" | "JSEventListeners" | "LayoutCount" | "RecalcStyleCount" | "LayoutDuration" | "RecalcStyleDuration" | "ScriptDuration" | "TaskDuration" | "JSHeapUsedSize" | "JSHeapTotalSize" | "Documents" | "Frames"))
-    }).map(|m| (m["name"].as_str().unwrap_or("").to_string(), m["value"].clone())).collect()).unwrap_or_default();
+    let pick: serde_json::Map<String, Value> = metrics["metrics"]
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .filter(|m| {
+                    matches!(
+                        m["name"].as_str(),
+                        Some(
+                            "Nodes"
+                                | "JSEventListeners"
+                                | "LayoutCount"
+                                | "RecalcStyleCount"
+                                | "LayoutDuration"
+                                | "RecalcStyleDuration"
+                                | "ScriptDuration"
+                                | "TaskDuration"
+                                | "JSHeapUsedSize"
+                                | "JSHeapTotalSize"
+                                | "Documents"
+                                | "Frames"
+                        )
+                    )
+                })
+                .map(|m| (m["name"].as_str().unwrap_or("").to_string(), m["value"].clone()))
+                .collect()
+        })
+        .unwrap_or_default();
     let timing = cdp::eval(id, r#"new Promise((resolve) => {
       const nav = performance.getEntriesByType('navigation')[0] || {};
       const fcp = performance.getEntriesByName('first-contentful-paint')[0];
@@ -366,10 +438,15 @@ async fn target_ids(p: &Value) -> ApiResult<Vec<u32>> {
     match p.get("ids").and_then(Value::as_array) {
         Some(list) => {
             let ids: Vec<u32> = list.iter().filter_map(Value::as_u64).map(|v| v as u32).collect();
-            if let Some(bad) = ids.iter().find(|i| !all.contains(i)) { return Err(ApiError::not_found(*bad)); }
+            if let Some(bad) = ids.iter().find(|i| !all.contains(i)) {
+                return Err(ApiError::not_found(*bad));
+            }
             Ok(ids)
         }
-        None => Ok(match p.get("id").and_then(Value::as_u64) { Some(i) => vec![i as u32], None => all }),
+        None => Ok(match p.get("id").and_then(Value::as_u64) {
+            Some(i) => vec![i as u32],
+            None => all,
+        }),
     }
 }
 
@@ -401,22 +478,40 @@ async fn compare_viewports(p: &Value) -> ApiResult<Value> {
 async fn responsive_test(p: &Value) -> ApiResult<Value> {
     if let Some(url) = p.get("url").and_then(Value::as_str) {
         let url = url.to_string();
-        let ids = on_ui(move || { let ids = engine::ids(); for id in &ids { engine::navigate(*id, &url); } ids }).await?;
-        for id in ids { let _ = wait_for_load(id).await; }
+        let ids = on_ui(move || {
+            let ids = engine::ids();
+            for id in &ids {
+                engine::navigate(*id, &url);
+            }
+            ids
+        })
+        .await?;
+        for id in ids {
+            let _ = wait_for_load(id).await;
+        }
     }
     let ids = target_ids(p).await?;
-    if ids.is_empty() { return Err(ApiError::new("NO_VIEWPORTS", "No viewports are open. Add devices first.")); }
+    if ids.is_empty() {
+        return Err(ApiError::new("NO_VIEWPORTS", "No viewports are open. Add devices first."));
+    }
     let mut results = Vec::new();
     let mut counts = std::collections::BTreeMap::new();
     let mut table = String::from("| Device | Size | Issue | Element | Severity |\n|---|---|---|---|---|\n");
     for id in ids {
         match detect_one(id).await {
             Ok(r) => {
-                let size = on_ui(move || engine::info(id).map(|i| format!("{}×{}", i.width, i.height))).await?.unwrap_or_default();
+                let size = on_ui(move || engine::info(id).map(|i| format!("{}×{}", i.width, i.height)))
+                    .await?
+                    .unwrap_or_default();
                 for i in r["issues"].as_array().into_iter().flatten() {
                     let sev = i["severity"].as_str().unwrap_or("low").to_string();
                     *counts.entry(sev.clone()).or_insert(0) += 1;
-                    table.push_str(&format!("| {} | {size} | {} | `{}` | {sev} |\n", r["device"].as_str().unwrap_or(""), i["message"].as_str().unwrap_or("").replace('|', "/"), i["selector"].as_str().unwrap_or("page")));
+                    table.push_str(&format!(
+                        "| {} | {size} | {} | `{}` | {sev} |\n",
+                        r["device"].as_str().unwrap_or(""),
+                        i["message"].as_str().unwrap_or("").replace('|', "/"),
+                        i["selector"].as_str().unwrap_or("page")
+                    ));
                 }
                 results.push(r);
             }
@@ -449,24 +544,34 @@ async fn pick(p: &Value) -> ApiResult<Value> {
         cdp::call(id, "Overlay.enable", json!({})).await?;
     }
     let rgba = |r: u8, g: u8, b: u8, a: f64| json!({ "r": r, "g": g, "b": b, "a": a });
-    cdp::call(id, "Overlay.setInspectMode", json!({
-        "mode": if on { "searchForNode" } else { "none" },
-        "highlightConfig": {
-            "showInfo": true, "showStyles": false, "showRulers": false, "showExtensionLines": false,
-            "contentColor": rgba(143, 176, 255, 0.28), "paddingColor": rgba(111, 207, 151, 0.28),
-            "borderColor": rgba(230, 192, 105, 0.45), "marginColor": rgba(240, 122, 122, 0.22),
-        }
-    })).await?;
+    cdp::call(
+        id,
+        "Overlay.setInspectMode",
+        json!({
+            "mode": if on { "searchForNode" } else { "none" },
+            "highlightConfig": {
+                "showInfo": true, "showStyles": false, "showRulers": false, "showExtensionLines": false,
+                "contentColor": rgba(143, 176, 255, 0.28), "paddingColor": rgba(111, 207, 151, 0.28),
+                "borderColor": rgba(230, 192, 105, 0.45), "marginColor": rgba(240, 122, 122, 0.22),
+            }
+        }),
+    )
+    .await?;
     Ok(json!({ "picking": on }))
 }
 
 /// Details for a node chosen with the picker (by backend node id).
 async fn inspect_node(p: &Value) -> ApiResult<Value> {
     let id = arg_u32(p, "id")?;
-    let backend = p.get("backend_node_id").and_then(Value::as_u64).ok_or_else(|| ApiError::bad_request("`backend_node_id` is required"))?;
+    let backend = p
+        .get("backend_node_id")
+        .and_then(Value::as_u64)
+        .ok_or_else(|| ApiError::bad_request("`backend_node_id` is required"))?;
     cdp::eval(id, FIND_JS).await?;
     let obj = cdp::call(id, "DOM.resolveNode", json!({ "backendNodeId": backend })).await?;
-    let object_id = obj.pointer("/object/objectId").and_then(Value::as_str)
+    let object_id = obj
+        .pointer("/object/objectId")
+        .and_then(Value::as_str)
         .ok_or_else(|| ApiError::new("ELEMENT_NOT_FOUND", "The picked element no longer exists"))?;
     let r = cdp::call(id, "Runtime.callFunctionOn", json!({
         "objectId": object_id, "returnByValue": true,

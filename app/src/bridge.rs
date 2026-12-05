@@ -46,10 +46,16 @@ pub struct ApiError {
 
 impl ApiError {
     pub fn new(code: &'static str, message: impl Into<String>) -> Self {
-        Self { code, message: message.into() }
+        Self {
+            code,
+            message: message.into(),
+        }
     }
     pub fn not_found(id: u32) -> Self {
-        Self::new("VIEWPORT_NOT_FOUND", format!("No viewport with id {id}. Call get_viewports to list active viewports."))
+        Self::new(
+            "VIEWPORT_NOT_FOUND",
+            format!("No viewport with id {id}. Call get_viewports to list active viewports."),
+        )
     }
     pub fn bad_request(message: impl Into<String>) -> Self {
         Self::new("INVALID_INPUT", message)
@@ -79,10 +85,7 @@ pub async fn on_ui<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) ->
 
 /// Like [`on_ui`] but the closure completes later through the provided responder
 /// (used for CEF callbacks such as CDP results).
-pub async fn on_ui_async<T: Send + 'static>(
-    timeout: Duration,
-    f: impl FnOnce(Responder<T>) + Send + 'static,
-) -> ApiResult<T> {
+pub async fn on_ui_async<T: Send + 'static>(timeout: Duration, f: impl FnOnce(Responder<T>) + Send + 'static) -> ApiResult<T> {
     let (tx, rx) = tokio::sync::oneshot::channel();
     post(move || f(Responder(tx)));
     match tokio::time::timeout(timeout, rx).await {

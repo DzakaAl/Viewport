@@ -28,9 +28,12 @@ pub fn emit(kind: &str, data: Value) {
 
 /// Records real AI/automation activity shown in the AI Activity panel.
 pub fn activity(source: &str, tool: &str, viewport: Option<u32>, status: &str, message: impl Into<String>) {
-    emit("activity", json!({
-        "source": source, "tool": tool, "viewport": viewport, "status": status,
-        "message": message.into(),
-        "at": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0),
-    }));
+    emit(
+        "activity",
+        json!({
+            "source": source, "tool": tool, "viewport": viewport, "status": status,
+            "message": message.into(),
+            "at": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0),
+        }),
+    );
 }

@@ -43,9 +43,12 @@ pub async fn run() {
             }
         }
         let cores = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1) as f64;
-        events::emit("resources", json!({
-            "rssMB": rss / 1_048_576, "cpuPercent": (cpu / cores * 10.0).round() / 10.0, "processes": tree.len(),
-            "systemTotalMB": sys.total_memory() / 1_048_576, "systemAvailableMB": sys.available_memory() / 1_048_576,
-        }));
+        events::emit(
+            "resources",
+            json!({
+                "rssMB": rss / 1_048_576, "cpuPercent": (cpu / cores * 10.0).round() / 10.0, "processes": tree.len(),
+                "systemTotalMB": sys.total_memory() / 1_048_576, "systemAvailableMB": sys.available_memory() / 1_048_576,
+            }),
+        );
     }
 }

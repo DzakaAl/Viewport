@@ -39,16 +39,29 @@ pub fn start() -> anyhow::Result<String> {
     let port = listener.local_addr()?.port();
     let token = new_token();
     config::write_control(&Control {
-        port, token: token.clone(), pid: std::process::id(), version: crate::VERSION.into(),
+        port,
+        token: token.clone(),
+        pid: std::process::id(),
+        version: crate::VERSION.into(),
     })?;
-    let ctx = Ctx { token: Arc::new(token.clone()), port };
+    let ctx = Ctx {
+        token: Arc::new(token.clone()),
+        port,
+    };
     std::thread::Builder::new().name("viewport-server".into()).spawn(move || {
-        let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().expect("tokio runtime");
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(2)
+            .enable_all()
+            .build()
+            .expect("tokio runtime");
         rt.block_on(async move {
             let listener = tokio::net::TcpListener::from_std(listener).expect("listener");
             tokio::spawn(crate::monitor::run());
             let app = Router::new()
-                .route("/health", get(|| async { Json(json!({ "ok": true, "app": "viewport", "version": crate::VERSION })) }))
+                .route(
+                    "/health",
+                    get(|| async { Json(json!({ "ok": true, "app": "viewport", "version": crate::VERSION })) }),
+                )
                 .route("/rpc", post(rpc))
                 .route("/ws", get(ws))
                 .fallback(get(asset))
@@ -66,13 +79,17 @@ pub fn start() -> anyhow::Result<String> {
 
 /// Rejects DNS-rebinding (foreign Host) and cross-site browser requests.
 async fn guard(State(ctx): State<Ctx>, req: Request, next: Next) -> Response {
-    let host_ok = req.headers().get(header::HOST).and_then(|h| h.to_str().ok())
+    let host_ok = req
+        .headers()
+        .get(header::HOST)
+        .and_then(|h| h.to_str().ok())
         .is_some_and(|h| h == format!("127.0.0.1:{}", ctx.port) || h == format!("localhost:{}", ctx.port));
     if !host_ok {
         return (StatusCode::FORBIDDEN, "forbidden host").into_response();
     }
     if let Some(origin) = req.headers().get(header::ORIGIN).and_then(|o| o.to_str().ok()) {
-        let allowed = origin == format!("http://127.0.0.1:{}", ctx.port) || origin == format!("http://localhost:{}", ctx.port)
+        let allowed = origin == format!("http://127.0.0.1:{}", ctx.port)
+            || origin == format!("http://localhost:{}", ctx.port)
             || std::env::var("VIEWPORT_UI_DEV_URL").is_ok_and(|d| d.trim_end_matches('/') == origin);
         if !allowed {
             return (StatusCode::FORBIDDEN, "forbidden origin").into_response();
@@ -82,7 +99,9 @@ async fn guard(State(ctx): State<Ctx>, req: Request, next: Next) -> Response {
 }
 
 fn authorized(ctx: &Ctx, headers: &HeaderMap) -> bool {
-    headers.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok())
+    headers
+        .get(header::AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
         .and_then(|v| v.strip_prefix("Bearer "))
         .is_some_and(|t| constant_eq(t.as_bytes(), ctx.token.as_bytes()))
 }
@@ -100,9 +119,17 @@ struct RpcRequest {
 
 async fn rpc(State(ctx): State<Ctx>, headers: HeaderMap, Json(req): Json<RpcRequest>) -> Response {
     if !authorized(&ctx, &headers) {
-        return (StatusCode::UNAUTHORIZED, Json(json!({ "error": { "code": "UNAUTHORIZED", "message": "missing or invalid token" } }))).into_response();
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({ "error": { "code": "UNAUTHORIZED", "message": "missing or invalid token" } })),
+        )
+            .into_response();
     }
-    let source = headers.get("x-viewport-client").and_then(|v| v.to_str().ok()).unwrap_or("api").to_string();
+    let source = headers
+        .get("x-viewport-client")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("api")
+        .to_string();
     match api::dispatch(&req.method, req.params, &source).await {
         Ok(result) => Json(json!({ "result": result })).into_response(),
         Err(e) => Json(json!({ "error": e })).into_response(),
@@ -145,7 +172,9 @@ async fn shell_socket(socket: WebSocket) {
     });
     while let Some(Ok(msg)) = rx.next().await {
         let Message::Text(text) = msg else { continue };
-        let Ok(req) = serde_json::from_str::<Value>(&text) else { continue };
+        let Ok(req) = serde_json::from_str::<Value>(&text) else {
+            continue;
+        };
         let rid = req["rid"].clone();
         let method = req["method"].as_str().unwrap_or_default().to_string();
         let params = req["params"].clone();
@@ -164,7 +193,9 @@ async fn shell_socket(socket: WebSocket) {
 async fn asset(req: Request) -> Response {
     let path = req.uri().path().trim_start_matches('/');
     let path = if path.is_empty() { "index.html" } else { path };
-    let file = UiAssets::get(path).map(|f| (path, f)).or_else(|| UiAssets::get("index.html").map(|f| ("index.html", f)));
+    let file = UiAssets::get(path)
+        .map(|f| (path, f))
+        .or_else(|| UiAssets::get("index.html").map(|f| ("index.html", f)));
     match file {
         Some((p, f)) => {
             let cache = if p == "index.html" { "no-cache" } else { "public, max-age=31536000, immutable" };

@@ -36,6 +36,8 @@ jobs:
             - name: System packages
               run: sudo apt-get update -q && sudo apt-get install -yq libglib2.0-dev ninja-build
             - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: clippy, rustfmt
             - uses: Swatinem/rust-cache@v2
             - name: Cache CEF
               id: cef
@@ -51,6 +53,10 @@ jobs:
             - name: Build UI
               working-directory: ui
               run: npm ci --no-audit --no-fund && npm run build
+            - name: Format
+              run: cargo fmt --all --check
+            - name: Clippy
+              run: CEF_PATH="$HOME/.local/share/cef" cargo clippy --locked -- -D warnings
             - name: Test
               run: CEF_PATH="$HOME/.local/share/cef" cargo test --locked
             - name: Build

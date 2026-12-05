@@ -4,12 +4,14 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
 pub fn config_dir() -> PathBuf {
-    std::env::var_os("VIEWPORT_CONFIG_DIR").map(PathBuf::from)
+    std::env::var_os("VIEWPORT_CONFIG_DIR")
+        .map(PathBuf::from)
         .unwrap_or_else(|| dirs::config_dir().unwrap_or_else(std::env::temp_dir).join("viewport"))
 }
 
 pub fn data_dir() -> PathBuf {
-    std::env::var_os("VIEWPORT_DATA_DIR").map(PathBuf::from)
+    std::env::var_os("VIEWPORT_DATA_DIR")
+        .map(PathBuf::from)
         .unwrap_or_else(|| dirs::data_dir().unwrap_or_else(std::env::temp_dir).join("viewport"))
 }
 

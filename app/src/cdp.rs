@@ -49,7 +49,7 @@ pub async fn call(viewport: u32, method: &str, params: Value) -> ApiResult<Value
 pub async fn call_timeout(viewport: u32, method: &str, params: Value, timeout: Duration) -> ApiResult<Value> {
     let method = method.to_string();
     let m2 = method.clone();
-    let r = bridge::on_ui_async(timeout, move |resp| {
+    bridge::on_ui_async(timeout, move |resp| {
         let Some(host) = engine::host(viewport) else {
             resp.send(Err(ApiError::not_found(viewport)));
             return;
@@ -61,18 +61,25 @@ pub async fn call_timeout(viewport: u32, method: &str, params: Value, timeout: D
             }))
         });
     })
-    .await?;
-    r
+    .await?
 }
 
 /// Evaluates JS in the page and returns the JSON value (awaits promises).
 pub async fn eval(viewport: u32, expression: &str) -> ApiResult<Value> {
-    let r = call(viewport, "Runtime.evaluate", json!({
-        "expression": expression, "returnByValue": true, "awaitPromise": true, "userGesture": true,
-    })).await?;
+    let r = call(
+        viewport,
+        "Runtime.evaluate",
+        json!({
+            "expression": expression, "returnByValue": true, "awaitPromise": true, "userGesture": true,
+        }),
+    )
+    .await?;
     if let Some(ex) = r.get("exceptionDetails") {
-        let msg = ex.pointer("/exception/description").and_then(Value::as_str)
-            .or_else(|| ex.get("text").and_then(Value::as_str)).unwrap_or("evaluation failed");
+        let msg = ex
+            .pointer("/exception/description")
+            .and_then(Value::as_str)
+            .or_else(|| ex.get("text").and_then(Value::as_str))
+            .unwrap_or("evaluation failed");
         return Err(ApiError::new("SCRIPT_ERROR", msg.lines().next().unwrap_or(msg).to_string()));
     }
     Ok(r.pointer("/result/value").cloned().unwrap_or(Value::Null))
