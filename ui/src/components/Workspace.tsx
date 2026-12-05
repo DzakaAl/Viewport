@@ -8,7 +8,7 @@ import { Button, IconButton } from './ui'
 import { ViewportFrame } from './ViewportFrame'
 import { Onboarding } from './Onboarding'
 
-const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 1]
+const ZOOMS = [0.1, 0.15, 0.2, 0.25, 0.33, 0.5, 0.67, 0.75, 1, 1.25, 1.5]
 
 export function Workspace() {
   const viewports = useStore(useShallow((s) => orderedViewports(s)))
@@ -72,11 +72,31 @@ export function Workspace() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
+  // Zoom belongs to the device area only; the app UI itself never scales.
+  useEffect(() => {
+    const el = scroller.current
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return
+      e.preventDefault()
+      if (el && el.contains(e.target as Node)) stepZoomRef.current(e.deltaY < 0 ? 1 : -1)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return
+      if (e.key === '=' || e.key === '+') { e.preventDefault(); stepZoomRef.current(1) }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); stepZoomRef.current(-1) }
+    }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('wheel', onWheel); window.removeEventListener('keydown', onKey) }
+  }, [])
+
   const stepZoom = (dir: 1 | -1) => {
     const cur = scale
     const next = dir > 0 ? ZOOMS.find((z) => z > cur + 0.001) : [...ZOOMS].reverse().find((z) => z < cur - 0.001)
-    set({ zoom: next ?? (dir > 0 ? 1 : ZOOMS[0]) })
+    set({ zoom: next ?? (dir > 0 ? ZOOMS[ZOOMS.length - 1] : ZOOMS[0]) })
   }
+  const stepZoomRef = useRef(stepZoom)
+  stepZoomRef.current = stepZoom
 
   return (
     <section className="flex min-w-0 flex-1 flex-col">
@@ -122,9 +142,9 @@ export function Workspace() {
           {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} per row</option>)}
         </select>
         <div className="mx-2 h-4 w-px bg-line" />
-        <IconButton label="Zoom out" onClick={() => stepZoom(-1)}><Minus size={13} /></IconButton>
+        <IconButton label="Zoom out devices (Ctrl −, Ctrl+scroll)" onClick={() => stepZoom(-1)}><Minus size={13} /></IconButton>
         <span className="num w-11 text-center">{Math.round(scale * 100)}%</span>
-        <IconButton label="Zoom in" onClick={() => stepZoom(1)}><Plus size={13} /></IconButton>
+        <IconButton label="Zoom in devices (Ctrl +, Ctrl+scroll)" onClick={() => stepZoom(1)}><Plus size={13} /></IconButton>
         <Button className="h-6" variant={zoom === 'fit' ? 'outline' : 'ghost'} onClick={() => set({ zoom: 'fit' })}><ScanLine size={13} />Fit</Button>
       </footer>
     </section>
