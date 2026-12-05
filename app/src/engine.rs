@@ -268,16 +268,22 @@ pub fn close_all() {
 }
 
 pub fn set_device(id: u32, device: DevicePreset, orientation: Option<Orientation>) -> bool {
-    let ok = with_vp(id, |v| {
-        v.orientation = orientation.unwrap_or(v.device.default_orientation);
+    let Some(needs_reload) = with_vp(id, |v| {
+        // Touch support and the user agent are fixed per document, so those changes need a reload.
+        let reload = v.device.touch != device.touch || v.device.user_agent != device.user_agent || v.device.mobile != device.mobile;
+        v.orientation = orientation.unwrap_or(device.default_orientation);
         v.device = device;
-    })
-    .is_some();
-    if ok {
-        apply_emulation(id);
-        changed(id);
-    }
-    ok
+        reload
+    }) else {
+        return false;
+    };
+    apply_emulation_then(id, move || {
+        if needs_reload {
+            reload(id, false);
+        }
+    });
+    changed(id);
+    true
 }
 
 pub fn set_orientation(id: u32, orientation: Orientation) -> bool {
@@ -432,6 +438,12 @@ pub fn focus(id: u32) -> bool {
 }
 
 fn apply_emulation(id: u32) {
+    apply_emulation_then(id, || {});
+}
+
+/// Applies device emulation; `then` runs on the UI thread after the last command is
+/// acknowledged, so a navigation started there sees touch, UA and metrics from the start.
+fn apply_emulation_then(id: u32, then: impl FnOnce() + 'static) {
     let Some((host, device, orientation, scale)) = with_vp(id, |v| (v.host.clone(), v.device.clone(), v.orientation, v.scale)) else {
         return;
     };
@@ -466,9 +478,9 @@ fn apply_emulation(id: u32) {
         "Emulation.setEmitTouchEventsForMouse",
         json!({ "enabled": device.touch, "configuration": "mobile" }),
     );
-    if let Some(ua) = device.user_agent.as_deref() {
-        cdp::fire(&host, "Emulation.setUserAgentOverride", json!({ "userAgent": ua }));
-    }
+    // Empty string clears a previous override when switching to a device without a UA.
+    let ua = device.user_agent.clone().unwrap_or_default();
+    cdp::send(&host, "Emulation.setUserAgentOverride", json!({ "userAgent": ua }), move |_| then());
 }
 
 pub fn navigate(id: u32, url: &str) -> bool {
@@ -754,10 +766,12 @@ wrap_life_span_handler! {
                 v.status = Status::Ready;
                 v.url.clone()
             });
-            apply_emulation(id);
-            if let (Some(url), Some(frame)) = (url, host.browser().and_then(|b| b.main_frame())) {
-                frame.load_url(Some(&CefString::from(url.as_str())));
-            }
+            let browser = host.browser();
+            apply_emulation_then(id, move || {
+                if let (Some(url), Some(frame)) = (url, browser.and_then(|b| b.main_frame())) {
+                    frame.load_url(Some(&CefString::from(url.as_str())));
+                }
+            });
             changed(id);
         }
 
