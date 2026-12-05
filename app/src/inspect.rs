@@ -9,7 +9,8 @@ use crate::engine;
 use serde_json::{Value, json};
 use std::sync::Mutex;
 
-static LAST_REPORT: Mutex<Option<Value>> = Mutex::new(None);
+/// Recent responsive test reports, newest last (kept for the history list).
+static REPORTS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 
 pub async fn run(method: &str, p: &Value) -> Option<ApiResult<Value>> {
     let r = match method {
@@ -25,8 +26,19 @@ pub async fn run(method: &str, p: &Value) -> Option<ApiResult<Value>> {
         "run_responsive_test" => responsive_test(p).await,
         "inspect_pick" => pick(p).await,
         "inspect_node" => inspect_node(p).await,
+        "list_reports" => {
+            let list = REPORTS.lock().map(|r| r.iter().rev().map(|x| json!({
+                "generatedAt": x["generatedAt"], "summary": x["summary"], "url": x["url"], "source": x["source"], "viewports": x["viewports"].as_array().map(|a| a.len()).unwrap_or(0),
+            })).collect::<Vec<_>>()).unwrap_or_default();
+            Ok(json!({ "reports": list }))
+        }
+        "get_report" => {
+            let at = p.get("generated_at").and_then(Value::as_u64).unwrap_or(0);
+            REPORTS.lock().ok().and_then(|r| r.iter().find(|x| x["generatedAt"].as_u64() == Some(at)).cloned())
+                .ok_or_else(|| ApiError::new("REPORT_NOT_FOUND", "That report is no longer in the history"))
+        }
         "get_responsive_report" => {
-            let last = LAST_REPORT.lock().ok().and_then(|r| r.clone());
+            let last = REPORTS.lock().ok().and_then(|r| r.last().cloned());
             match last {
                 Some(r) if p.get("refresh").and_then(Value::as_bool) != Some(true) => Ok(r),
                 _ => responsive_test(&json!({})).await,
@@ -416,7 +428,14 @@ async fn responsive_test(p: &Value) -> ApiResult<Value> {
         "summary": counts, "viewports": results, "markdown": table,
         "note": "Heuristic findings with measured evidence. Confirm with screenshots before treating any as a bug.",
     });
-    if let Ok(mut l) = LAST_REPORT.lock() { *l = Some(report.clone()); }
+    let mut report = report;
+    report["url"] = json!(results.first().and_then(|r| r["url"].as_str()).unwrap_or(""));
+    report["source"] = json!(p.get("__source").and_then(Value::as_str).unwrap_or("api"));
+    if let Ok(mut l) = REPORTS.lock() {
+        l.push(report.clone());
+        let excess = l.len().saturating_sub(20);
+        l.drain(..excess);
+    }
     crate::events::emit("report", json!({ "report": report }));
     Ok(report)
 }

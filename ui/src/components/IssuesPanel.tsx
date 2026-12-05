@@ -1,4 +1,5 @@
 import { Copy, Play } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { focusViewport } from '../lib/actions'
 import { call } from '../lib/rpc'
 import { get, set, toast, useStore } from '../lib/store'
@@ -22,24 +23,41 @@ export async function runTest(ids?: number[]) {
   }
 }
 
+interface ReportSummary { generatedAt: number; summary: Report['summary']; url: string; source: string; viewports: number }
+
 export function IssuesPanel() {
   const report = useStore((s) => s.report)
   const testing = useStore((s) => s.testing)
   const count = useStore((s) => s.viewports.length)
+  const [history, setHistory] = useState<ReportSummary[]>([])
+  useEffect(() => { call<{ reports: ReportSummary[] }>('list_reports').then((r) => setHistory(r.reports)).catch(() => {}) }, [report])
+  const total = (s: Report['summary']) => ORDER.reduce((n, k) => n + (s[k] ?? 0), 0)
+  const open = async (at: number) => {
+    try { set({ report: await call<Report>('get_report', { generated_at: at }) }) } catch (e) { toast((e as Error).message, 'error') }
+  }
 
   return (
     <div>
       <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-panel px-3 py-2">
-        <Button variant="primary" className="h-6" disabled={testing || !count} onClick={() => runTest()}>
-          <Play size={12} />{testing ? 'Testing…' : `Test ${count} viewport${count === 1 ? '' : 's'}`}
+        <Button variant="primary" className="h-6 whitespace-nowrap" disabled={testing || !count} onClick={() => runTest()} title={`Scan all ${count} viewports`}>
+          <Play size={12} />{testing ? 'Testing…' : 'Run test'}
         </Button>
         {report && (
-          <Button className="h-6" onClick={() => { navigator.clipboard.writeText(report.markdown); toast('Report copied as Markdown') }}>
+          <Button className="h-6 whitespace-nowrap" onClick={() => { navigator.clipboard.writeText(report.markdown); toast('Report copied as Markdown') }}>
             <Copy size={12} />Copy
           </Button>
         )}
         <span className="flex-1" />
-        {report && <span className="num text-[11px] text-faint">{new Date(report.generatedAt).toLocaleTimeString()}</span>}
+        {history.length > 0 && (
+          <select value={report?.generatedAt ?? ''} onChange={(e) => open(Number(e.target.value))} aria-label="Test history"
+            className="num h-6 max-w-[150px] rounded bg-transparent text-[11px] text-muted outline-none hover:bg-raised">
+            {history.map((h) => (
+              <option key={h.generatedAt} value={h.generatedAt}>
+                {new Date(h.generatedAt).toLocaleTimeString()} · {h.source === 'mcp' ? 'AI' : h.source === 'ui' ? 'you' : h.source} · {total(h.summary)} issues
+              </option>
+            ))}
+          </select>
+        )}
       </div>
       {!report && (
         <p className="p-4 text-muted">

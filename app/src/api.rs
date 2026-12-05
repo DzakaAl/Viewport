@@ -217,6 +217,11 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
         m if m.starts_with("library_") => crate::library::handle(m, &p),
 
         // --- everything that talks CDP --------------------------------------------
+        "run_responsive_test" => {
+            let mut p = p;
+            if let Some(o) = p.as_object_mut() { o.insert("__source".into(), json!(source)); }
+            crate::tools::run(method, p).await
+        }
         _ => crate::tools::run(method, p).await,
     }
 }
