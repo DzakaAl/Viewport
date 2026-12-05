@@ -31,11 +31,11 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
     <div className="absolute" style={{ left: x, top: y, width: headerW }} onMouseDown={() => focusViewport(v.id)}>
       <div className={`flex h-[30px] items-center gap-1.5 pr-0.5 ${active ? 'text-fg' : 'text-muted'}`}>
         <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${v.status === 'crashed' ? 'bg-bad' : v.loading ? 'bg-blueprint vp-pulse' : active ? 'bg-blueprint' : 'bg-line-strong'}`} />
-        <button type="button" className="min-w-0 truncate text-left text-[12.5px] font-medium" title={v.device.name} onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: 'device' })}>
+        <button type="button" className="min-w-[3.5rem] truncate text-left text-[12.5px] font-medium" title={v.device.name} onClick={() => set({ activeId: v.id, inspectorOpen: true, panel: 'device' })}>
           {v.device.name}
         </button>
-        <span className={`num shrink-0 text-2xs text-faint ${w < 200 ? 'hidden' : ''}`} title={`CSS viewport ${v.width}×${v.height}, DPR ${v.dpr}, shown at ${pct}%`}>
-          {v.width}×{v.height}{w > 230 && <> · {v.dpr}x</>}{w > 300 && <> · {pct}%</>}
+        <span className={`num shrink-0 text-2xs text-faint ${w < 270 ? 'hidden' : ''}`} title={`CSS viewport ${v.width}×${v.height}, DPR ${v.dpr}, shown at ${pct}%`}>
+          {v.width}×{v.height}{w > 320 && <> · {v.dpr}x</>}{w > 380 && <> · {pct}%</>}
         </span>
         {(v.consoleErrors > 0 || v.failedRequests > 0) && (
           <button type="button" className="num flex shrink-0 items-center gap-0.5 text-2xs text-bad" title={`${v.consoleErrors} console errors, ${v.failedRequests} failed requests`}

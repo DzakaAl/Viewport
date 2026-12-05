@@ -4,7 +4,9 @@ import { Inspector } from './components/Inspector'
 import { Sidebar } from './components/Sidebar'
 import { Toolbar } from './components/Toolbar'
 import { Workspace } from './components/Workspace'
-import { useStore } from './lib/store'
+import { useEffect } from 'react'
+import { focusViewport } from './lib/actions'
+import { get, orderedViewports, set, useStore } from './lib/store'
 import { useOverlayBlocker } from './lib/useOverlayBlocker'
 
 export default function App() {
@@ -14,6 +16,24 @@ export default function App() {
   const connected = useStore((s) => s.connected)
   const toast = useStore((s) => s.toast)
   useOverlayBlocker(libraryOpen || compareOpen)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement
+      if (e.key === 'Escape' && !typing) {
+        const s = get()
+        if (s.libraryOpen) set({ libraryOpen: false })
+        else if (s.compareOpen) set({ compareOpen: false })
+        else if (s.maximizedId != null) set({ maximizedId: null })
+      }
+      if ((e.ctrlKey || e.metaKey) && /^[1-9]$/.test(e.key)) {
+        const v = orderedViewports()[Number(e.key) - 1]
+        if (v) { e.preventDefault(); focusViewport(v.id) }
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); set({ zoom: 'fit' }) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   return (
     <div className="flex h-full flex-col">
       <Toolbar />

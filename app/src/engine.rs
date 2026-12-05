@@ -308,6 +308,7 @@ pub fn apply_layout(slots: Vec<Slot>) {
     }
     for id in rescale {
         apply_emulation(id);
+        changed(id);
     }
 }
 
