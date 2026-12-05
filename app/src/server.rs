@@ -221,7 +221,19 @@ async fn asset(req: Request) -> Response {
     match file {
         Some((p, f)) => {
             let cache = if p == "index.html" { "no-cache" } else { "public, max-age=31536000, immutable" };
-            ([(header::CONTENT_TYPE, f.metadata.mimetype().to_string()), (header::CACHE_CONTROL, cache.to_string())], f.data).into_response()
+            // The shell may only run its own scripts and talk to this local server.
+            let csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; \
+                       font-src 'self'; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; frame-ancestors 'none'; base-uri 'none'";
+            (
+                [
+                    (header::CONTENT_TYPE, f.metadata.mimetype().to_string()),
+                    (header::CACHE_CONTROL, cache.to_string()),
+                    (header::CONTENT_SECURITY_POLICY, csp.to_string()),
+                    (header::X_CONTENT_TYPE_OPTIONS, "nosniff".to_string()),
+                ],
+                f.data,
+            )
+                .into_response()
         }
         None => (StatusCode::OK, [(header::CONTENT_TYPE, "text/html")],
             "<body style='background:#0b0c0f;color:#ccc;font:14px system-ui;padding:40px'>UI not built. Run <code>npm --prefix ui run build</code>.</body>").into_response(),
