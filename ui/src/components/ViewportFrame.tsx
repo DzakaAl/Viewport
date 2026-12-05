@@ -7,7 +7,6 @@ import { call } from '../lib/rpc'
 import { moveViewport, set, toast, useStore } from '../lib/store'
 import type { ViewportInfo } from '../lib/types'
 import { useOverlayBlocker } from '../lib/useOverlayBlocker'
-import { Ruler } from './Ruler'
 import { IconButton } from './ui'
 
 interface Props {
@@ -103,7 +102,6 @@ export const ViewportFrame = memo(function ViewportFrame({ v, x, y, w, h, scale,
         </div>
       </div>
       <div className="mx-auto" style={{ width: w }}>
-      <Ruler cssWidth={v.width} scale={scale} />
       <div
         ref={bodyRef}
         data-viewport-body={v.id}

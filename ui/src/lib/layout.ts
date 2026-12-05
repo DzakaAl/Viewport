@@ -4,7 +4,7 @@
 /** Card around each device: padding + header + ruler. */
 export const CARD_PAD = 10
 export const HEADER_H = 34
-export const RULER_H = 16
+export const RULER_H = 0
 export const FRAME_CHROME = CARD_PAD * 2 + HEADER_H + RULER_H
 export const MIN_CARD_W = 210
 export const GAP = 18
