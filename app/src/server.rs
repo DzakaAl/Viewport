@@ -1,0 +1,175 @@
+//! Local control server on 127.0.0.1: serves the shell UI, a WebSocket for the
+//! shell, and an authenticated JSON-RPC endpoint used by `viewport mcp`.
+
+use crate::api;
+use crate::config::{self, Control};
+use crate::events;
+use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
+use axum::extract::{Query, Request, State};
+use axum::http::{HeaderMap, StatusCode, header};
+use axum::middleware::{self, Next};
+use axum::response::{IntoResponse, Response};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use std::sync::Arc;
+
+#[derive(rust_embed::Embed)]
+#[folder = "../ui/dist"]
+#[allow_missing = true]
+struct UiAssets;
+
+#[derive(Clone)]
+struct Ctx {
+    token: Arc<String>,
+    port: u16,
+}
+
+fn new_token() -> String {
+    let bytes: [u8; 32] = rand::random();
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Binds the server synchronously and returns the shell URL.
+pub fn start() -> anyhow::Result<String> {
+    let port: u16 = std::env::var("VIEWPORT_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(0);
+    let listener = std::net::TcpListener::bind(("127.0.0.1", port))?;
+    listener.set_nonblocking(true)?;
+    let port = listener.local_addr()?.port();
+    let token = new_token();
+    config::write_control(&Control {
+        port, token: token.clone(), pid: std::process::id(), version: env!("CARGO_PKG_VERSION").into(),
+    })?;
+    let ctx = Ctx { token: Arc::new(token.clone()), port };
+    std::thread::Builder::new().name("viewport-server".into()).spawn(move || {
+        let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().expect("tokio runtime");
+        rt.block_on(async move {
+            let listener = tokio::net::TcpListener::from_std(listener).expect("listener");
+            let app = Router::new()
+                .route("/health", get(|| async { Json(json!({ "ok": true, "app": "viewport", "version": env!("CARGO_PKG_VERSION") })) }))
+                .route("/rpc", post(rpc))
+                .route("/ws", get(ws))
+                .fallback(get(asset))
+                .layer(middleware::from_fn_with_state(ctx.clone(), guard))
+                .with_state(ctx);
+            if let Err(e) = axum::serve(listener, app).await {
+                eprintln!("viewport: server stopped: {e}");
+            }
+        });
+    })?;
+    let dev = std::env::var("VIEWPORT_UI_DEV_URL").ok();
+    let base = dev.unwrap_or_else(|| format!("http://127.0.0.1:{port}/"));
+    Ok(format!("{base}#port={port}&token={token}"))
+}
+
+/// Rejects DNS-rebinding (foreign Host) and cross-site browser requests.
+async fn guard(State(ctx): State<Ctx>, req: Request, next: Next) -> Response {
+    let host_ok = req.headers().get(header::HOST).and_then(|h| h.to_str().ok())
+        .is_some_and(|h| h == format!("127.0.0.1:{}", ctx.port) || h == format!("localhost:{}", ctx.port));
+    if !host_ok {
+        return (StatusCode::FORBIDDEN, "forbidden host").into_response();
+    }
+    if let Some(origin) = req.headers().get(header::ORIGIN).and_then(|o| o.to_str().ok()) {
+        let allowed = origin == format!("http://127.0.0.1:{}", ctx.port) || origin == format!("http://localhost:{}", ctx.port)
+            || std::env::var("VIEWPORT_UI_DEV_URL").is_ok_and(|d| d.trim_end_matches('/') == origin);
+        if !allowed {
+            return (StatusCode::FORBIDDEN, "forbidden origin").into_response();
+        }
+    }
+    next.run(req).await
+}
+
+fn authorized(ctx: &Ctx, headers: &HeaderMap) -> bool {
+    headers.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok())
+        .and_then(|v| v.strip_prefix("Bearer "))
+        .is_some_and(|t| constant_eq(t.as_bytes(), ctx.token.as_bytes()))
+}
+
+fn constant_eq(a: &[u8], b: &[u8]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).fold(0u8, |acc, (x, y)| acc | (x ^ y)) == 0
+}
+
+#[derive(Deserialize)]
+struct RpcRequest {
+    method: String,
+    #[serde(default)]
+    params: Value,
+}
+
+async fn rpc(State(ctx): State<Ctx>, headers: HeaderMap, Json(req): Json<RpcRequest>) -> Response {
+    if !authorized(&ctx, &headers) {
+        return (StatusCode::UNAUTHORIZED, Json(json!({ "error": { "code": "UNAUTHORIZED", "message": "missing or invalid token" } }))).into_response();
+    }
+    let source = headers.get("x-viewport-client").and_then(|v| v.to_str().ok()).unwrap_or("api").to_string();
+    match api::dispatch(&req.method, req.params, &source).await {
+        Ok(result) => Json(json!({ "result": result })).into_response(),
+        Err(e) => Json(json!({ "error": e })).into_response(),
+    }
+}
+
+#[derive(Deserialize)]
+struct WsQuery {
+    token: String,
+}
+
+async fn ws(State(ctx): State<Ctx>, Query(q): Query<WsQuery>, upgrade: WebSocketUpgrade) -> Response {
+    if !constant_eq(q.token.as_bytes(), ctx.token.as_bytes()) {
+        return StatusCode::UNAUTHORIZED.into_response();
+    }
+    upgrade.on_upgrade(shell_socket)
+}
+
+/// Shell protocol: client sends `{rid, method, params}`, server replies
+/// `{type:"reply", rid, result|error}` and pushes events `{type, ...}`.
+async fn shell_socket(socket: WebSocket) {
+    use futures_util::{SinkExt, StreamExt};
+    let (mut tx, mut rx) = socket.split();
+    let (out_tx, mut out_rx) = tokio::sync::mpsc::unbounded_channel::<String>();
+    let mut events = events::subscribe();
+    let writer = tokio::spawn(async move {
+        loop {
+            tokio::select! {
+                msg = out_rx.recv() => match msg {
+                    Some(m) => if tx.send(Message::Text(m.into())).await.is_err() { break },
+                    None => break,
+                },
+                ev = events.recv() => match ev {
+                    Ok(m) => if tx.send(Message::Text(m.into())).await.is_err() { break },
+                    Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                    Err(_) => break,
+                },
+            }
+        }
+    });
+    while let Some(Ok(msg)) = rx.next().await {
+        let Message::Text(text) = msg else { continue };
+        let Ok(req) = serde_json::from_str::<Value>(&text) else { continue };
+        let rid = req["rid"].clone();
+        let method = req["method"].as_str().unwrap_or_default().to_string();
+        let params = req["params"].clone();
+        let out = out_tx.clone();
+        tokio::spawn(async move {
+            let reply = match api::dispatch(&method, params, "ui").await {
+                Ok(result) => json!({ "type": "reply", "rid": rid, "result": result }),
+                Err(error) => json!({ "type": "reply", "rid": rid, "error": error }),
+            };
+            let _ = out.send(reply.to_string());
+        });
+    }
+    writer.abort();
+}
+
+async fn asset(req: Request) -> Response {
+    let path = req.uri().path().trim_start_matches('/');
+    let path = if path.is_empty() { "index.html" } else { path };
+    let file = UiAssets::get(path).map(|f| (path, f)).or_else(|| UiAssets::get("index.html").map(|f| ("index.html", f)));
+    match file {
+        Some((p, f)) => {
+            let cache = if p == "index.html" { "no-cache" } else { "public, max-age=31536000, immutable" };
+            ([(header::CONTENT_TYPE, f.metadata.mimetype().to_string()), (header::CACHE_CONTROL, cache.to_string())], f.data).into_response()
+        }
+        None => (StatusCode::OK, [(header::CONTENT_TYPE, "text/html")],
+            "<body style='background:#0b0c0f;color:#ccc;font:14px system-ui;padding:40px'>UI not built. Run <code>npm --prefix ui run build</code>.</body>").into_response(),
+    }
+}

@@ -1,0 +1,696 @@
+[
+ {
+  "id": "apple-iphone-se-2nd-generation",
+  "kind": "device",
+  "name": "iPhone SE (2nd generation)",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 375,
+   "height": 667
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2020,
+  "screen": {
+   "width": 750,
+   "height": 1334
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-se-3rd-generation",
+  "kind": "device",
+  "name": "iPhone SE (3rd generation)",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 375,
+   "height": 667
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 750,
+   "height": 1334
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-12-mini",
+  "kind": "device",
+  "name": "iPhone 12 mini",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 375,
+   "height": 812
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2020,
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-12",
+  "kind": "device",
+  "name": "iPhone 12",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2020,
+  "screen": {
+   "width": 1170,
+   "height": 2532
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-12-pro",
+  "kind": "device",
+  "name": "iPhone 12 Pro",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2020,
+  "screen": {
+   "width": 1170,
+   "height": 2532
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-12-pro-max",
+  "kind": "device",
+  "name": "iPhone 12 Pro Max",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 428,
+   "height": 926
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2020,
+  "screen": {
+   "width": 1284,
+   "height": 2778
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-13-mini",
+  "kind": "device",
+  "name": "iPhone 13 mini",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 375,
+   "height": 812
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-13",
+  "kind": "device",
+  "name": "iPhone 13",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1170,
+   "height": 2532
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-13-pro",
+  "kind": "device",
+  "name": "iPhone 13 Pro",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1170,
+   "height": 2532
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-13-pro-max",
+  "kind": "device",
+  "name": "iPhone 13 Pro Max",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 428,
+   "height": 926
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1284,
+   "height": 2778
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-14",
+  "kind": "device",
+  "name": "iPhone 14",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1170,
+   "height": 2532
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-14-plus",
+  "kind": "device",
+  "name": "iPhone 14 Plus",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 428,
+   "height": 926
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1284,
+   "height": 2778
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-14-pro",
+  "kind": "device",
+  "name": "iPhone 14 Pro",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 393,
+   "height": 852
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1179,
+   "height": 2556
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-14-pro-max",
+  "kind": "device",
+  "name": "iPhone 14 Pro Max",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 430,
+   "height": 932
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1290,
+   "height": 2796
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-15",
+  "kind": "device",
+  "name": "iPhone 15",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 393,
+   "height": 852
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1179,
+   "height": 2556
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-15-plus",
+  "kind": "device",
+  "name": "iPhone 15 Plus",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 430,
+   "height": 932
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1290,
+   "height": 2796
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-15-pro",
+  "kind": "device",
+  "name": "iPhone 15 Pro",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 393,
+   "height": 852
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1179,
+   "height": 2556
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-15-pro-max",
+  "kind": "device",
+  "name": "iPhone 15 Pro Max",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 430,
+   "height": 932
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1290,
+   "height": 2796
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-16",
+  "kind": "device",
+  "name": "iPhone 16",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 393,
+   "height": 852
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1179,
+   "height": 2556
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-16-plus",
+  "kind": "device",
+  "name": "iPhone 16 Plus",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 430,
+   "height": 932
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1290,
+   "height": 2796
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-16-pro",
+  "kind": "device",
+  "name": "iPhone 16 Pro",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 402,
+   "height": 874
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1206,
+   "height": 2622
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-16-pro-max",
+  "kind": "device",
+  "name": "iPhone 16 Pro Max",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 440,
+   "height": 956
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1320,
+   "height": 2868
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-16e",
+  "kind": "device",
+  "name": "iPhone 16e",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1170,
+   "height": 2532
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-17",
+  "kind": "device",
+  "name": "iPhone 17",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 402,
+   "height": 874
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1206,
+   "height": 2622
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-17-pro",
+  "kind": "device",
+  "name": "iPhone 17 Pro",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 402,
+   "height": 874
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1206,
+   "height": 2622
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-17-pro-max",
+  "kind": "device",
+  "name": "iPhone 17 Pro Max",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 440,
+   "height": 956
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1320,
+   "height": 2868
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-iphone-air",
+  "kind": "device",
+  "name": "iPhone Air",
+  "manufacturer": "Apple",
+  "category": "iphone",
+  "viewport": {
+   "width": 420,
+   "height": 912
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1260,
+   "height": 2736
+  },
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ }
+]

@@ -1,0 +1,612 @@
+[
+ {
+  "id": "apple-ipad-mini-6th-generation",
+  "kind": "device",
+  "name": "iPad mini (6th generation)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 744,
+   "height": 1133
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1488,
+   "height": 2266
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-mini-a17-pro",
+  "kind": "device",
+  "name": "iPad mini (A17 Pro)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 744,
+   "height": 1133
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1488,
+   "height": 2266
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-9th-generation",
+  "kind": "device",
+  "name": "iPad (9th generation)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 810,
+   "height": 1080
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1620,
+   "height": 2160
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-10th-generation",
+  "kind": "device",
+  "name": "iPad (10th generation)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 820,
+   "height": 1180
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1640,
+   "height": 2360
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-a16",
+  "kind": "device",
+  "name": "iPad (A16)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 820,
+   "height": 1180
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1640,
+   "height": 2360
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-air-4th-generation",
+  "kind": "device",
+  "name": "iPad Air (4th generation)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 820,
+   "height": 1180
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2020,
+  "screen": {
+   "width": 1640,
+   "height": 2360
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-air-5th-generation",
+  "kind": "device",
+  "name": "iPad Air (5th generation)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 820,
+   "height": 1180
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1640,
+   "height": 2360
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-air-11-inch-m2",
+  "kind": "device",
+  "name": "iPad Air 11-inch (M2)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 820,
+   "height": 1180
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1640,
+   "height": 2360
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-air-13-inch-m2",
+  "kind": "device",
+  "name": "iPad Air 13-inch (M2)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 1024,
+   "height": 1366
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 2048,
+   "height": 2732
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-air-11-inch-m3",
+  "kind": "device",
+  "name": "iPad Air 11-inch (M3)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 820,
+   "height": 1180
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1640,
+   "height": 2360
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-air-13-inch-m3",
+  "kind": "device",
+  "name": "iPad Air 13-inch (M3)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 1024,
+   "height": 1366
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 2048,
+   "height": 2732
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-pro-11-inch-4th-generation",
+  "kind": "device",
+  "name": "iPad Pro 11-inch (4th generation)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 834,
+   "height": 1194
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1668,
+   "height": 2388
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-pro-12-9-inch-6th-generation",
+  "kind": "device",
+  "name": "iPad Pro 12.9-inch (6th generation)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 1024,
+   "height": 1366
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 2048,
+   "height": 2732
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-pro-11-inch-m4",
+  "kind": "device",
+  "name": "iPad Pro 11-inch (M4)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 834,
+   "height": 1210
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1668,
+   "height": 2420
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-ipad-pro-13-inch-m4",
+  "kind": "device",
+  "name": "iPad Pro 13-inch (M4)",
+  "manufacturer": "Apple",
+  "category": "ipad",
+  "viewport": {
+   "width": 1032,
+   "height": 1376
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 2064,
+   "height": 2752
+  },
+  "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "samsung-galaxy-tab-a9-plus",
+  "kind": "device",
+  "name": "Galaxy Tab A9+",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 1.5,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1200,
+   "height": 1920
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "samsung-galaxy-tab-s9",
+  "kind": "device",
+  "name": "Galaxy Tab S9",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1600,
+   "height": 2560
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "samsung-galaxy-tab-s9-fe",
+  "kind": "device",
+  "name": "Galaxy Tab S9 FE",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 2.25,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1440,
+   "height": 2304
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "samsung-galaxy-tab-s9-ultra",
+  "kind": "device",
+  "name": "Galaxy Tab S9 Ultra",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 924,
+   "height": 1480
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1848,
+   "height": 2960
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "samsung-galaxy-tab-s10-ultra",
+  "kind": "device",
+  "name": "Galaxy Tab S10 Ultra",
+  "manufacturer": "Samsung",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 924,
+   "height": 1480
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1848,
+   "height": 2960
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "xiaomi-pad-6",
+  "kind": "device",
+  "name": "Xiaomi Pad 6",
+  "manufacturer": "Xiaomi",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 900,
+   "height": 1440
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1800,
+   "height": 2880
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "xiaomi-redmi-pad-se",
+  "kind": "device",
+  "name": "Redmi Pad SE",
+  "manufacturer": "Xiaomi",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 1.5,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1200,
+   "height": 1920
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "lenovo-tab-m10",
+  "kind": "device",
+  "name": "Lenovo Tab M10",
+  "manufacturer": "Lenovo",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 800,
+   "height": 1280
+  },
+  "dpr": 1.5,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1200,
+   "height": 1920
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "oneplus-pad",
+  "kind": "device",
+  "name": "OnePlus Pad",
+  "manufacturer": "OnePlus",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 1000,
+   "height": 1400
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 2000,
+   "height": 2800
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ {
+  "id": "huawei-matepad-11-5",
+  "kind": "device",
+  "name": "Huawei MatePad 11.5",
+  "manufacturer": "Huawei",
+  "category": "android-tablet",
+  "viewport": {
+   "width": 880,
+   "height": 1408
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1760,
+   "height": 2816
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ }
+]

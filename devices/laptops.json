@@ -1,0 +1,1086 @@
+[
+ {
+  "id": "laptop-small-1024-600",
+  "kind": "generic",
+  "name": "1024 × 600",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1024,
+   "height": 600
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-small-1024-768",
+  "kind": "generic",
+  "name": "1024 × 768",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1024,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-small-1152-720",
+  "kind": "generic",
+  "name": "1152 × 720",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1152,
+   "height": 720
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-small-1280-720",
+  "kind": "generic",
+  "name": "1280 × 720",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1280,
+   "height": 720
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-small-1280-768",
+  "kind": "generic",
+  "name": "1280 × 768",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1280,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-small-1280-800",
+  "kind": "generic",
+  "name": "1280 × 800",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-small-1280-854",
+  "kind": "generic",
+  "name": "1280 × 854",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1280,
+   "height": 854
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-standard-1366-768",
+  "kind": "generic",
+  "name": "1366 × 768",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1366,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-standard-1366-864",
+  "kind": "generic",
+  "name": "1366 × 864",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1366,
+   "height": 864
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-standard-1440-810",
+  "kind": "generic",
+  "name": "1440 × 810",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1440,
+   "height": 810
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-standard-1440-900",
+  "kind": "generic",
+  "name": "1440 × 900",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-standard-1536-864",
+  "kind": "generic",
+  "name": "1536 × 864",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-standard-1536-960",
+  "kind": "generic",
+  "name": "1536 × 960",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-large-1600-900",
+  "kind": "generic",
+  "name": "1600 × 900",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-large-1600-1000",
+  "kind": "generic",
+  "name": "1600 × 1000",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1600,
+   "height": 1000
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-large-1680-1050",
+  "kind": "generic",
+  "name": "1680 × 1050",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1680,
+   "height": 1050
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-large-1920-1080",
+  "kind": "generic",
+  "name": "1920 × 1080",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1920,
+   "height": 1080
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-large-1920-1200",
+  "kind": "generic",
+  "name": "1920 × 1200",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1920,
+   "height": 1200
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-large-1920-1280",
+  "kind": "generic",
+  "name": "1920 × 1280",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1920,
+   "height": 1280
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "laptop-large-2048-1280",
+  "kind": "generic",
+  "name": "2048 × 1280",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 2048,
+   "height": 1280
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "hidpi-2256-1504-2x",
+  "kind": "generic",
+  "name": "2256 × 1504 @2x",
+  "category": "laptop-hidpi",
+  "viewport": {
+   "width": 1128,
+   "height": 752
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 2256,
+   "height": 1504
+  },
+  "description": "Physical resolution at 2x scaling"
+ },
+ {
+  "id": "hidpi-2560-1600-2x",
+  "kind": "generic",
+  "name": "2560 × 1600 @2x",
+  "category": "laptop-hidpi",
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 2560,
+   "height": 1600
+  },
+  "description": "Physical resolution at 2x scaling"
+ },
+ {
+  "id": "hidpi-2880-1800-2x",
+  "kind": "generic",
+  "name": "2880 × 1800 @2x",
+  "category": "laptop-hidpi",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 2880,
+   "height": 1800
+  },
+  "description": "Physical resolution at 2x scaling"
+ },
+ {
+  "id": "hidpi-3024-1964-2x",
+  "kind": "generic",
+  "name": "3024 × 1964 @2x",
+  "category": "laptop-hidpi",
+  "viewport": {
+   "width": 1512,
+   "height": 982
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 3024,
+   "height": 1964
+  },
+  "description": "Physical resolution at 2x scaling"
+ },
+ {
+  "id": "hidpi-3456-2234-2x",
+  "kind": "generic",
+  "name": "3456 × 2234 @2x",
+  "category": "laptop-hidpi",
+  "viewport": {
+   "width": 1728,
+   "height": 1117
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 3456,
+   "height": 2234
+  },
+  "description": "Physical resolution at 2x scaling"
+ },
+ {
+  "id": "generic-compact-laptop-10-inch",
+  "kind": "device",
+  "name": "Compact Laptop 10-inch",
+  "manufacturer": "Generic",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1024,
+   "height": 600
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "generic-netbook-11-inch",
+  "kind": "device",
+  "name": "Netbook 11-inch",
+  "manufacturer": "Generic",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1366,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "apple-macbook-12-inch",
+  "kind": "device",
+  "name": "MacBook 12-inch",
+  "manufacturer": "Apple",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "dpr": 1.8,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "releaseYear": 2017,
+  "screen": {
+   "width": 2304,
+   "height": 1440
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  },
+  "description": "Default scaled resolution"
+ },
+ {
+  "id": "generic-laptop-12-5-inch",
+  "kind": "device",
+  "name": "Laptop 12.5-inch",
+  "manufacturer": "Generic",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1366,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "generic-laptop-13-inch-fhd-150",
+  "kind": "device",
+  "name": "Laptop 13-inch FHD (150%)",
+  "manufacturer": "Generic",
+  "category": "laptop-small",
+  "viewport": {
+   "width": 1280,
+   "height": 720
+  },
+  "dpr": 1.5,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "apple-macbook-air-13-inch-m1",
+  "kind": "device",
+  "name": "MacBook Air 13-inch (M1)",
+  "manufacturer": "Apple",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "releaseYear": 2020,
+  "screen": {
+   "width": 2880,
+   "height": 1800
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  },
+  "description": "Default \"looks like\" resolution"
+ },
+ {
+  "id": "apple-macbook-air-13-inch-m2-m3-m4",
+  "kind": "device",
+  "name": "MacBook Air 13-inch (M2/M3/M4)",
+  "manufacturer": "Apple",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1470,
+   "height": 956
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 2940,
+   "height": 1912
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-macbook-air-15-inch",
+  "kind": "device",
+  "name": "MacBook Air 15-inch",
+  "manufacturer": "Apple",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1710,
+   "height": 1112
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 3420,
+   "height": 2224
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "generic-laptop-13-3-inch-fhd-125",
+  "kind": "device",
+  "name": "Laptop 13.3-inch FHD (125%)",
+  "manufacturer": "Generic",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  },
+  "description": "Windows laptop at 125% display scaling"
+ },
+ {
+  "id": "generic-laptop-14-inch-fhd-125",
+  "kind": "device",
+  "name": "Laptop 14-inch FHD (125%)",
+  "manufacturer": "Generic",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  },
+  "description": "Windows laptop at 125% display scaling"
+ },
+ {
+  "id": "generic-laptop-14-inch-wuxga-125",
+  "kind": "device",
+  "name": "Laptop 14-inch WUXGA (125%)",
+  "manufacturer": "Generic",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  },
+  "description": "Windows laptop at 125% display scaling"
+ },
+ {
+  "id": "apple-macbook-pro-14-inch",
+  "kind": "device",
+  "name": "MacBook Pro 14-inch",
+  "manufacturer": "Apple",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1512,
+   "height": 982
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 3024,
+   "height": 1964
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "lenovo-thinkpad-t14-wuxga",
+  "kind": "device",
+  "name": "ThinkPad T14 (WUXGA)",
+  "manufacturer": "Lenovo",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  }
+ },
+ {
+  "id": "dell-latitude-14-fhd",
+  "kind": "device",
+  "name": "Dell Latitude 14 (FHD)",
+  "manufacturer": "Dell",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "hp-probook-440-fhd",
+  "kind": "device",
+  "name": "HP ProBook 440 (FHD)",
+  "manufacturer": "HP",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "asus-zenbook-14-oled",
+  "kind": "device",
+  "name": "ASUS Zenbook 14 OLED",
+  "manufacturer": "ASUS",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1920,
+   "height": 1200
+  },
+  "dpr": 1.5,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 2880,
+   "height": 1800
+  }
+ },
+ {
+  "id": "acer-swift-go-14",
+  "kind": "device",
+  "name": "Acer Swift Go 14",
+  "manufacturer": "Acer",
+  "category": "laptop-standard",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  }
+ },
+ {
+  "id": "generic-laptop-15-6-inch-fhd-125",
+  "kind": "device",
+  "name": "Laptop 15.6-inch FHD (125%)",
+  "manufacturer": "Generic",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  },
+  "description": "Windows laptop at 125% display scaling"
+ },
+ {
+  "id": "generic-laptop-15-6-inch-fhd-100",
+  "kind": "device",
+  "name": "Laptop 15.6-inch FHD (100%)",
+  "manufacturer": "Generic",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1920,
+   "height": 1080
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "generic-laptop-16-inch-wuxga-125",
+  "kind": "device",
+  "name": "Laptop 16-inch WUXGA (125%)",
+  "manufacturer": "Generic",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  }
+ },
+ {
+  "id": "apple-macbook-pro-16-inch",
+  "kind": "device",
+  "name": "MacBook Pro 16-inch",
+  "manufacturer": "Apple",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1728,
+   "height": 1117
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 3456,
+   "height": 2234
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "dell-dell-xps-15-fhd-plus",
+  "kind": "device",
+  "name": "Dell XPS 15 (FHD+)",
+  "manufacturer": "Dell",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  }
+ },
+ {
+  "id": "asus-vivobook-15",
+  "kind": "device",
+  "name": "ASUS Vivobook 15",
+  "manufacturer": "ASUS",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "lenovo-thinkpad-e16",
+  "kind": "device",
+  "name": "ThinkPad E16",
+  "manufacturer": "Lenovo",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  }
+ },
+ {
+  "id": "hp-envy-16",
+  "kind": "device",
+  "name": "HP Envy 16",
+  "manufacturer": "HP",
+  "category": "laptop-large",
+  "viewport": {
+   "width": 1536,
+   "height": 960
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 1920,
+   "height": 1200
+  }
+ },
+ {
+  "id": "microsoft-surface-laptop-13-5-inch",
+  "kind": "device",
+  "name": "Surface Laptop 13.5-inch",
+  "manufacturer": "Microsoft",
+  "category": "laptop-hidpi",
+  "viewport": {
+   "width": 1504,
+   "height": 1003
+  },
+  "dpr": 1.5,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "estimated",
+  "screen": {
+   "width": 2256,
+   "height": 1504
+  }
+ },
+ {
+  "id": "generic-high-dpi-windows-laptop-200",
+  "kind": "device",
+  "name": "High DPI Windows Laptop (200%)",
+  "manufacturer": "Generic",
+  "category": "laptop-hidpi",
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 2560,
+   "height": 1600
+  }
+ },
+ {
+  "id": "generic-chromebook-11-inch",
+  "kind": "device",
+  "name": "Chromebook 11-inch",
+  "manufacturer": "Generic",
+  "category": "chromebook",
+  "viewport": {
+   "width": 1366,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1366,
+   "height": 768
+  }
+ },
+ {
+  "id": "generic-chromebook-11-6-inch",
+  "kind": "device",
+  "name": "Chromebook 11.6-inch",
+  "manufacturer": "Generic",
+  "category": "chromebook",
+  "viewport": {
+   "width": 1366,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1366,
+   "height": 768
+  }
+ },
+ {
+  "id": "generic-chromebook-12-inch",
+  "kind": "device",
+  "name": "Chromebook 12-inch",
+  "manufacturer": "Generic",
+  "category": "chromebook",
+  "viewport": {
+   "width": 1200,
+   "height": 800
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1500,
+   "height": 1000
+  }
+ },
+ {
+  "id": "generic-chromebook-13-inch",
+  "kind": "device",
+  "name": "Chromebook 13-inch",
+  "manufacturer": "Generic",
+  "category": "chromebook",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "generic-chromebook-14-inch",
+  "kind": "device",
+  "name": "Chromebook 14-inch",
+  "manufacturer": "Generic",
+  "category": "chromebook",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "generic-chromebook-15-6-inch",
+  "kind": "device",
+  "name": "Chromebook 15.6-inch",
+  "manufacturer": "Generic",
+  "category": "chromebook",
+  "viewport": {
+   "width": 1536,
+   "height": 864
+  },
+  "dpr": 1.25,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 1920,
+   "height": 1080
+  }
+ }
+]

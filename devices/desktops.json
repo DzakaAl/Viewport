@@ -1,0 +1,302 @@
+[
+ {
+  "id": "desktop-1024x768",
+  "kind": "generic",
+  "name": "1024 × 768",
+  "category": "desktop",
+  "viewport": {
+   "width": 1024,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1280x720",
+  "kind": "generic",
+  "name": "1280 × 720",
+  "category": "desktop",
+  "viewport": {
+   "width": 1280,
+   "height": 720
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1366x768",
+  "kind": "generic",
+  "name": "1366 × 768",
+  "category": "desktop",
+  "viewport": {
+   "width": 1366,
+   "height": 768
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1440x900",
+  "kind": "generic",
+  "name": "1440 × 900",
+  "category": "desktop",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1600x900",
+  "kind": "generic",
+  "name": "1600 × 900",
+  "category": "desktop",
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1920x1080",
+  "kind": "generic",
+  "name": "Desktop Full HD (1920 × 1080)",
+  "category": "desktop",
+  "viewport": {
+   "width": 1920,
+   "height": 1080
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-1920x1200",
+  "kind": "generic",
+  "name": "1920 × 1200",
+  "category": "desktop",
+  "viewport": {
+   "width": 1920,
+   "height": 1200
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-qhd-2560x1440",
+  "kind": "generic",
+  "name": "2560 × 1440",
+  "category": "desktop-qhd",
+  "viewport": {
+   "width": 2560,
+   "height": 1440
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-qhd-2560x1600",
+  "kind": "generic",
+  "name": "2560 × 1600",
+  "category": "desktop-qhd",
+  "viewport": {
+   "width": 2560,
+   "height": 1600
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-ultrawide-2560x1080",
+  "kind": "generic",
+  "name": "2560 × 1080",
+  "category": "desktop-ultrawide",
+  "viewport": {
+   "width": 2560,
+   "height": 1080
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-ultrawide-3440x1440",
+  "kind": "generic",
+  "name": "3440 × 1440",
+  "category": "desktop-ultrawide",
+  "viewport": {
+   "width": 3440,
+   "height": 1440
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-ultrawide-5120x1440",
+  "kind": "generic",
+  "name": "5120 × 1440",
+  "category": "desktop-ultrawide",
+  "viewport": {
+   "width": 5120,
+   "height": 1440
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-4k5k-3840x2160",
+  "kind": "generic",
+  "name": "3840 × 2160",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 3840,
+   "height": 2160
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "desktop-4k5k-5120x2880",
+  "kind": "generic",
+  "name": "5120 × 2880",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 5120,
+   "height": 2880
+  },
+  "dpr": 1,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic"
+ },
+ {
+  "id": "generic-desktop-4k-150",
+  "kind": "device",
+  "name": "Desktop 4K (150%)",
+  "manufacturer": "Generic",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 2560,
+   "height": 1440
+  },
+  "dpr": 1.5,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 3840,
+   "height": 2160
+  }
+ },
+ {
+  "id": "generic-desktop-4k-200",
+  "kind": "device",
+  "name": "Desktop 4K (200%)",
+  "manufacturer": "Generic",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 1920,
+   "height": 1080
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "generic",
+  "screen": {
+   "width": 3840,
+   "height": 2160
+  }
+ },
+ {
+  "id": "apple-imac-24-inch",
+  "kind": "device",
+  "name": "iMac 24-inch",
+  "manufacturer": "Apple",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 2240,
+   "height": 1260
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 4480,
+   "height": 2520
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ },
+ {
+  "id": "apple-studio-display-27-inch",
+  "kind": "device",
+  "name": "Studio Display 27-inch",
+  "manufacturer": "Apple",
+  "category": "desktop-4k5k",
+  "viewport": {
+   "width": 2560,
+   "height": 1440
+  },
+  "dpr": 2,
+  "defaultOrientation": "landscape",
+  "touch": false,
+  "mobile": false,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 5120,
+   "height": 2880
+  },
+  "source": {
+   "label": "Apple tech specs",
+   "url": "https://support.apple.com/specs"
+  }
+ }
+]

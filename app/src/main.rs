@@ -1,7 +1,17 @@
-//! Viewport: multi-device responsive testing on real Chromium (CEF).
+//! Viewport: multi-device responsive testing on real Chromium (CEF),
+//! controllable by AI coding agents over MCP.
 
+mod api;
+mod app;
+mod bridge;
 mod cdp;
-mod shell;
+mod config;
+mod devices;
+mod engine;
+mod events;
+mod library;
+mod server;
+mod tools;
 
 use cef::*;
 
@@ -15,24 +25,26 @@ fn main() {
     };
     let is_browser_process = cmd_line.has_switch(Some(&CefString::from("type"))) != 1;
 
-    let mut app = shell::ViewportApp::new();
+    let mut app = app::ViewportApp::new();
     let ret = execute_process(Some(args.as_main_args()), Some(&mut app), std::ptr::null_mut());
     if !is_browser_process {
         std::process::exit(ret.max(0));
     }
 
-    let cache_root = std::env::temp_dir().join(format!("viewport-{}", std::process::id()));
+    let cache_root = config::data_dir().join("cef");
+    let _ = std::fs::create_dir_all(&cache_root);
     let settings = Settings {
         no_sandbox: 1,
         root_cache_path: CefString::from(cache_root.to_string_lossy().as_ref()),
-        log_severity: LogSeverity::WARNING,
+        log_severity: if cfg!(debug_assertions) { LogSeverity::WARNING } else { LogSeverity::ERROR },
+        persist_session_cookies: 0,
         ..Default::default()
     };
     if initialize(Some(args.as_main_args()), Some(&settings), Some(&mut app), std::ptr::null_mut()) != 1 {
-        eprintln!("viewport: CEF initialize failed");
+        eprintln!("viewport: CEF failed to initialize (is another instance running?)");
         std::process::exit(1);
     }
     run_message_loop();
     shutdown();
-    let _ = std::fs::remove_dir_all(cache_root);
+    config::remove_control(std::process::id());
 }

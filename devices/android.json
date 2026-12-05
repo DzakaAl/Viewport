@@ -1,0 +1,1454 @@
+[
+ {
+  "id": "samsung-galaxy-s21",
+  "kind": "device",
+  "name": "Galaxy S21",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 800
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Chrome DevTools device list"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s21-plus",
+  "kind": "device",
+  "name": "Galaxy S21+",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 854
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s21-ultra",
+  "kind": "device",
+  "name": "Galaxy S21 Ultra",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 854
+  },
+  "dpr": 3.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1440,
+   "height": 3200
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s22",
+  "kind": "device",
+  "name": "Galaxy S22",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 780
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s22-plus",
+  "kind": "device",
+  "name": "Galaxy S22+",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s22-ultra",
+  "kind": "device",
+  "name": "Galaxy S22 Ultra",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 824
+  },
+  "dpr": 3.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1440,
+   "height": 3088
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s23",
+  "kind": "device",
+  "name": "Galaxy S23",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 780
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s23-plus",
+  "kind": "device",
+  "name": "Galaxy S23+",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s23-ultra",
+  "kind": "device",
+  "name": "Galaxy S23 Ultra",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 824
+  },
+  "dpr": 3.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1440,
+   "height": 3088
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s24",
+  "kind": "device",
+  "name": "Galaxy S24",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s24-plus",
+  "kind": "device",
+  "name": "Galaxy S24+",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 3.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1440,
+   "height": 3120
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s24-ultra",
+  "kind": "device",
+  "name": "Galaxy S24 Ultra",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 3.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1440,
+   "height": 3120
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s25",
+  "kind": "device",
+  "name": "Galaxy S25",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s25-plus",
+  "kind": "device",
+  "name": "Galaxy S25+",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 3.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1440,
+   "height": 3120
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-s25-ultra",
+  "kind": "device",
+  "name": "Galaxy S25 Ultra",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 3.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1440,
+   "height": 3120
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-a15",
+  "kind": "device",
+  "name": "Galaxy A15",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-a35",
+  "kind": "device",
+  "name": "Galaxy A35",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-a55",
+  "kind": "device",
+  "name": "Galaxy A55",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 384,
+   "height": 832
+  },
+  "dpr": 2.8125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-z-flip6",
+  "kind": "device",
+  "name": "Galaxy Z Flip6",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 880
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2640
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-z-fold6-cover",
+  "kind": "device",
+  "name": "Galaxy Z Fold6 (cover)",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 872
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 968,
+   "height": 2376
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "samsung-galaxy-z-fold6-unfolded",
+  "kind": "device",
+  "name": "Galaxy Z Fold6 (unfolded)",
+  "manufacturer": "Samsung",
+  "category": "android-phone",
+  "viewport": {
+   "width": 673,
+   "height": 841
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1856,
+   "height": 2160
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet"
+  }
+ },
+ {
+  "id": "google-pixel-6",
+  "kind": "device",
+  "name": "Pixel 6",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-6-pro",
+  "kind": "device",
+  "name": "Pixel 6 Pro",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 892
+  },
+  "dpr": 3.5,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2021,
+  "screen": {
+   "width": 1440,
+   "height": 3120
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-7",
+  "kind": "device",
+  "name": "Pixel 7",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "verified",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Chrome DevTools device list"
+  }
+ },
+ {
+  "id": "google-pixel-7-pro",
+  "kind": "device",
+  "name": "Pixel 7 Pro",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 892
+  },
+  "dpr": 3.5,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1440,
+   "height": 3120
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-8",
+  "kind": "device",
+  "name": "Pixel 8",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-8-pro",
+  "kind": "device",
+  "name": "Pixel 8 Pro",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 448,
+   "height": 998
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1344,
+   "height": 2992
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-9",
+  "kind": "device",
+  "name": "Pixel 9",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 923
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2424
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-9-pro",
+  "kind": "device",
+  "name": "Pixel 9 Pro",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 410,
+   "height": 914
+  },
+  "dpr": 3.125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1280,
+   "height": 2856
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-9-pro-xl",
+  "kind": "device",
+  "name": "Pixel 9 Pro XL",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 448,
+   "height": 998
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1344,
+   "height": 2992
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-10",
+  "kind": "device",
+  "name": "Pixel 10",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 923
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1080,
+   "height": 2424
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-10-pro",
+  "kind": "device",
+  "name": "Pixel 10 Pro",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 410,
+   "height": 914
+  },
+  "dpr": 3.125,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1280,
+   "height": 2856
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "google-pixel-10-pro-xl",
+  "kind": "device",
+  "name": "Pixel 10 Pro XL",
+  "manufacturer": "Google",
+  "category": "android-phone",
+  "viewport": {
+   "width": 448,
+   "height": 998
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1344,
+   "height": 2992
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-13",
+  "kind": "device",
+  "name": "Xiaomi 13",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 393,
+   "height": 873
+  },
+  "dpr": 2.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2022,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-14",
+  "kind": "device",
+  "name": "Xiaomi 14",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 400,
+   "height": 890
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1200,
+   "height": 2670
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-15",
+  "kind": "device",
+  "name": "Xiaomi 15",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 400,
+   "height": 890
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1200,
+   "height": 2670
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-redmi-note-13",
+  "kind": "device",
+  "name": "Redmi Note 13",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 393,
+   "height": 873
+  },
+  "dpr": 2.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-redmi-note-14",
+  "kind": "device",
+  "name": "Redmi Note 14",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 393,
+   "height": 873
+  },
+  "dpr": 2.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-redmi-13",
+  "kind": "device",
+  "name": "Redmi 13",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 393,
+   "height": 873
+  },
+  "dpr": 2.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-poco-x6-pro",
+  "kind": "device",
+  "name": "POCO X6 Pro",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 393,
+   "height": 873
+  },
+  "dpr": 2.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1220,
+   "height": 2712
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "xiaomi-poco-f6",
+  "kind": "device",
+  "name": "POCO F6",
+  "manufacturer": "Xiaomi",
+  "category": "android-phone",
+  "viewport": {
+   "width": 407,
+   "height": 904
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1220,
+   "height": 2712
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "oppo-find-x8",
+  "kind": "device",
+  "name": "OPPO Find X8",
+  "manufacturer": "OPPO",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 917
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1256,
+   "height": 2760
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "oppo-reno12",
+  "kind": "device",
+  "name": "OPPO Reno12",
+  "manufacturer": "OPPO",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2412
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "oppo-a79",
+  "kind": "device",
+  "name": "OPPO A79",
+  "manufacturer": "OPPO",
+  "category": "android-phone",
+  "viewport": {
+   "width": 393,
+   "height": 873
+  },
+  "dpr": 2.75,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "vivo-x200",
+  "kind": "device",
+  "name": "vivo X200",
+  "manufacturer": "vivo",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1260,
+   "height": 2800
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "vivo-v30",
+  "kind": "device",
+  "name": "vivo V30",
+  "manufacturer": "vivo",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1260,
+   "height": 2800
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "vivo-y28",
+  "kind": "device",
+  "name": "vivo Y28",
+  "manufacturer": "vivo",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 800
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 720,
+   "height": 1612
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "oneplus-12",
+  "kind": "device",
+  "name": "OnePlus 12",
+  "manufacturer": "OnePlus",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 905
+  },
+  "dpr": 3.5,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1440,
+   "height": 3168
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "oneplus-13",
+  "kind": "device",
+  "name": "OnePlus 13",
+  "manufacturer": "OnePlus",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 905
+  },
+  "dpr": 3.5,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2025,
+  "screen": {
+   "width": 1440,
+   "height": 3168
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "oneplus-nord-4",
+  "kind": "device",
+  "name": "OnePlus Nord 4",
+  "manufacturer": "OnePlus",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1240,
+   "height": 2772
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "nothing-phone-2",
+  "kind": "device",
+  "name": "Nothing Phone (2)",
+  "manufacturer": "Nothing",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 919
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1080,
+   "height": 2412
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "motorola-moto-g84",
+  "kind": "device",
+  "name": "Motorola Moto G84",
+  "manufacturer": "Motorola",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "asus-zenfone-11-ultra",
+  "kind": "device",
+  "name": "Zenfone 11 Ultra",
+  "manufacturer": "ASUS",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2400
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "realme-12-pro",
+  "kind": "device",
+  "name": "Realme 12 Pro",
+  "manufacturer": "Realme",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2412
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "sony-xperia-1-vi",
+  "kind": "device",
+  "name": "Xperia 1 VI",
+  "manufacturer": "Sony",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2024,
+  "screen": {
+   "width": 1080,
+   "height": 2340
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "huawei-p60",
+  "kind": "device",
+  "name": "Huawei P60",
+  "manufacturer": "Huawei",
+  "category": "android-phone",
+  "viewport": {
+   "width": 411,
+   "height": 895
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "estimated",
+  "releaseYear": 2023,
+  "screen": {
+   "width": 1220,
+   "height": 2700
+  },
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "source": {
+   "label": "Manufacturer spec sheet (CSS size derived from resolution and Chrome default DPR)"
+  }
+ },
+ {
+  "id": "generic-android-small",
+  "kind": "generic",
+  "name": "Android Small",
+  "manufacturer": "Generic",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 640
+  },
+  "dpr": 2,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "generic",
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+  "description": "Common small Android viewport"
+ },
+ {
+  "id": "generic-android-medium",
+  "kind": "generic",
+  "name": "Android Medium",
+  "manufacturer": "Generic",
+  "category": "android-phone",
+  "viewport": {
+   "width": 360,
+   "height": 800
+  },
+  "dpr": 3,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "generic",
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36"
+ },
+ {
+  "id": "generic-android-large",
+  "kind": "generic",
+  "name": "Android Large",
+  "manufacturer": "Generic",
+  "category": "android-phone",
+  "viewport": {
+   "width": 412,
+   "height": 915
+  },
+  "dpr": 2.625,
+  "defaultOrientation": "portrait",
+  "touch": true,
+  "mobile": true,
+  "verification": "generic",
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36"
+ }
+]
