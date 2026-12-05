@@ -156,6 +156,10 @@ const ISSUES_JS: &str = r#"
   if (mobile && !document.querySelector('meta[name=viewport]')) add('critical', 'missing-viewport-meta', 'No <meta name="viewport">: mobile browsers render this page at 980px and zoom out.', null, {});
   if (docW > vw + 1) add('high', 'horizontal-scroll', `Page is ${docW - vw}px wider than the viewport, so it scrolls sideways.`, null, { viewportWidth: vw, documentWidth: docW });
   const visible = (el, st, r) => st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity) > 0.05 && r.width > 0 && r.height > 0;
+  // Screen-reader-only and image-replacement patterns are intentionally hidden or clipped.
+  const srOnly = (el, st, r) => (r.width <= 2 && r.height <= 2) || /rect\(0(px)?,? ?0(px)?,? ?0(px)?,? ?0(px)?\)/.test(st.clip) || st.clipPath === 'inset(50%)'
+    || parseFloat(st.textIndent) < -500 || el.closest('[aria-hidden=true]') || /(^|[-_])(sr|screen-reader|visually-hidden|a11y)/i.test(el.className && typeof el.className === 'string' ? el.className : '');
+  const offscreen = (r) => r.bottom < -1 || r.right < -1 || r.left > vw + 1;
   const clipped = (el) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (/(hidden|clip|auto|scroll)/.test(getComputedStyle(a).overflowX)) return true; return false; };
   let small = 0, taps = 0, breaks = 0;
   const interactive = [];
@@ -166,14 +170,15 @@ const ISSUES_JS: &str = r#"
     if (breaks < 15 && (r.right > vw + 1 || r.left < -1) && st.position !== 'fixed' && !clipped(el) && !(parent && (parent.right > vw + 1 || parent.left < -1))) {
       breaks++; add('high', 'element-breaks-viewport', `Element extends ${Math.round(Math.max(r.right - vw, -r.left))}px past the viewport edge.`, el, { left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), cssWidth: st.width, minWidth: st.minWidth, whiteSpace: st.whiteSpace });
     }
-    if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && /(hidden|clip)/.test(st.overflowX) && st.textOverflow !== 'ellipsis' && el.children.length < 30 && (el.innerText || '').trim()) {
+    if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 40 && /(hidden|clip)/.test(st.overflowX) && st.textOverflow !== 'ellipsis' && el.children.length < 30
+        && (el.innerText || '').trim().length > 2 && !srOnly(el, st, r) && st.color !== 'rgba(0, 0, 0, 0)' && !(st.fontSize === '0px')) {
       add('medium', 'content-clipped', 'Content is wider than its container and is cut off.', el, { clientWidth: el.clientWidth, scrollWidth: el.scrollWidth });
     }
     const ownText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 2);
     const fs = parseFloat(st.fontSize);
-    if (ownText && small < 10 && fs < (mobile ? 12 : 11)) { small++; add('low', 'small-text', `Text is ${fs}px; hard to read on this screen.`, el, { fontSize: st.fontSize, text: el.textContent.trim().slice(0, 50) }); }
+    if (ownText && small < 40 && fs < (mobile ? 12 : 11) && !srOnly(el, st, r)) { small++; add('low', 'small-text', `Text is ${fs}px; hard to read on this screen.`, el, { fontSize: st.fontSize, text: el.textContent.trim().slice(0, 50) }); }
     const isInteractive = el.matches('a[href],button,input:not([type=hidden]),select,textarea,[role=button],[role=link],[onclick],summary');
-    if (isInteractive) {
+    if (isInteractive && !srOnly(el, st, r) && !offscreen(r)) {
       interactive.push([el, r]);
     }
     if (el.tagName === 'IMG' && el.complete && el.naturalWidth === 0 && el.getAttribute('src')) add('medium', 'broken-image', 'Image failed to load.', el, { src: el.currentSrc || el.src });
@@ -182,13 +187,20 @@ const ISSUES_JS: &str = r#"
   // WCAG 2.2 target size: small targets pass if a 24px circle around them touches no other target.
   if (touch) {
     for (const [el, r] of interactive) {
-      if (taps >= 12) break;
+      if (taps >= 40) break;
       if (r.width >= 24 && r.height >= 24) continue;
-      if (el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p,li,td')) continue;
+      // WCAG exception: links inside a sentence or block of text.
+      if (getComputedStyle(el).display === 'inline' && [...(el.parentElement?.childNodes ?? [])].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const crowded = interactive.some(([o, q]) => o !== el && !o.contains(el) && !el.contains(o) &&
-        Math.hypot(Math.max(q.left - cx, 0, cx - q.right), Math.max(q.top - cy, 0, cy - q.bottom)) < 12 + Math.max(0, 12 - Math.min(r.width, r.height) / 2));
-      if (!crowded && Math.min(r.width, r.height) >= 16) continue;
+      const small = (q) => q.width < 24 || q.height < 24;
+      const crowded = interactive.some(([o, q]) => {
+        if (o === el || o.contains(el) || el.contains(o)) return false;
+        const d = Math.hypot(Math.max(q.left - cx, 0, cx - q.right), Math.max(q.top - cy, 0, cy - q.bottom));
+        if (d < 12) return true;
+        // Two undersized targets: their 24px circles must not intersect.
+        return small(q) && Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy) < 24;
+      });
+      if (!crowded) continue;
       taps++; add('medium', 'small-tap-target', `Tap target is ${Math.round(r.width)}×${Math.round(r.height)}px and sits close to other controls (WCAG 2.2 asks for 24×24 or enough spacing).`, el, { width: Math.round(r.width), height: Math.round(r.height) });
     }
   }
@@ -200,10 +212,22 @@ const ISSUES_JS: &str = r#"
       if (a.contains(b) || b.contains(a)) continue;
       const ix = Math.max(0, Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left)), iy = Math.max(0, Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top));
       const area = Math.min(ra.width * ra.height, rb.width * rb.height);
-      if (area > 0 && (ix * iy) / area > 0.3) { overlaps++; add('high', 'overlapping-controls', 'Two interactive elements overlap; one blocks the other.', a, { other: window.__vpPath(b), overlap: Math.round((ix * iy) / area * 100) + '%' }); }
+      // Wrapped inline links have big bounding boxes; compare their actual line boxes.
+      const lineOverlap = () => { for (const p of a.getClientRects()) for (const q of b.getClientRects()) {
+        const ox = Math.min(p.right, q.right) - Math.max(p.left, q.left), oy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
+        if (ox > 2 && oy > 2 && (ox * oy) / Math.max(1, Math.min(p.width * p.height, q.width * q.height)) > 0.3) return true; } return false; };
+      if (area > 0 && (ix * iy) / area > 0.3 && lineOverlap()) { overlaps++; add('high', 'overlapping-controls', 'Two interactive elements overlap; one blocks the other.', a, { other: window.__vpPath(b), overlap: Math.round((ix * iy) / area * 100) + '%' }); }
     }
   }
-  return { viewport: { width: vw, height: vh }, url: location.href, title: document.title, issues };
+  // Group repeats (same problem on list items, cards, rows...) into one finding with a count.
+  const groups = new Map();
+  for (const i of issues) {
+    const key = i.type + '|' + (i.selector || '').replace(/:nth-of-type\(\d+\)/g, '').replace(/#[\w-]*\d{2,}[\w-]*/g, '#n') + '|' + i.message.replace(/\d+(\.\d+)?/g, '#');
+    const g = groups.get(key);
+    if (g) { g.count++; } else { groups.set(key, Object.assign(i, { count: 1 })); }
+  }
+  const grouped = [...groups.values()].map((i) => i.count > 1 ? Object.assign(i, { message: `${i.message} (${i.count} similar elements)` }) : i);
+  return { viewport: { width: vw, height: vh }, url: location.href, title: document.title, issues: grouped };
 })"#;
 
 async fn detect(p: &Value) -> ApiResult<Value> {
