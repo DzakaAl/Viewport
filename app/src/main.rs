@@ -13,12 +13,25 @@ mod events;
 mod imaging;
 mod inspect;
 mod library;
+mod mcp;
 mod server;
 mod tools;
 
 use cef::*;
 
 fn main() {
+    match std::env::args().nth(1).as_deref() {
+        Some("mcp") => mcp::main(),
+        Some("--version" | "-V") => {
+            println!("viewport {}", env!("CARGO_PKG_VERSION"));
+            return;
+        }
+        Some("--help" | "-h") => {
+            println!("viewport {}\n\nUsage:\n  viewport          Open the app\n  viewport mcp      Run the MCP server on stdio (the app must be open)\n  viewport --version", env!("CARGO_PKG_VERSION"));
+            return;
+        }
+        _ => {}
+    }
     let _ = api_hash(sys::CEF_API_VERSION_LAST, 0);
 
     let args = cef::args::Args::new();
