@@ -39,7 +39,7 @@ export function Toolbar() {
   }, [])
 
   return (
-    <header className="vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3">
+    <header className={`vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 ${os === 'mac' ? 'pr-3' : ''}`}>
       <IconButton label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'} active={!sidebarOpen} onClick={() => set({ sidebarOpen: !sidebarOpen })}>
         <PanelLeft size={15} />
       </IconButton>
@@ -132,17 +132,32 @@ function McpStatus() {
   )
 }
 
+type Os = 'mac' | 'win' | 'linux'
+const os: Os = /Mac/i.test(navigator.userAgent) ? 'mac' : /Win/i.test(navigator.userAgent) ? 'win' : 'linux'
+
 function WindowButtons() {
   const [max, setMax] = useState(false)
+  if (os === 'mac') return null // native traffic lights are drawn by the system title bar
   const act = (action: string) => call('window_control', { action }).then((r) => setMax(Boolean((r as { maximized?: boolean }).maximized))).catch(() => {})
-  const base = 'inline-flex h-12 w-11 items-center justify-center text-muted transition-colors'
+  const maxLabel = max ? 'Restore' : 'Maximize'
+  if (os === 'win') {
+    // Windows 11 caption buttons: flat, full-height, red close.
+    const base = 'inline-flex h-12 w-[46px] items-center justify-center text-fg transition-colors'
+    return (
+      <div className="vp-nodrag ml-1 flex self-stretch">
+        <button type="button" aria-label="Minimize" title="Minimize" className={`${base} hover:bg-raised`} onClick={() => act('minimize')}><Minus size={14} strokeWidth={1.4} /></button>
+        <button type="button" aria-label={maxLabel} title={maxLabel} className={`${base} hover:bg-raised`} onClick={() => act('toggle_maximize')}>{max ? <Copy size={11} strokeWidth={1.4} /> : <Square size={10} strokeWidth={1.4} />}</button>
+        <button type="button" aria-label="Close" title="Close" className={`${base} hover:bg-[#c42b1c] hover:text-white`} onClick={() => act('close')}><X size={15} strokeWidth={1.4} /></button>
+      </div>
+    )
+  }
+  // GNOME (Adwaita) style: round, subtly filled buttons on the right.
+  const base = 'inline-flex h-6 w-6 items-center justify-center rounded-full bg-raised text-fg transition-colors hover:bg-line-strong'
   return (
-    <div className="vp-nodrag -ml-1 flex self-stretch">
-      <button type="button" aria-label="Minimize" title="Minimize" className={`${base} hover:bg-raised hover:text-fg`} onClick={() => act('minimize')}><Minus size={14} /></button>
-      <button type="button" aria-label={max ? 'Restore' : 'Maximize'} title={max ? 'Restore' : 'Maximize'} className={`${base} hover:bg-raised hover:text-fg`} onClick={() => act('toggle_maximize')}>
-        {max ? <Copy size={12} /> : <Square size={11} />}
-      </button>
-      <button type="button" aria-label="Close" title="Close" className={`${base} hover:bg-[#e5484d] hover:text-white`} onClick={() => act('close')}><X size={15} /></button>
+    <div className="vp-nodrag ml-1 mr-3 flex items-center gap-2">
+      <button type="button" aria-label="Minimize" title="Minimize" className={base} onClick={() => act('minimize')}><Minus size={12} /></button>
+      <button type="button" aria-label={maxLabel} title={maxLabel} className={base} onClick={() => act('toggle_maximize')}>{max ? <Copy size={10} /> : <Square size={9} />}</button>
+      <button type="button" aria-label="Close" title="Close" className={`${base} hover:bg-[#e5484d] hover:text-white`} onClick={() => act('close')}><X size={13} /></button>
     </div>
   )
 }

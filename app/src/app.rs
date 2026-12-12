@@ -172,7 +172,8 @@ wrap_window_delegate! {
             self.shell.borrow_mut().take();
         }
 
-        fn is_frameless(&self, _window: Option<&mut Window>) -> i32 { 1 }
+        // macOS keeps its native title bar (traffic lights); Windows and Linux draw their own buttons.
+        fn is_frameless(&self, _window: Option<&mut Window>) -> i32 { i32::from(!cfg!(target_os = "macos")) }
 
         fn window_runtime_style(&self) -> RuntimeStyle { RuntimeStyle::ALLOY }
     }
