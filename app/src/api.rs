@@ -187,6 +187,7 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
             events::emit("layout_request", json!({}));
             Ok(json!(on_ui(move || engine::info(id)).await?))
         }
+        "window_layout" => Ok(json!({ "side": window_buttons_side() })),
         "window_control" => {
             let action = arg_str(&p, "action")?.to_string();
             let maximized = on_ui(move || engine::window_control(&action)).await?;
@@ -368,4 +369,27 @@ pub async fn wait_for_load(id: u32) -> ApiResult<()> {
         }
         tokio::time::sleep(std::time::Duration::from_millis(100)).await;
     }
+}
+
+/// Which side of the header holds the window buttons, following the user's desktop setting:
+/// macOS puts them on the left, Windows on the right, and GNOME-based Linux reads `button-layout`.
+fn window_buttons_side() -> &'static str {
+    if cfg!(target_os = "macos") {
+        return "left";
+    }
+    if cfg!(target_os = "linux") {
+        let out = std::process::Command::new("gsettings")
+            .args(["get", "org.gnome.desktop.wm.preferences", "button-layout"])
+            .output();
+        if let Ok(o) = out {
+            let layout = String::from_utf8_lossy(&o.stdout);
+            // "close,minimize,maximize:appmenu" -> buttons before the colon, i.e. on the left.
+            if let Some((left, _)) = layout.trim().trim_matches('\'').split_once(':')
+                && left.contains("close")
+            {
+                return "left";
+            }
+        }
+    }
+    "right"
 }

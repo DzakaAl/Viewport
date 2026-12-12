@@ -22,6 +22,8 @@ export function Toolbar() {
   const url = useStore((s) => s.url)
   const activeId = useStore((s) => s.activeId)
   const loading = useStore((s) => s.viewports.some((v) => v.loading))
+  const [side, setSide] = useState<'left' | 'right'>(os === 'mac' ? 'left' : 'right')
+  useEffect(() => { call('window_layout').then((r) => setSide(r.side === 'left' ? 'left' : 'right')).catch(() => {}) }, [])
   const inspectorOpen = useStore((s) => s.inspectorOpen)
   const sidebarOpen = useStore((s) => s.sidebarOpen)
   const [draft, setDraft] = useState(url)
@@ -39,8 +41,8 @@ export function Toolbar() {
   }, [])
 
   return (
-    <header className={`vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 ${os !== 'win' ? 'pr-3' : ''}`}>
-      {os !== 'win' && <WindowButtons />}
+    <header className={`vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 ${os !== 'win' && side === 'left' ? 'pr-3' : ''}`}>
+      {side === 'left' && <WindowButtons side="left" />}
       <IconButton label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'} active={!sidebarOpen} onClick={() => set({ sidebarOpen: !sidebarOpen })}>
         <PanelLeft size={15} />
       </IconButton>
@@ -79,7 +81,7 @@ export function Toolbar() {
       <IconButton label={inspectorOpen ? 'Collapse inspector' : 'Expand inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
         <PanelRight size={15} />
       </IconButton>
-      {os === 'win' && <WindowButtons />}
+      {side === 'right' && <WindowButtons side="right" />}
       {settings && <SettingsDialog onClose={() => setSettings(false)} />}
     </header>
   )
@@ -136,7 +138,7 @@ function McpStatus() {
 type Os = 'mac' | 'win' | 'linux'
 const os: Os = /Mac/i.test(navigator.userAgent) ? 'mac' : /Win/i.test(navigator.userAgent) ? 'win' : 'linux'
 
-function WindowButtons() {
+function WindowButtons({ side }: { side: 'left' | 'right' }) {
   const [max, setMax] = useState(false)
   const act = (action: string) => call('window_control', { action }).then((r) => setMax(Boolean((r as { maximized?: boolean }).maximized))).catch(() => {})
   const maxLabel = max ? 'Restore' : 'Maximize'
@@ -144,10 +146,12 @@ function WindowButtons() {
     // macOS and Linux (GNOME): traffic lights on the left; glyphs appear when hovering the group, like macOS.
     const dot = 'inline-flex h-3 w-3 items-center justify-center rounded-full text-black/60'
     return (
-      <div className="vp-nodrag group mr-2 flex items-center gap-2 pl-1">
-        <button type="button" aria-label="Close" title="Close" className={`${dot} bg-[#ff5f57]`} onClick={() => act('close')}><X size={8} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
-        <button type="button" aria-label="Minimize" title="Minimize" className={`${dot} bg-[#febc2e]`} onClick={() => act('minimize')}><Minus size={8} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
-        <button type="button" aria-label={maxLabel} title={maxLabel} className={`${dot} bg-[#28c840]`} onClick={() => act('toggle_maximize')}><Square size={6} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
+      <div className={`vp-nodrag group flex items-center gap-2 ${side === 'left' ? 'mr-2 pl-1' : 'ml-1 mr-3 order-last'}`}>
+        {(side === 'left' ? ['close', 'minimize', 'max'] : ['minimize', 'max', 'close']).map((k) => k === 'close'
+          ? <button key={k} type="button" aria-label="Close" title="Close" className={`${dot} bg-[#ff5f57]`} onClick={() => act('close')}><X size={8} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
+          : k === 'minimize'
+            ? <button key={k} type="button" aria-label="Minimize" title="Minimize" className={`${dot} bg-[#febc2e]`} onClick={() => act('minimize')}><Minus size={8} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
+            : <button key={k} type="button" aria-label={maxLabel} title={maxLabel} className={`${dot} bg-[#28c840]`} onClick={() => act('toggle_maximize')}><Square size={6} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>)}
       </div>
     )
   }
