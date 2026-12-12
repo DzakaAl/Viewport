@@ -39,8 +39,8 @@ export function Toolbar() {
   }, [])
 
   return (
-    <header className={`vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 ${os === 'mac' ? 'pr-3' : ''}`}>
-      {os === 'mac' && <WindowButtons />}
+    <header className={`vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 ${os !== 'win' ? 'pr-3' : ''}`}>
+      {os !== 'win' && <WindowButtons />}
       <IconButton label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'} active={!sidebarOpen} onClick={() => set({ sidebarOpen: !sidebarOpen })}>
         <PanelLeft size={15} />
       </IconButton>
@@ -79,7 +79,7 @@ export function Toolbar() {
       <IconButton label={inspectorOpen ? 'Collapse inspector' : 'Expand inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
         <PanelRight size={15} />
       </IconButton>
-      {os !== 'mac' && <WindowButtons />}
+      {os === 'win' && <WindowButtons />}
       {settings && <SettingsDialog onClose={() => setSettings(false)} />}
     </header>
   )
@@ -140,8 +140,8 @@ function WindowButtons() {
   const [max, setMax] = useState(false)
   const act = (action: string) => call('window_control', { action }).then((r) => setMax(Boolean((r as { maximized?: boolean }).maximized))).catch(() => {})
   const maxLabel = max ? 'Restore' : 'Maximize'
-  if (os === 'mac') {
-    // Traffic lights on the left; glyphs appear when hovering the group, like macOS.
+  if (os !== 'win') {
+    // macOS and Linux (GNOME): traffic lights on the left; glyphs appear when hovering the group, like macOS.
     const dot = 'inline-flex h-3 w-3 items-center justify-center rounded-full text-black/60'
     return (
       <div className="vp-nodrag group mr-2 flex items-center gap-2 pl-1">
@@ -162,13 +162,4 @@ function WindowButtons() {
       </div>
     )
   }
-  // GNOME (Adwaita) style: round, subtly filled buttons on the right.
-  const base = 'inline-flex h-6 w-6 items-center justify-center rounded-full bg-raised text-fg transition-colors hover:bg-line-strong'
-  return (
-    <div className="vp-nodrag ml-1 mr-3 flex items-center gap-2">
-      <button type="button" aria-label="Minimize" title="Minimize" className={base} onClick={() => act('minimize')}><Minus size={12} /></button>
-      <button type="button" aria-label={maxLabel} title={maxLabel} className={base} onClick={() => act('toggle_maximize')}>{max ? <Copy size={10} /> : <Square size={9} />}</button>
-      <button type="button" aria-label="Close" title="Close" className={`${base} hover:bg-[#e5484d] hover:text-white`} onClick={() => act('close')}><X size={13} /></button>
-    </div>
-  )
 }
