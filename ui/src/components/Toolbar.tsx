@@ -40,6 +40,7 @@ export function Toolbar() {
 
   return (
     <header className={`vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3 ${os === 'mac' ? 'pr-3' : ''}`}>
+      {os === 'mac' && <WindowButtons />}
       <IconButton label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'} active={!sidebarOpen} onClick={() => set({ sidebarOpen: !sidebarOpen })}>
         <PanelLeft size={15} />
       </IconButton>
@@ -78,7 +79,7 @@ export function Toolbar() {
       <IconButton label={inspectorOpen ? 'Collapse inspector' : 'Expand inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
         <PanelRight size={15} />
       </IconButton>
-      <WindowButtons />
+      {os !== 'mac' && <WindowButtons />}
       {settings && <SettingsDialog onClose={() => setSettings(false)} />}
     </header>
   )
@@ -137,9 +138,19 @@ const os: Os = /Mac/i.test(navigator.userAgent) ? 'mac' : /Win/i.test(navigator.
 
 function WindowButtons() {
   const [max, setMax] = useState(false)
-  if (os === 'mac') return null // native traffic lights are drawn by the system title bar
   const act = (action: string) => call('window_control', { action }).then((r) => setMax(Boolean((r as { maximized?: boolean }).maximized))).catch(() => {})
   const maxLabel = max ? 'Restore' : 'Maximize'
+  if (os === 'mac') {
+    // Traffic lights on the left; glyphs appear when hovering the group, like macOS.
+    const dot = 'inline-flex h-3 w-3 items-center justify-center rounded-full text-black/60'
+    return (
+      <div className="vp-nodrag group mr-2 flex items-center gap-2 pl-1">
+        <button type="button" aria-label="Close" title="Close" className={`${dot} bg-[#ff5f57]`} onClick={() => act('close')}><X size={8} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
+        <button type="button" aria-label="Minimize" title="Minimize" className={`${dot} bg-[#febc2e]`} onClick={() => act('minimize')}><Minus size={8} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
+        <button type="button" aria-label={maxLabel} title={maxLabel} className={`${dot} bg-[#28c840]`} onClick={() => act('toggle_maximize')}><Square size={6} strokeWidth={3} className="opacity-0 group-hover:opacity-100" /></button>
+      </div>
+    )
+  }
   if (os === 'win') {
     // Windows 11 caption buttons: flat, full-height, red close.
     const base = 'inline-flex h-12 w-[46px] items-center justify-center text-fg transition-colors'
