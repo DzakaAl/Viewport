@@ -157,6 +157,19 @@ pub fn shell_host() -> Option<BrowserHost> {
     SHELL.with(|s| s.borrow().as_ref().map(|(h, _)| h.clone()))
 }
 
+/// Minimize, maximize/restore or close the app window (the toolbar draws its own buttons).
+/// Returns whether the window is maximized afterwards.
+pub fn window_control(action: &str) -> bool {
+    let Some(w) = with(|e| e.window.clone()) else { return false };
+    match action {
+        "minimize" => w.minimize(),
+        "toggle_maximize" => if w.is_maximized() != 0 { w.restore() } else { w.maximize() },
+        "close" => { w.close(); }
+        _ => {}
+    }
+    w.is_maximized() != 0
+}
+
 pub fn set_window(window: Window) {
     with(|e| e.window = Some(window));
 }

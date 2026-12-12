@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowRight, GitCompare, Link2, PanelLeft, PanelRight, Plus, RotateCw, Settings, Square, X } from 'lucide-react'
+import { Copy, Minus, ArrowLeft, ArrowRight, GitCompare, Link2, PanelLeft, PanelRight, Plus, RotateCw, Settings, Square, X } from 'lucide-react'
 import { SettingsDialog } from './SettingsDialog'
 import { useEffect, useRef, useState } from 'react'
 import { history, openAll, reloadAll } from '../lib/actions'
 import { set, useStore } from '../lib/store'
 import { useOverlayBlocker } from '../lib/useOverlayBlocker'
+import { call } from '../lib/rpc'
 import { Button, IconButton, Toggle } from './ui'
 
 function Logo() {
@@ -38,7 +39,7 @@ export function Toolbar() {
   }, [])
 
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-3">
+    <header className="vp-drag flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel pl-3">
       <IconButton label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'} active={!sidebarOpen} onClick={() => set({ sidebarOpen: !sidebarOpen })}>
         <PanelLeft size={15} />
       </IconButton>
@@ -77,6 +78,7 @@ export function Toolbar() {
       <IconButton label={inspectorOpen ? 'Collapse inspector' : 'Expand inspector'} active={inspectorOpen} onClick={() => set({ inspectorOpen: !inspectorOpen })}>
         <PanelRight size={15} />
       </IconButton>
+      <WindowButtons />
       {settings && <SettingsDialog onClose={() => setSettings(false)} />}
     </header>
   )
@@ -127,5 +129,20 @@ function McpStatus() {
       <span className={`h-1.5 w-1.5 rounded-full ${color} ${aiActive ? 'vp-pulse' : ''}`} />
       {label}
     </button>
+  )
+}
+
+function WindowButtons() {
+  const [max, setMax] = useState(false)
+  const act = (action: string) => call('window_control', { action }).then((r) => setMax(Boolean((r as { maximized?: boolean }).maximized))).catch(() => {})
+  const base = 'inline-flex h-12 w-11 items-center justify-center text-muted transition-colors'
+  return (
+    <div className="vp-nodrag -ml-1 flex self-stretch">
+      <button type="button" aria-label="Minimize" title="Minimize" className={`${base} hover:bg-raised hover:text-fg`} onClick={() => act('minimize')}><Minus size={14} /></button>
+      <button type="button" aria-label={max ? 'Restore' : 'Maximize'} title={max ? 'Restore' : 'Maximize'} className={`${base} hover:bg-raised hover:text-fg`} onClick={() => act('toggle_maximize')}>
+        {max ? <Copy size={12} /> : <Square size={11} />}
+      </button>
+      <button type="button" aria-label="Close" title="Close" className={`${base} hover:bg-[#e5484d] hover:text-white`} onClick={() => act('close')}><X size={15} /></button>
+    </div>
   )
 }

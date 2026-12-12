@@ -187,6 +187,11 @@ async fn run(method: &str, p: Value, source: &str) -> ApiResult<Value> {
             events::emit("layout_request", json!({}));
             Ok(json!(on_ui(move || engine::info(id)).await?))
         }
+        "window_control" => {
+            let action = arg_str(&p, "action")?.to_string();
+            let maximized = on_ui(move || engine::window_control(&action)).await?;
+            Ok(json!({ "maximized": maximized }))
+        }
         "maximize_viewport" => {
             let id = p.get("id").and_then(Value::as_u64).map(|v| v as u32);
             if let Some(id) = id {

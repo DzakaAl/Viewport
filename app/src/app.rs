@@ -172,6 +172,8 @@ wrap_window_delegate! {
             self.shell.borrow_mut().take();
         }
 
+        fn is_frameless(&self, _window: Option<&mut Window>) -> i32 { 1 }
+
         fn window_runtime_style(&self) -> RuntimeStyle { RuntimeStyle::ALLOY }
     }
 }
