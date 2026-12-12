@@ -163,8 +163,16 @@ pub fn window_control(action: &str) -> bool {
     let Some(w) = with(|e| e.window.clone()) else { return false };
     match action {
         "minimize" => w.minimize(),
-        "toggle_maximize" => if w.is_maximized() != 0 { w.restore() } else { w.maximize() },
-        "close" => { w.close(); }
+        "toggle_maximize" => {
+            if w.is_maximized() != 0 {
+                w.restore()
+            } else {
+                w.maximize()
+            }
+        }
+        "close" => {
+            w.close();
+        }
         _ => {}
     }
     w.is_maximized() != 0
