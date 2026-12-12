@@ -15,6 +15,8 @@ mod events;
 mod imaging;
 mod inspect;
 mod library;
+#[cfg(target_os = "macos")]
+mod macos;
 mod mcp;
 mod monitor;
 mod server;
@@ -44,7 +46,20 @@ fn main() {
         }
         _ => {}
     }
+    // macOS: CEF lives in the app bundle's framework and must be loaded before any CEF call.
+    #[cfg(target_os = "macos")]
+    let _cef_framework = {
+        let helper = std::env::args().any(|a| a.starts_with("--type="));
+        let loader = cef::library_loader::LibraryLoader::new(&std::env::current_exe().expect("exe path"), helper);
+        if !loader.load() {
+            eprintln!("viewport: cannot load the Chromium Embedded Framework from the app bundle");
+            std::process::exit(1);
+        }
+        loader
+    };
     let _ = api_hash(sys::CEF_API_VERSION_LAST, 0);
+    #[cfg(target_os = "macos")]
+    macos::init_application();
 
     let args = cef::args::Args::new();
     let Some(cmd_line) = args.as_cmd_line() else {

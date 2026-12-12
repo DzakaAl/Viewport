@@ -43,7 +43,7 @@ computed styles, find responsive problems, and check the result after they chang
 Download the archive for your OS from [Releases](https://github.com/DzakaAl/Viewport/releases),
 extract it and run `viewport` (Linux) or `viewport.exe` (Windows). Keep the files together:
 the CEF runtime sits next to the binary. On Linux, `./install.sh` adds Viewport to your app
-menu and links `viewport` into `~/.local/bin`. macOS builds are not available yet.
+menu and links `viewport` into `~/.local/bin`. On macOS (Apple Silicon) unzip `Viewport-*-macos.zip`, move `Viewport.app` to Applications and open it with right-click > Open the first time.
 
 Then connect your agent (details in [docs/MCP.md](docs/MCP.md)):
 
