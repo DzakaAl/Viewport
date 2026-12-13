@@ -87,15 +87,16 @@ jobs:
                   else
                     cp target/release/viewport "dist/$NAME/"
                     strip "dist/$NAME/libcef.so" || true
-                    cp packaging/linux/install.sh "dist/$NAME/"
                     mkdir -p "dist/$NAME/icons" && cp app/assets/icons/viewport-*.png "dist/$NAME/icons/"
                   fi
                   cp README.md docs/MCP.md "dist/$NAME/" 2>/dev/null || true
                   cd dist
                   if [ "$RUNNER_OS" = "Windows" ]; then
-                    7z a -tzip -mx=7 "$NAME.zip" "$NAME" > /dev/null
+                    ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+                    [ -f "$ISCC" ] || choco install innosetup -y --no-progress
+                    MSYS2_ARG_CONV_EXCL='*' "$ISCC" /Qp "/DAppVersion=$VIEWPORT_VERSION" "/DSource=$(cygpath -w "$PWD/$NAME")" \
+                      "/DOutput=$(cygpath -w "$PWD")" "$(cygpath -w ../packaging/windows/viewport.iss)"
                   else
-                    tar -cJf "$NAME.tar.xz" "$NAME"
                     ../packaging/linux/build-deb.sh "$NAME" .
                   fi
                   ls -la
@@ -115,13 +116,24 @@ jobs:
                   sudo apt-get install -yq ./dist/viewport_*_amd64.deb
                   viewport --version
 
+            - name: Install test (setup.exe)
+              if: runner.os == 'Windows'
+              shell: pwsh
+              run: |
+                  $setup = Get-Item dist/*-setup.exe
+                  $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+                  if ($p.ExitCode -ne 0) { throw "setup exited with $($p.ExitCode)" }
+                  $exe = "$env:LOCALAPPDATA\Programs\Viewport\viewport.exe"
+                  $p = Start-Process $exe -ArgumentList '--version' -Wait -PassThru
+                  if ($p.ExitCode -ne 0) { throw "viewport exited with $($p.ExitCode)" }
+                  if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Viewport.lnk")) { throw 'no Start menu entry' }
+
             - uses: actions/upload-artifact@v4
               with:
                   name: viewport-${{ matrix.platform }}
                   path: |
-                      dist/*.tar.xz
                       dist/*.deb
-                      dist/*.zip
+                      dist/*-setup.exe
                   if-no-files-found: error
 
     build-macos:
@@ -157,10 +169,18 @@ jobs:
               run: CEF_PATH="$HOME/.local/share/cef" cargo build --release --locked
             - name: Bundle Viewport.app
               run: packaging/macos/bundle.sh target/release/viewport "$HOME/.local/share/cef" dist
+            - name: Install test (.dmg)
+              run: |
+                  hdiutil attach dist/*.dmg -mountpoint /tmp/vp -nobrowse
+                  test -L /tmp/vp/Applications
+                  test -s /tmp/vp/Viewport.app/Contents/Resources/Viewport.icns
+                  codesign --verify --deep /tmp/vp/Viewport.app
+                  /tmp/vp/Viewport.app/Contents/MacOS/viewport --version
+                  hdiutil detach /tmp/vp
             - uses: actions/upload-artifact@v4
               with:
                   name: viewport-macos-arm64
-                  path: dist/*.zip
+                  path: dist/*.dmg
                   if-no-files-found: error
 
     publish:

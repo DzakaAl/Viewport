@@ -7,7 +7,6 @@ VERSION="${VIEWPORT_VERSION:-dev}"
 APPDIR="$(mktemp -d)/Viewport.AppDir"
 mkdir -p "$APPDIR/usr/lib/viewport"
 cp -R "$SRC"/. "$APPDIR/usr/lib/viewport/"
-rm -f "$APPDIR/usr/lib/viewport/install.sh"
 cp "$SRC/icons/viewport-256.png" "$APPDIR/viewport.png"
 cat > "$APPDIR/viewport.desktop" <<DESKTOP
 [Desktop Entry]

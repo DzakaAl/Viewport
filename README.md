@@ -40,14 +40,16 @@ computed styles, find responsive problems, and check the result after they chang
 
 ## Install
 
-On Ubuntu and Debian, download `viewport_*_amd64.deb` from
-[Releases](https://github.com/DzakaAl/Viewport/releases) and install it by double-clicking it or with
-`sudo apt install ./viewport_*_amd64.deb`. Viewport then appears in your app menu.
+Download the installer for your OS from [Releases](https://github.com/DzakaAl/Viewport/releases):
 
-Otherwise, download the archive for your OS from [Releases](https://github.com/DzakaAl/Viewport/releases),
-extract it and run `viewport` (Linux) or `viewport.exe` (Windows). Keep the files together:
-the CEF runtime sits next to the binary. On Linux, `./install.sh` adds Viewport to your app
-menu and links `viewport` into `~/.local/bin`. On macOS (Apple Silicon) unzip `Viewport-*-macos.zip`, move `Viewport.app` to Applications and open it with right-click > Open the first time.
+| OS | File | How |
+|---|---|---|
+| Ubuntu, Debian | `viewport_*_amd64.deb` | Double-click it, or `sudo apt install ./viewport_*_amd64.deb` |
+| Windows 10/11 | `viewport-*-windows-x64-setup.exe` | Run it. No administrator rights needed |
+| macOS (Apple Silicon) | `viewport-*-macos-arm64.dmg` | Open it and drag Viewport onto Applications |
+
+The builds are not code-signed, so the first launch needs a confirmation. Windows: **More info > Run anyway**.
+macOS: open Viewport once, then **System Settings > Privacy & Security > Open Anyway**.
 
 Then connect your agent (details in [docs/MCP.md](docs/MCP.md)):
 

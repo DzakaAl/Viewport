@@ -9,7 +9,7 @@ trap 'rm -rf "$ROOT"' EXIT
 chmod 755 "$ROOT"
 mkdir -p "$ROOT/DEBIAN" "$ROOT/opt/viewport" "$ROOT/usr/bin" "$ROOT/usr/share/applications"
 cp -R "$SRC"/. "$ROOT/opt/viewport/"
-rm -rf "$ROOT/opt/viewport/install.sh" "$ROOT/opt/viewport/icons"
+rm -rf "$ROOT/opt/viewport/icons"
 ln -s /opt/viewport/viewport "$ROOT/usr/bin/viewport"
 for n in 64 128 256 512; do
   install -Dm644 "$SRC/icons/viewport-$n.png" "$ROOT/usr/share/icons/hicolor/${n}x${n}/apps/viewport.png"
