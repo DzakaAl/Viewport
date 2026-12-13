@@ -70,6 +70,22 @@ wrap_client! {
     struct ShellClient;
     impl Client {
         fn life_span_handler(&self) -> Option<LifeSpanHandler> { Some(ShellLifeSpan::new()) }
+        fn drag_handler(&self) -> Option<DragHandler> { Some(ShellDrag::new()) }
+    }
+}
+
+wrap_drag_handler! {
+    struct ShellDrag;
+    impl DragHandler {
+        // The window is frameless: the toolbar's `app-region: drag` areas act as its title bar.
+        fn on_draggable_regions_changed(
+            &self,
+            _browser: Option<&mut Browser>,
+            _frame: Option<&mut Frame>,
+            regions: Option<&[DraggableRegion]>,
+        ) {
+            engine::set_draggable_regions(regions);
+        }
     }
 }
 
@@ -110,6 +126,14 @@ wrap_life_span_handler! {
             }
         }
     }
+}
+
+/// A string for CEF to take ownership of through an out-parameter struct. The binding writes back
+/// only raw strings and silently drops ones made with `CefString::from(&str)`.
+fn out_string(value: &str) -> CefString {
+    let mut raw: sys::_cef_string_utf16_t = unsafe { std::mem::zeroed() };
+    unsafe { sys::cef_string_utf8_to_utf16(value.as_ptr().cast(), value.len(), &mut raw) };
+    CefString::from(raw)
 }
 
 fn open_external(url: &str) {
@@ -157,6 +181,20 @@ wrap_window_delegate! {
             if let Some(shell) = self.shell.borrow().as_ref() {
                 shell.request_focus();
             }
+        }
+
+        // The binding defaults these to 0, which locks the window to its initial size.
+        fn can_resize(&self, _window: Option<&mut Window>) -> i32 { 1 }
+        fn can_maximize(&self, _window: Option<&mut Window>) -> i32 { 1 }
+        fn can_minimize(&self, _window: Option<&mut Window>) -> i32 { 1 }
+
+        // Must match the name of viewport.desktop so the dock shows the right icon and groups windows.
+        fn linux_window_properties(&self, _window: Option<&mut Window>, properties: Option<&mut LinuxWindowProperties>) -> i32 {
+            let Some(p) = properties else { return 0 };
+            p.wayland_app_id = out_string("viewport");
+            p.wm_class_class = out_string("viewport");
+            p.wm_class_name = out_string("viewport");
+            1
         }
 
         fn can_close(&self, _window: Option<&mut Window>) -> i32 {

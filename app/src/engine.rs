@@ -178,6 +178,13 @@ pub fn window_control(action: &str) -> bool {
     w.is_maximized() != 0
 }
 
+/// Areas of the shell UI that move the window when dragged.
+pub fn set_draggable_regions(regions: Option<&[DraggableRegion]>) {
+    if let Some(w) = with(|e| e.window.clone()) {
+        w.set_draggable_regions(regions);
+    }
+}
+
 pub fn set_window(window: Window) {
     with(|e| e.window = Some(window));
 }
