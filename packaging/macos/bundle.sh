@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Viewport.app from the release binary and an exported CEF directory.
+# Builds Viewport.app and its .dmg installer from the release binary and an exported CEF directory.
 # usage: bundle.sh <viewport-binary> <cef-dir> <output-dir>
 set -euo pipefail
 BIN="$1"; CEF="$2"; OUT="$(mkdir -p "$3" && cd "$3" && pwd)"
@@ -9,7 +9,22 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/viewport"
 cp -R "$CEF/Chromium Embedded Framework.framework" "$APP/Contents/Frameworks/"
-[ -f "$(dirname "$0")/Viewport.icns" ] && cp "$(dirname "$0")/Viewport.icns" "$APP/Contents/Resources/"
+
+# App icon: macOS wants one .icns holding every size.
+ICONS="$(cd "$(dirname "$0")/../../app/assets/icons" && pwd)"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+SET="$TMP/Viewport.iconset"
+mkdir -p "$SET"
+for n in 16 32 128 256 512; do
+  for scale in 1 2; do
+    px=$((n * scale))
+    [ "$px" -gt 512 ] && continue
+    suffix=""; [ "$scale" = 2 ] && suffix="@2x"
+    sips -z "$px" "$px" "$ICONS/viewport-512.png" --out "$SET/icon_${n}x${n}$suffix.png" > /dev/null
+  done
+done
+iconutil -c icns "$SET" -o "$APP/Contents/Resources/Viewport.icns"
 
 plist() { # <path> <executable> <bundle id> <ui-element 0|1>
   cat > "$1" <<PLIST
@@ -41,7 +56,12 @@ for kind in "" " (GPU)" " (Renderer)" " (Plugin)" " (Alerts)"; do
   id="dev.viewport.app.helper$(echo "$kind" | tr -d ' ()' | tr 'A-Z' 'a-z')"
   plist "$H/Info.plist" "$NAME" "$id" 1
 done
-# Ad-hoc signature so Apple Silicon accepts the bundle (users still right-click > Open once).
+# Ad-hoc signature so Apple Silicon accepts the bundle (users still allow it once in System Settings).
 codesign --force --deep --sign - "$APP" || true
-cd "$OUT" && ditto -c -k --keepParent Viewport.app "Viewport-$VERSION-macos.zip"
-echo "$OUT/Viewport-$VERSION-macos.zip"
+# The usual installer window: drag Viewport onto Applications.
+mkdir "$TMP/dmg"
+ditto "$APP" "$TMP/dmg/Viewport.app"
+ln -s /Applications "$TMP/dmg/Applications"
+DMG="$OUT/viewport-$VERSION-macos-arm64.dmg"
+hdiutil create -volname Viewport -srcfolder "$TMP/dmg" -fs HFS+ -format UDZO -ov "$DMG"
+echo "$DMG"
