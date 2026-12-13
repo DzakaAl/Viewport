@@ -96,6 +96,7 @@ jobs:
                     7z a -tzip -mx=7 "$NAME.zip" "$NAME" > /dev/null
                   else
                     tar -cJf "$NAME.tar.xz" "$NAME"
+                    ../packaging/linux/build-deb.sh "$NAME" .
                   fi
                   ls -la
 
@@ -107,11 +108,19 @@ jobs:
                   echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
                     | timeout 10 ./dist/viewport-*-linux-x64/viewport mcp | head -c 300
 
+            - name: Install test (.deb)
+              if: runner.os == 'Linux'
+              shell: bash
+              run: |
+                  sudo apt-get install -yq ./dist/viewport_*_amd64.deb
+                  viewport --version
+
             - uses: actions/upload-artifact@v4
               with:
                   name: viewport-${{ matrix.platform }}
                   path: |
                       dist/*.tar.xz
+                      dist/*.deb
                       dist/*.zip
                   if-no-files-found: error
 

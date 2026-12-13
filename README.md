@@ -40,7 +40,11 @@ computed styles, find responsive problems, and check the result after they chang
 
 ## Install
 
-Download the archive for your OS from [Releases](https://github.com/DzakaAl/Viewport/releases),
+On Ubuntu and Debian, download `viewport_*_amd64.deb` from
+[Releases](https://github.com/DzakaAl/Viewport/releases) and install it by double-clicking it or with
+`sudo apt install ./viewport_*_amd64.deb`. Viewport then appears in your app menu.
+
+Otherwise, download the archive for your OS from [Releases](https://github.com/DzakaAl/Viewport/releases),
 extract it and run `viewport` (Linux) or `viewport.exe` (Windows). Keep the files together:
 the CEF runtime sits next to the binary. On Linux, `./install.sh` adds Viewport to your app
 menu and links `viewport` into `~/.local/bin`. On macOS (Apple Silicon) unzip `Viewport-*-macos.zip`, move `Viewport.app` to Applications and open it with right-click > Open the first time.
